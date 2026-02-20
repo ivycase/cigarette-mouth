@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cttnrsh27ept5"]
+
+[ext_resource type="PackedScene" uid="uid://r0c00fyclgsm" path="res://clickables/carton/carton.tscn" id="1_6614m"]
+[ext_resource type="PackedScene" uid="uid://b3u1phlafusw4" path="res://clickables/bezier/bezier_controls.tscn" id="1_bw3m6"]
+[ext_resource type="PackedScene" uid="uid://bw2jpg7jj48i2" path="res://clickables/carton/cigarette.tscn" id="2_bhu08"]
+
+[node name="Node2D" type="Node2D" unique_id=1175323123]
+
+[node name="Carton" parent="." unique_id=864136102 node_paths=PackedStringArray("debug_cigarette") instance=ExtResource("1_6614m")]
+position = Vector2(134, 465)
+debug_cigarette = NodePath("../Debug/Cigarette")
+
+[node name="Debug" type="Node2D" parent="." unique_id=1301101157]
+position = Vector2(-29, -5)
+
+[node name="StartPoint" type="Marker2D" parent="Debug" unique_id=1923530296]
+position = Vector2(135, 350)
+
+[node name="Cigarette" parent="Debug" unique_id=1466853867 node_paths=PackedStringArray("start_point", "bezier_curve") instance=ExtResource("2_bhu08")]
+z_index = -1
+z_as_relative = false
+position = Vector2(135, 350)
+start_point = NodePath("../StartPoint")
+bezier_curve = NodePath("../../BezierControls")
+wind_up_distance = 20.0
+arc_end_angle = 163.1
+arc_end_scale = Vector2(2, 1.3)
+settle_duration = 0.5
+
+[node name="Mouth" type="Node2D" parent="." unique_id=980037226]
+position = Vector2(596, 608)
+
+[node name="Cigarette2" parent="Mouth" unique_id=2129812978 node_paths=PackedStringArray("start_point", "bezier_curve") instance=ExtResource("2_bhu08")]
+modulate = Color(1, 1, 1, 0.22352941)
+position = Vector2(19, 55)
+rotation = -3.4365532
+scale = Vector2(1.7, 1.7)
+start_point = NodePath("../../Debug/StartPoint")
+bezier_curve = NodePath("../../BezierControls")
+arc_end_angle = 2.847
+
+[node name="Marker2D" type="Marker2D" parent="Mouth" unique_id=941135392]
+position = Vector2(19, 55)
+
+[node name="BezierControls" parent="." unique_id=27044555 node_paths=PackedStringArray("dummy_start_point", "control_point_1", "control_point_2", "end_point") instance=ExtResource("1_bw3m6")]
+dummy_start_point = NodePath("../Debug/StartPoint")
+control_point_1 = NodePath("Control1")
+control_point_2 = NodePath("Control2")
+end_point = NodePath("../Mouth/Marker2D")
+
+[node name="DummyStartPoint" type="Marker2D" parent="BezierControls" unique_id=1610488674]
+position = Vector2(135, 350)
+
+[node name="Control1" type="Marker2D" parent="BezierControls" unique_id=2140418778]
+position = Vector2(184, 56)
+
+[node name="Control2" type="Marker2D" parent="BezierControls" unique_id=1539223720]
+position = Vector2(379, 90)
