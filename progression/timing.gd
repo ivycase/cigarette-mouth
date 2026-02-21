@@ -12,8 +12,6 @@ signal bonus_timer_timeout
 var bonus_timer: Timer
 var cigarette_timer: Timer
 
-var _dummy_score: int = 0
-
 func _ready() -> void:
 	bonus_timer = Timer.new()
 	bonus_timer.wait_time = bonus_duration
@@ -40,9 +38,6 @@ func start_cigarette_timer() -> void:
 	print("[Timing] shot timer timeout")
 		
 func _on_bonus_timer_timeout() -> void:
-	_dummy_score += 100
-	print("bonus!!! score: %s" % _dummy_score)
-	
 	bonus_timer_timeout.emit()
 	print("[Timing] bonus timer timeout")
 		
