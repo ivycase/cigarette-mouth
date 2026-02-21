@@ -28,6 +28,7 @@ func _ready() -> void:
 func anim_squeeze() -> void:
 	if _squeeze_tween:
 		_squeeze_tween.kill()
+		debug_visual.scale = _visual_initial_scale
 	
 	_squeeze_tween = get_tree().create_tween()
 	_squeeze_tween.tween_property(debug_visual, "scale", squeeze_scale, squeeze_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
@@ -35,6 +36,7 @@ func anim_squeeze() -> void:
 func anim_release() -> void:
 	if _squeeze_tween:
 		_squeeze_tween.kill()
+		debug_visual.scale = squeeze_scale
 	
 	_squeeze_tween = get_tree().create_tween()
 	_squeeze_tween.tween_property(debug_visual, "scale", Vector2(squeeze_scale.y, squeeze_scale.x), squeeze_duration * 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)

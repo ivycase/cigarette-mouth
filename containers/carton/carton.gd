@@ -12,6 +12,7 @@ extends Node2D
 @export var fail_marker: Marker2D
 
 var _next_cigarette: Cigarette
+var _is_mid_squeeze: bool
 
 func _ready() -> void:
 	for i in container.max_cigarettes:
@@ -28,14 +29,16 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 	if !(event is InputEventMouseButton):
 		return
 	
-	if event.is_action_pressed("click"):
+	if !_is_mid_squeeze and event.is_action_pressed("click"):
 		visuals.anim_squeeze()
 		
 		if _next_cigarette:
 			_next_cigarette.visuals.anim_windup()
 		
-	if event.is_action_released("click"):
+	if !_is_mid_squeeze and event.is_action_released("click"):
+		_is_mid_squeeze = true
 		visuals.anim_release()
+		get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout.connect(set_deferred.bind("_is_mid_squeeze", false)) # whyy
 		
 		if _next_cigarette:
 			var success: bool = target_container.try_add_cigarette(_next_cigarette)
