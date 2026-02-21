@@ -15,6 +15,24 @@ var _next_cigarette: Cigarette
 var _is_mid_squeeze: bool
 
 func _ready() -> void:
+	replenish_cigarettes()
+	
+func activate_next_cigarette() -> void:
+	var success: bool = target_container.try_add_cigarette(_next_cigarette)
+	if success:
+		_next_cigarette.set_arc_end_marker(target_container.next_available_hold_marker())
+		#TODO: remove
+		get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette._start_smoke)
+	else:
+		_next_cigarette.set_arc_end_marker(fail_marker)
+		#TODO: remove
+		get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette.queue_free)
+	
+	_next_cigarette.visuals.anim_arc(debug_arc_duration)
+
+	_next_cigarette = container.pop_cigarette(0)
+	
+func replenish_cigarettes() -> void:
 	for i in container.max_cigarettes:
 		var cig: Cigarette = cigarette_scene.instantiate()
 		get_parent().add_child.call_deferred(cig)
@@ -41,19 +59,9 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 		get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout.connect(set_deferred.bind("_is_mid_squeeze", false)) # whyy
 		
 		if _next_cigarette:
-			var success: bool = target_container.try_add_cigarette(_next_cigarette)
-			if success:
-				_next_cigarette.set_arc_end_marker(target_container.next_available_hold_marker())
-				#TODO: remove
-				get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette._start_smoke)
-			else:
-				_next_cigarette.set_arc_end_marker(fail_marker)
-				#TODO: remove
-				get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette.queue_free)
-			
-			_next_cigarette.visuals.anim_arc(debug_arc_duration)
-		
-			_next_cigarette = container.pop_cigarette(0)
+			activate_next_cigarette()
+		else:
+			replenish_cigarettes()
 		
 func _on_click_area_mouse_entered() -> void:
 	visuals.anim_tilt()

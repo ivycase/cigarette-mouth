@@ -13,8 +13,9 @@ target_container = NodePath("../Mouth/CigaretteContainer")
 fail_marker = NodePath("FailMarker")
 
 [node name="FailMarker" type="Marker2D" parent="Carton" unique_id=379244003]
-position = Vector2(945, 398)
+position = Vector2(945, 311)
 rotation = 6.2831855
+scale = Vector2(1.5, 1.5)
 
 [node name="Debug" type="Node2D" parent="." unique_id=1301101157]
 position = Vector2(-29, -5)
@@ -86,6 +87,5 @@ scale = Vector2(2, 0.7)
 [node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D5" unique_id=1669358407 instance=ExtResource("3_05as6")]
 
 [node name="BezierControls" parent="." unique_id=27044555 node_paths=PackedStringArray("dummy_start_point", "end_point") instance=ExtResource("1_bw3m6")]
-visible = false
 dummy_start_point = NodePath("../Debug/StartPoint")
 end_point = NodePath("../Mouth/CigaretteContainer/Marker2D")
