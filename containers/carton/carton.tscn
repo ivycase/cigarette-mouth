@@ -29,22 +29,22 @@ hold_markers = [NodePath("Marker2D"), NodePath("Marker2D2"), NodePath("Marker2D3
 max_cigarettes = 6
 
 [node name="Marker2D" type="Marker2D" parent="CigaretteContainer" unique_id=1157620423]
-position = Vector2(-52, -57)
+position = Vector2(-52, -142)
 
 [node name="Marker2D2" type="Marker2D" parent="CigaretteContainer" unique_id=2096606119]
-position = Vector2(-31, -57)
+position = Vector2(-31, -142)
 
 [node name="Marker2D3" type="Marker2D" parent="CigaretteContainer" unique_id=350281583]
-position = Vector2(-9, -57)
+position = Vector2(-9, -142)
 
 [node name="Marker2D4" type="Marker2D" parent="CigaretteContainer" unique_id=1138857894]
-position = Vector2(10, -57)
+position = Vector2(10, -142)
 
 [node name="Marker2D5" type="Marker2D" parent="CigaretteContainer" unique_id=520337008]
-position = Vector2(30, -57)
+position = Vector2(30, -142)
 
 [node name="Marker2D6" type="Marker2D" parent="CigaretteContainer" unique_id=809076726]
-position = Vector2(51, -57)
+position = Vector2(51, -142)
 
 [connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
 [connection signal="mouse_entered" from="ClickArea" to="." method="_on_click_area_mouse_entered"]
