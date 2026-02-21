@@ -1,9 +1,9 @@
-class_name Carton
+class_name CartonVisual
 extends Node2D
 
 @export var click_area: Area2D
 @export var debug_visual: Node2D
-@export var debug_cigarette: Cigarette
+@export var debug_cigarette: CigaretteVisual
 
 @export_category("Anim Parameters")
 
@@ -27,6 +27,8 @@ var _visual_initial_rotation: float
 func _ready() -> void:
 	_visual_initial_scale = debug_visual.scale
 	_visual_initial_rotation = debug_visual.rotation_degrees
+	
+#TODO: handle click in seperate component
 	
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if !(event is InputEventMouseButton):

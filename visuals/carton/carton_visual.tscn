@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r0c00fyclgsm"]
 
-[ext_resource type="Script" uid="uid://ch7f6203oc2k0" path="res://clickables/carton/carton.gd" id="1_eq1no"]
+[ext_resource type="Script" uid="uid://ch7f6203oc2k0" path="res://visuals/carton/carton_visual.gd" id="1_eq1no"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6nngp"]
 size = Vector2(154.16661, 214.99991)
@@ -11,7 +11,10 @@ click_area = NodePath("ClickArea")
 debug_visual = NodePath("Visual")
 squeeze_scale = Vector2(1.1, 0.9)
 squeeze_duration = 0.3
+debug_arc_duration = null
 tilt_angle = 10.0
+tilt_duration = null
+mouse_over_bounce_amount = null
 
 [node name="Visual" type="Node2D" parent="." unique_id=1461788595]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bw2jpg7jj48i2"]
 
-[ext_resource type="Script" uid="uid://cos8yo7dik7dt" path="res://clickables/cigarette/cigarette.gd" id="1_qw7gl"]
+[ext_resource type="Script" uid="uid://cos8yo7dik7dt" path="res://visuals/cigarette/cigarette_visual.gd" id="1_qw7gl"]
 
 [node name="Cigarette" type="Node2D" unique_id=1466853867]
 position = Vector2(0, -65)
