@@ -9,19 +9,13 @@ extends Node
 @export var shot_progress_bar: ProgressBar
 @export var cigarette_progress_bars: Array[ProgressBar]
 
-var shot_timer: Timer
 var cigarette_timers: Array[Timer]
 
-func _ready() -> void:
-	shot_timer = Timer.new()
-	shot_timer.one_shot = true
-	shot_timer.wait_time = shot_duration
-	shot_timer.timeout.connect(_on_shot_timer_timeout)
-	add_child(shot_timer)
+var _most_recent_shot_timer: Timer
 	
 func _process(_delta: float) -> void:
-	if shot_timer:
-		shot_progress_bar.value = 1.0 - shot_timer.time_left / shot_timer.wait_time 
+	if _most_recent_shot_timer:
+		shot_progress_bar.value = 1.0 - _most_recent_shot_timer.time_left / _most_recent_shot_timer.wait_time 
 		
 	for i in len(cigarette_timers):
 		cigarette_progress_bars[i].value = cigarette_timers[i].time_left / cigarette_timers[i].wait_time 
@@ -29,7 +23,13 @@ func _process(_delta: float) -> void:
 #TODO: handle click elsewhere
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("click"):
-		shot_timer.start()
+		_most_recent_shot_timer = Timer.new()
+		_most_recent_shot_timer.one_shot = true
+		_most_recent_shot_timer.wait_time = shot_duration
+		_most_recent_shot_timer.timeout.connect(_on_shot_timer_timeout)
+		add_child(_most_recent_shot_timer)
+		
+		_most_recent_shot_timer.start()
 		
 func _on_shot_timer_timeout() -> void:
 	# create new cigarette timer
