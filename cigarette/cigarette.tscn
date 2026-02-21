@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://gbb7l6khrst1"]
+
+[ext_resource type="Script" uid="uid://djcdbdbwyv1g" path="res://cigarette/cigarette.gd" id="1_smraf"]
+[ext_resource type="PackedScene" uid="uid://bw2jpg7jj48i2" path="res://cigarette/visuals/cigarette_visual.tscn" id="1_tv8qm"]
+
+[node name="Cigarette" type="Node2D" unique_id=958171948 node_paths=PackedStringArray("smoke_timer")]
+script = ExtResource("1_smraf")
+smoke_timer = NodePath("Timer")
+
+[node name="CigaretteVisual" parent="." unique_id=1466853867 instance=ExtResource("1_tv8qm")]
+
+[node name="Timer" type="Timer" parent="." unique_id=818884300]
+wait_time = 5.0
+one_shot = true

@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://bw2jpg7jj48i2"]
 
-[ext_resource type="Script" uid="uid://cos8yo7dik7dt" path="res://visuals/cigarette/cigarette_visual.gd" id="1_qw7gl"]
+[ext_resource type="Script" uid="uid://cos8yo7dik7dt" path="res://cigarette/visuals/cigarette_visual.gd" id="1_qw7gl"]
 
-[node name="Cigarette" type="Node2D" unique_id=1466853867]
-position = Vector2(0, -65)
-scale = Vector2(0.5, 0.5)
+[node name="CigaretteVisual" type="Node2D" unique_id=1466853867]
+z_index = -1
+z_as_relative = false
 script = ExtResource("1_qw7gl")
+wind_up_distance = 20.0
+wind_up_duration = 0.2
+arc_end_angle = 163.1
+arc_end_scale = Vector2(2, 1)
+settle_min_angle = 10.0
+settle_max_angle = 20.0
+settle_duration = 0.5
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=870719723]
 anchors_preset = 5

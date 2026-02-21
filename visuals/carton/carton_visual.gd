@@ -3,7 +3,8 @@ extends Node2D
 
 @export var click_area: Area2D
 @export var debug_visual: Node2D
-@export var debug_cigarette: CigaretteVisual
+@export var debug_cigarette: Cigarette
+@export var debug_cigarette_visual: CigaretteVisual
 
 @export_category("Anim Parameters")
 
@@ -36,11 +37,15 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 	
 	if event.is_action_pressed("click"):
 		_anim_squeeze()
-		debug_cigarette.anim_windup()
+		debug_cigarette_visual.anim_windup()
 		
 	if event.is_action_released("click"):
 		_anim_release()
-		debug_cigarette.anim_arc(debug_arc_duration)
+		debug_cigarette_visual.anim_arc(debug_arc_duration)
+		
+		#TODO: remove
+		await get_tree().create_timer(debug_arc_duration)
+		debug_cigarette._start_smoke()
 		
 func _on_click_area_mouse_entered() -> void:
 	_anim_tilt()
