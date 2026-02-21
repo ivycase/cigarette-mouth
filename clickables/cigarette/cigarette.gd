@@ -30,12 +30,12 @@ func anim_windup() -> void:
 	
 
 func anim_arc(duration: float) -> void:
-	var settle_angle: float = arc_end_angle + [-1, 1].pick_random() * randf_range(settle_min_angle, settle_max_angle)
+	var settle_angle: float = arc_end_angle + randf_range(settle_min_angle, settle_max_angle)
 	
 	_debug_tween = get_tree().create_tween().set_parallel()
-	_debug_tween.tween_method(_set_arc_position, 0.0, 1.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_debug_tween.tween_property(self, "scale", arc_end_scale, duration).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
-	_debug_tween.tween_property(self, "rotation_degrees", settle_angle, duration * 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_debug_tween.tween_method(_set_arc_position, 0.0, 1.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_debug_tween.tween_property(self, "scale", arc_end_scale, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_debug_tween.tween_property(self, "rotation_degrees", settle_angle, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	
 	await _debug_tween.finished
 	anim_settle()
