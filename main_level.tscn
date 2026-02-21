@@ -58,7 +58,7 @@ position = Vector2(135, 350)
 [node name="Mouth" type="Node2D" parent="." unique_id=980037226]
 
 [node name="CigaretteContainer" parent="Mouth" unique_id=729049616 node_paths=PackedStringArray("hold_markers") instance=ExtResource("2_bhu08")]
-modulate = Color(1, 1, 1, 0.050980393)
+modulate = Color(1, 1, 1, 0)
 hold_markers = [NodePath("Marker2D"), NodePath("Marker2D8"), NodePath("Marker2D7"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D6"), NodePath("Marker2D4"), NodePath("Marker2D5")]
 max_cigarettes = 3
 
