@@ -1,6 +1,8 @@
 class_name Cigarette
 extends Node2D
 
+signal complete
+
 @export var visuals: CigaretteVisual
 
 @export_category("Debug")
@@ -33,3 +35,8 @@ func _start_smoke() -> void:
 func _end_smoke() -> void:
 	Currency.add_currency(Currency.CurrencyType.SPARKS, worth)
 	Currency.get_currency_amount(Currency.CurrencyType.SPARKS)
+	
+	complete.emit()
+	queue_free()
+	
+	

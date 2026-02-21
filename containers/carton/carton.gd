@@ -18,9 +18,10 @@ func _ready() -> void:
 	replenish_cigarettes()
 	
 func activate_next_cigarette() -> void:
+	var target_marker: Marker2D = target_container.next_available_hold_marker()
 	var success: bool = target_container.try_add_cigarette(_next_cigarette)
 	if success:
-		_next_cigarette.set_arc_end_marker(target_container.next_available_hold_marker())
+		_next_cigarette.set_arc_end_marker(target_marker)
 		#TODO: remove
 		get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette._start_smoke)
 	else:
@@ -30,7 +31,7 @@ func activate_next_cigarette() -> void:
 	
 	_next_cigarette.visuals.anim_arc(debug_arc_duration)
 
-	_next_cigarette = container.pop_cigarette(0)
+	_next_cigarette = container.pop_first_cigarette()
 	
 func replenish_cigarettes() -> void:
 	for i in container.max_cigarettes:
@@ -41,7 +42,7 @@ func replenish_cigarettes() -> void:
 		
 		container.add_cigarette(cig)
 		
-	_next_cigarette = container.pop_cigarette(0)
+	_next_cigarette = container.pop_first_cigarette()
 
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if !(event is InputEventMouseButton):
