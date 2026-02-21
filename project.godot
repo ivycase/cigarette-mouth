@@ -15,6 +15,10 @@ run/main_scene="uid://cttnrsh27ept5"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Currency="*uid://cp1fmiov2jnhd"
+
 [editor]
 
 version_control/plugin_name="GitPlugin"
