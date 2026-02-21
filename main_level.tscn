@@ -23,6 +23,7 @@ position = Vector2(135, 350)
 start_point = NodePath("../StartPoint")
 bezier_curve = NodePath("../../BezierControls")
 wind_up_distance = 20.0
+wind_up_duration = 0.2
 arc_end_angle = 163.1
 arc_end_scale = Vector2(2, 1)
 settle_min_angle = 10.0

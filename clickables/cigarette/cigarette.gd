@@ -26,7 +26,7 @@ func anim_windup() -> void:
 	_reset_position()
 	
 	_debug_tween = get_tree().create_tween().set_parallel()
-	_debug_tween.tween_property(self, "position", _initial_position + wind_up_distance * transform.y, wind_up_duration).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
+	_debug_tween.tween_property(self, "position", _initial_position + wind_up_distance * transform.y, wind_up_duration).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_IN_OUT)
 	
 
 func anim_arc(duration: float) -> void:
@@ -42,9 +42,9 @@ func anim_arc(duration: float) -> void:
 	
 func anim_settle() -> void:
 	_debug_tween = get_tree().create_tween().set_parallel()
-	_debug_tween.tween_property(self, "rotation_degrees", arc_end_angle, settle_duration).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_OUT)
-	_debug_tween.tween_property(self, "scale", arc_end_scale * settle_bounce_amount, settle_duration * 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_debug_tween.tween_property(self, "scale", arc_end_scale, settle_duration * 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_duration * 0.5)
+	_debug_tween.tween_property(self, "rotation_degrees", arc_end_angle, settle_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	_debug_tween.tween_property(self, "scale", arc_end_scale * settle_bounce_amount, settle_duration * 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_debug_tween.tween_property(self, "scale", arc_end_scale, settle_duration * 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(settle_duration * 0.5)
 	
 func _set_arc_position(t: float) -> void:
 	global_position = bezier_curve.cubic_bezier(t, start_point.global_position)
