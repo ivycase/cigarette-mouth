@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://mtdamesl1eem"]
+
+[ext_resource type="Script" uid="uid://dlyihcrk7oga7" path="res://timing/timing_manager.gd" id="1_84jyy"]
+
+[node name="TimingDemo" type="Control" unique_id=1520781483]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=851967992]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -459.0
+offset_top = -106.0
+offset_right = -317.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+max_value = 1.0
+
+[node name="ProgressBar2" type="ProgressBar" parent="." unique_id=574183566]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = 89.0
+offset_right = 25.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+max_value = 1.0
+fill_mode = 2
+
+[node name="ProgressBar3" type="ProgressBar" parent="." unique_id=368208227]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 467.0
+offset_top = -274.0
+offset_right = 517.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+max_value = 1.0
+fill_mode = 3
+
+[node name="TimingManager" type="Node" parent="." unique_id=1125053859 node_paths=PackedStringArray("shot_progress_bar", "cigarette_progress_bar", "bonus_progress_bar")]
+script = ExtResource("1_84jyy")
+shot_duration = 0.2
+cigarette_duration = 2.0
+shot_progress_bar = NodePath("../ProgressBar")
+cigarette_progress_bar = NodePath("../ProgressBar2")
+bonus_progress_bar = NodePath("../ProgressBar3")
