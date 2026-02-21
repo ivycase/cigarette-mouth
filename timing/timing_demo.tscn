@@ -103,9 +103,29 @@ size_flags_vertical = 1
 max_value = 1.0
 fill_mode = 2
 
+[node name="CigProgress4" type="ProgressBar" parent="." unique_id=1347652541]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 181.99994
+offset_top = 89.0
+offset_right = 231.99994
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.12166627
+size_flags_horizontal = 8
+size_flags_vertical = 1
+max_value = 1.0
+fill_mode = 2
+
 [node name="TimingManager" type="Node" parent="." unique_id=1125053859 node_paths=PackedStringArray("bonus_progress_bar", "shot_progress_bar", "cigarette_progress_bars")]
 script = ExtResource("1_84jyy")
 cigarette_duration = 5.0
 bonus_progress_bar = NodePath("../BonusProgress")
 shot_progress_bar = NodePath("../ProgressBar")
-cigarette_progress_bars = [NodePath("../CigProgress"), NodePath("../CigProgress2"), NodePath("../CigProgress3")]
+cigarette_progress_bars = [NodePath("../CigProgress"), NodePath("../CigProgress2"), NodePath("../CigProgress3"), NodePath("../CigProgress4")]
