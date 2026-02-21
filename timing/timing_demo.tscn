@@ -68,8 +68,8 @@ fill_mode = 3
 
 [node name="TimingManager" type="Node" parent="." unique_id=1125053859 node_paths=PackedStringArray("shot_progress_bar", "cigarette_progress_bar", "bonus_progress_bar")]
 script = ExtResource("1_84jyy")
-shot_duration = 0.2
-cigarette_duration = 2.0
+cigarette_duration = 5.0
+bonus_window_duration = 2.0
 shot_progress_bar = NodePath("../ProgressBar")
 cigarette_progress_bar = NodePath("../ProgressBar2")
 bonus_progress_bar = NodePath("../ProgressBar3")

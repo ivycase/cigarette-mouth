@@ -57,7 +57,8 @@ func _on_shot_timer_timeout() -> void:
 	
 	# if bonus timer active, give bonus
 	if !bonus_timer.is_stopped():
-		print("bonus get!")
+		print("bonus: %s" % (bonus_timer.wait_time / bonus_timer.time_left * 1000.0))
+		bonus_timer.stop()
 		
 func _on_cigarette_timer_timeout(_timer: Timer) -> void:
 	# start bonus timer
