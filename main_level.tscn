@@ -1,11 +1,43 @@
 [gd_scene format=3 uid="uid://cttnrsh27ept5"]
 
+[ext_resource type="Script" uid="uid://0e3c4i8s7a8w" path="res://ui/bonus_progress_bar.gd" id="1_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://b3u1phlafusw4" path="res://visuals/bezier/bezier_controls.tscn" id="1_bw3m6"]
 [ext_resource type="PackedScene" uid="uid://dbpjvf2qthbar" path="res://containers/cigarette_container.tscn" id="2_bhu08"]
 [ext_resource type="PackedScene" uid="uid://bw2jpg7jj48i2" path="res://cigarette/visuals/cigarette_visual.tscn" id="3_05as6"]
 [ext_resource type="PackedScene" uid="uid://dn2gqlcqcinkn" path="res://containers/carton/carton.tscn" id="4_05as6"]
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
+
+[node name="TimingDemo" type="Control" parent="." unique_id=1520781483]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 517.0
+offset_top = 323.0
+offset_right = 517.0
+offset_bottom = 323.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BonusProgress" type="ProgressBar" parent="TimingDemo" unique_id=549586379]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 42.0
+offset_top = -302.0
+offset_right = 555.0
+offset_bottom = -256.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+max_value = 1.0
+script = ExtResource("1_5ymk8")
 
 [node name="Carton" parent="." unique_id=60993000 node_paths=PackedStringArray("target_container", "fail_marker") instance=ExtResource("4_05as6")]
 position = Vector2(108, 469)

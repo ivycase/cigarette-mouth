@@ -31,6 +31,7 @@ func set_arc_end_marker(end_marker: Marker2D) -> void:
 
 func _start_smoke() -> void:
 	smoke_timer.start()
+	Timing.start_cigarette_timer()
 	
 func _end_smoke() -> void:
 	Currency.add_currency(Currency.CurrencyType.SPARKS, worth)
