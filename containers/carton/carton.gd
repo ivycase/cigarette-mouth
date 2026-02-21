@@ -2,12 +2,14 @@ class_name Carton
 extends Node2D
 
 @export var container: CigaretteContainer
+@export var target_container: CigaretteContainer
 @export var visuals: CartonVisual
 @export var click_area: Area2D
 
 @export_category("Debug")
 @export var debug_arc_duration: float = 1.0
 @export var cigarette_scene: PackedScene
+@export var fail_marker: Marker2D
 
 var _next_cigarette: Cigarette
 
@@ -16,7 +18,7 @@ func _ready() -> void:
 		var cig: Cigarette = cigarette_scene.instantiate()
 		get_parent().add_child.call_deferred(cig)
 		
-		cig.global_position = container.next_available_hold_position()
+		cig.global_position = container.next_available_hold_marker().global_position
 		
 		container.add_cigarette(cig)
 		
@@ -36,10 +38,17 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 		visuals.anim_release()
 		
 		if _next_cigarette:
-			_next_cigarette.visuals.anim_arc(debug_arc_duration)
+			var success: bool = target_container.try_add_cigarette(_next_cigarette)
+			if success:
+				_next_cigarette.set_arc_end_marker(target_container.next_available_hold_marker())
+				#TODO: remove
+				get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette._start_smoke)
+			else:
+				_next_cigarette.set_arc_end_marker(fail_marker)
+				#TODO: remove
+				get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette.queue_free)
 			
-			#TODO: remove
-			get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette._start_smoke)
+			_next_cigarette.visuals.anim_arc(debug_arc_duration)
 		
 			_next_cigarette = container.pop_cigarette(0)
 		

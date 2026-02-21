@@ -21,6 +21,11 @@ func _process(_delta: float) -> void:
 	
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, smoke_timer.time_left * 5.0, Color.WHITE, false)
+	
+func set_arc_end_marker(end_marker: Marker2D) -> void:
+	visuals.bezier_curve.end_point = end_marker
+	visuals.arc_end_angle = end_marker.rotation_degrees
+	visuals.arc_end_scale = end_marker.scale
 
 func _start_smoke() -> void:
 	smoke_timer.start()

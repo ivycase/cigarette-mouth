@@ -15,6 +15,7 @@ bezier_scene = ExtResource("3_dsn5x")
 
 [node name="CigaretteVisual" parent="." unique_id=1466853867 node_paths=PackedStringArray("start_point") instance=ExtResource("1_tv8qm")]
 start_point = NodePath("../Origin")
+arc_end_angle = 0.0
 
 [node name="Timer" type="Timer" parent="." unique_id=818884300]
 wait_time = 5.0

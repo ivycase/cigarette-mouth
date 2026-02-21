@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bh7ymxqkj34fo" path="res://visuals/bezier/bezier.gd" id="1_c25mw"]
 
 [node name="BezierControls" type="Node2D" unique_id=27044555 node_paths=PackedStringArray("dummy_start_point", "control_point_1", "control_point_2", "end_point")]
+visible = false
 top_level = true
 script = ExtResource("1_c25mw")
 dummy_start_point = NodePath("DummyStartPoint")

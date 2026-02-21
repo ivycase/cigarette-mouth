@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dbpjvf2qthbar"]
-
-[ext_resource type="Script" uid="uid://2eesfujbod66" path="res://containers/cigarette_container.gd" id="1_f8sap"]
-
-[node name="CigaretteContainer" type="Node2D" unique_id=729049616]
-script = ExtResource("1_f8sap")

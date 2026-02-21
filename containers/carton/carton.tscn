@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://r0c00fyclgsm" path="res://containers/carton/visuals/carton_visual.tscn" id="1_0enj2"]
 [ext_resource type="Script" uid="uid://dcq4d3e0mlpdx" path="res://containers/carton/carton.gd" id="1_m54g2"]
 [ext_resource type="PackedScene" uid="uid://gbb7l6khrst1" path="res://cigarette/cigarette.tscn" id="2_ulucd"]
-[ext_resource type="PackedScene" uid="uid://dbpjvf2qthbar" path="res://containers/CigaretteContainer.tscn" id="3_s4g3x"]
+[ext_resource type="PackedScene" uid="uid://dbpjvf2qthbar" path="res://containers/cigarette_container.tscn" id="3_s4g3x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m54g2"]
 size = Vector2(154.16661, 214.99991)
