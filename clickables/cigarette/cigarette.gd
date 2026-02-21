@@ -35,7 +35,7 @@ func anim_arc(duration: float) -> void:
 	_debug_tween = get_tree().create_tween().set_parallel()
 	_debug_tween.tween_method(_set_arc_position, 0.0, 1.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	_debug_tween.tween_property(self, "scale", arc_end_scale, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_debug_tween.tween_property(self, "rotation_degrees", settle_angle, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_debug_tween.tween_property(self, "rotation_degrees", settle_angle, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	
 	await _debug_tween.finished
 	anim_settle()
