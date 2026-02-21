@@ -10,9 +10,10 @@ extends Node2D
 @export var debug_arc_duration: float = 1.0
 @export var cigarette_scene: PackedScene
 @export var fail_marker: Marker2D
+@export var replenish_duration: float = 1.0
 
 var _next_cigarette: Cigarette
-var _is_mid_squeeze: bool
+var _disable_click: bool
 
 func _ready() -> void:
 	replenish_cigarettes()
@@ -33,6 +34,13 @@ func activate_next_cigarette() -> void:
 
 	_next_cigarette = container.pop_first_cigarette()
 	
+	if !_next_cigarette:
+		_disable_click = true
+		await get_tree().create_timer(replenish_duration).timeout
+		_disable_click = false
+		
+		replenish_cigarettes()
+	
 func replenish_cigarettes() -> void:
 	for i in container.max_cigarettes:
 		var cig: Cigarette = cigarette_scene.instantiate()
@@ -41,28 +49,28 @@ func replenish_cigarettes() -> void:
 		cig.global_position = container.next_available_hold_marker().global_position
 		
 		container.add_cigarette(cig)
-		
+	
 	_next_cigarette = container.pop_first_cigarette()
 
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if !(event is InputEventMouseButton):
 		return
 	
-	if !_is_mid_squeeze and event.is_action_pressed("click"):
+	if !_disable_click and event.is_action_pressed("click"):
 		visuals.anim_squeeze()
 		
 		if _next_cigarette:
 			_next_cigarette.visuals.anim_windup()
 		
-	if !_is_mid_squeeze and event.is_action_released("click"):
-		_is_mid_squeeze = true
+	if !_disable_click and event.is_action_released("click"):
 		visuals.anim_release()
-		get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout.connect(set_deferred.bind("_is_mid_squeeze", false)) # whyy
 		
 		if _next_cigarette:
 			activate_next_cigarette()
-		else:
-			replenish_cigarettes()
+			
+		_disable_click = true
+		await get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout
+		_disable_click = false
 		
 func _on_click_area_mouse_entered() -> void:
 	visuals.anim_tilt()
