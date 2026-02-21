@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dn2gqlcqcinkn"]
+
+[ext_resource type="PackedScene" uid="uid://r0c00fyclgsm" path="res://containers/carton/visuals/carton_visual.tscn" id="1_0enj2"]
+[ext_resource type="Script" uid="uid://dcq4d3e0mlpdx" path="res://containers/carton/carton.gd" id="1_m54g2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m54g2"]
+size = Vector2(154.16661, 214.99991)
+
+[node name="Carton" type="Node2D" unique_id=60993000 node_paths=PackedStringArray("visuals", "click_area")]
+script = ExtResource("1_m54g2")
+visuals = NodePath("CartonVisual")
+click_area = NodePath("ClickArea")
+
+[node name="CartonVisual" parent="." unique_id=864136102 instance=ExtResource("1_0enj2")]
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=626739387]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1100154925]
+position = Vector2(0, 17.499996)
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_m54g2")
+
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
+[connection signal="mouse_entered" from="ClickArea" to="." method="_on_click_area_mouse_entered"]
+[connection signal="mouse_exited" from="ClickArea" to="." method="_on_click_area_mouse_exited"]

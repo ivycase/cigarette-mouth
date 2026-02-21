@@ -1,6 +1,8 @@
 class_name Cigarette
 extends Node2D
 
+@export var visuals: CigaretteVisual
+
 @export_category("Debug")
 @export var worth: int = 10
 @export var smoke_timer: Timer

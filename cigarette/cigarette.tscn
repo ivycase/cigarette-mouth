@@ -5,6 +5,7 @@
 
 [node name="Cigarette" type="Node2D" unique_id=958171948 node_paths=PackedStringArray("smoke_timer")]
 script = ExtResource("1_smraf")
+worth = null
 smoke_timer = NodePath("Timer")
 
 [node name="CigaretteVisual" parent="." unique_id=1466853867 instance=ExtResource("1_tv8qm")]

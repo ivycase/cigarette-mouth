@@ -1,20 +1,14 @@
 [gd_scene format=3 uid="uid://r0c00fyclgsm"]
 
-[ext_resource type="Script" uid="uid://ch7f6203oc2k0" path="res://visuals/carton/carton_visual.gd" id="1_eq1no"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6nngp"]
-size = Vector2(154.16661, 214.99991)
+[ext_resource type="Script" uid="uid://ch7f6203oc2k0" path="res://containers/carton/visuals/carton_visual.gd" id="1_eq1no"]
 
 [node name="Carton" type="Node2D" unique_id=864136102 node_paths=PackedStringArray("click_area", "debug_visual")]
 script = ExtResource("1_eq1no")
-click_area = NodePath("ClickArea")
+click_area = NodePath("")
 debug_visual = NodePath("Visual")
 squeeze_scale = Vector2(1.1, 0.9)
 squeeze_duration = 0.3
-debug_arc_duration = null
 tilt_angle = 10.0
-tilt_duration = null
-mouse_over_bounce_amount = null
 
 [node name="Visual" type="Node2D" parent="." unique_id=1461788595]
 
@@ -53,14 +47,3 @@ scale = Vector2(1.1995835, 0.9996523)
 pivot_offset_ratio = Vector2(0.5, 0.2)
 mouse_filter = 2
 color = Color(0.042936668, 0.25701186, 0.24912149, 1)
-
-[node name="ClickArea" type="Area2D" parent="." unique_id=430856614]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1823602566]
-position = Vector2(0, 17.499996)
-scale = Vector2(1.0000004, 1.0000004)
-shape = SubResource("RectangleShape2D_6nngp")
-
-[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
-[connection signal="mouse_entered" from="ClickArea" to="." method="_on_click_area_mouse_entered"]
-[connection signal="mouse_exited" from="ClickArea" to="." method="_on_click_area_mouse_exited"]
