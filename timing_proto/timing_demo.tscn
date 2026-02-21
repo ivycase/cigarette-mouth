@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mtdamesl1eem"]
 
-[ext_resource type="Script" uid="uid://dlyihcrk7oga7" path="res://timing/timing_manager.gd" id="1_84jyy"]
+[ext_resource type="Script" uid="uid://dlyihcrk7oga7" path="res://timing_proto/timing_manager.gd" id="1_84jyy"]
 
 [node name="TimingDemo" type="Control" unique_id=1520781483]
 layout_mode = 3
