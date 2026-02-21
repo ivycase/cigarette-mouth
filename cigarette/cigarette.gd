@@ -6,9 +6,15 @@ extends Node2D
 @export_category("Debug")
 @export var worth: int = 10
 @export var smoke_timer: Timer
+@export var bezier_scene: PackedScene
 
 func _ready() -> void:
 	smoke_timer.timeout.connect(_end_smoke)
+	
+	var new_bezier: Bezier = bezier_scene.instantiate()
+	new_bezier.global_position = visuals.start_point.global_position
+	add_child(new_bezier)
+	visuals.bezier_curve = new_bezier
 	
 func _process(_delta: float) -> void:
 	queue_redraw()

@@ -2,13 +2,19 @@
 
 [ext_resource type="Script" uid="uid://djcdbdbwyv1g" path="res://cigarette/cigarette.gd" id="1_smraf"]
 [ext_resource type="PackedScene" uid="uid://bw2jpg7jj48i2" path="res://cigarette/visuals/cigarette_visual.tscn" id="1_tv8qm"]
+[ext_resource type="PackedScene" uid="uid://b3u1phlafusw4" path="res://visuals/bezier/bezier_controls.tscn" id="3_dsn5x"]
 
-[node name="Cigarette" type="Node2D" unique_id=958171948 node_paths=PackedStringArray("smoke_timer")]
+[node name="Cigarette" type="Node2D" unique_id=958171948 node_paths=PackedStringArray("visuals", "smoke_timer")]
+top_level = true
 script = ExtResource("1_smraf")
-worth = null
+visuals = NodePath("CigaretteVisual")
 smoke_timer = NodePath("Timer")
+bezier_scene = ExtResource("3_dsn5x")
 
-[node name="CigaretteVisual" parent="." unique_id=1466853867 instance=ExtResource("1_tv8qm")]
+[node name="Origin" type="Marker2D" parent="." unique_id=379833208]
+
+[node name="CigaretteVisual" parent="." unique_id=1466853867 node_paths=PackedStringArray("start_point") instance=ExtResource("1_tv8qm")]
+start_point = NodePath("../Origin")
 
 [node name="Timer" type="Timer" parent="." unique_id=818884300]
 wait_time = 5.0
