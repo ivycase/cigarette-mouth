@@ -32,6 +32,7 @@ func _process(_delta: float) -> void:
 		shot_progress_bar.value = 1.0 - _most_recent_shot_timer.time_left / _most_recent_shot_timer.wait_time 
 		
 	for i in len(cigarette_timers):
+		if i >= len(cigarette_progress_bars): break
 		cigarette_progress_bars[i].value = cigarette_timers[i].time_left / cigarette_timers[i].wait_time
 	
 	for i in len(cigarette_progress_bars) - len(cigarette_timers):
