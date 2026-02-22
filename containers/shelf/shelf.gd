@@ -6,12 +6,6 @@ extends Control
 
 var slots: Array[Control]
 
-func _ready() -> void:
-	for i in 10:
-		var new_slot: Control = create_slot()
-		new_slot.modulate = Color(i * 0.1, i * 0.1, 0.0)
-		await get_tree().create_timer(0.5).timeout
-		
 func create_slot(do_middle_sorting: bool = true) -> Control:
 	var new_slot: Control = slot_scene.instantiate()
 	container.add_child.call_deferred(new_slot)
