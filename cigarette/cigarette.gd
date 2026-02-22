@@ -25,7 +25,7 @@ func _ready() -> void:
 	visuals.bezier_curve = new_bezier
 	
 func _process(delta: float) -> void:
-	queue_redraw()
+	# TODO: do this in visual?
 	
 	if !_do_update_position:
 		return
@@ -42,14 +42,10 @@ func _process(delta: float) -> void:
 	var target_angle: float = 90 + rad_to_deg(origin_marker.global_position.angle_to_point(get_viewport().get_visible_rect().size * Vector2(0.5, 1.5)))
 	visuals.rotation_degrees = lerp(visuals.rotation_degrees, target_angle, delta * position_update_speed)
 	
-func _draw() -> void:
-	if _smoke_timer:
-		draw_circle(Vector2.ZERO, _smoke_timer.time_left * 5.0, Color.WHITE, false)
-	
 func activate(target_shelf: Shelf) -> void:
 	_do_update_position = false
 	
-	if !Stock.check_full(Stock.Type.LIT_CIGARETTES):
+	if Stock.try_add(Stock.Type.LIT_CIGARETTES):
 		var shot_timer: Timer = Timing.create_shot_timer()
 		shot_timer.timeout.connect(_start_smoke)
 		
@@ -74,13 +70,6 @@ func set_arc_end_marker(end_marker: Marker2D) -> void:
 
 func _start_smoke() -> void:
 	update_position()
-	
-	var success: bool = Stock.try_add(Stock.Type.LIT_CIGARETTES)
-	
-	if !success:
-		await Timing.cigarette_timer_timeout
-		_start_smoke()
-		return
 	
 	_smoke_timer = Timing.create_cigarette_timer()
 	_smoke_timer.timeout.connect(_end_smoke)
