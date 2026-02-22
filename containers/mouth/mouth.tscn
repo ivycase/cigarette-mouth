@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://c0rhrhly2v0jn"]
 
 [ext_resource type="Script" uid="uid://yvo2onjbtgk7" path="res://containers/mouth/mouth.gd" id="1_1d1bu"]
+[ext_resource type="PackedScene" uid="uid://fkcd8gasod5l" path="res://containers/shelf/shelf.tscn" id="2_1d1bu"]
 
 [node name="Mouth" type="Node2D" unique_id=1923189056]
 script = ExtResource("1_1d1bu")
+
+[node name="Shelf" parent="." unique_id=683217144 instance=ExtResource("2_1d1bu")]

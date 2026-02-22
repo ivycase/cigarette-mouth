@@ -25,18 +25,13 @@ func _ready() -> void:
 	replenish()
 	
 func activate_next_cigarette() -> void:
-	var cigarette: Cigarette = contents.pop_back()
-	
-	cigarette.origin_marker = null
-	
-	cigarette.set_arc_end_marker(fail_marker)
-	cigarette.activate()
-	
 	var slot: Slot = shelf.remove_last_slot()
 	slot.queue_free()
 	
-	for cig in contents:
-		cig.update_position()
+	var cigarette: Cigarette = contents.pop_back()
+	cigarette.origin_marker = null
+	cigarette.set_arc_end_marker(fail_marker)
+	cigarette.activate(target_shelf)
 	
 	if len(contents) <= 0:
 		_disable_click = true

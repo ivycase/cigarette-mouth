@@ -9,7 +9,7 @@ signal complete
 @export_category("Debug")
 @export var worth: int = 10
 @export var bezier_scene: PackedScene
-@export var position_update_speed: float = 2.5
+@export var position_update_speed: float = 0.75
 
 var _do_update_position: bool
 var _smoke_timer: Timer
@@ -36,19 +36,32 @@ func _process(delta: float) -> void:
 		
 	visuals.global_position = lerp(visuals.global_position, origin_marker.global_position, delta * position_update_speed)
 	
-	if visuals.global_position.distance_to(origin_marker.global_position) <= 0.01:
-		_do_update_position = false
+	if visuals.is_rotating:
 		return
+		
+	var target_angle: float = 90 + rad_to_deg(origin_marker.global_position.angle_to_point(get_viewport().get_visible_rect().size * Vector2(0.5, 1.5)))
+	visuals.rotation_degrees = lerp(visuals.rotation_degrees, target_angle, delta * position_update_speed)
 	
 func _draw() -> void:
 	if _smoke_timer:
 		draw_circle(Vector2.ZERO, _smoke_timer.time_left * 5.0, Color.WHITE, false)
 	
-func activate() -> void:
-	var shot_timer: Timer = Timing.create_shot_timer()
-	shot_timer.timeout.connect(_start_smoke)
-	
+func activate(target_shelf: Shelf) -> void:
 	_do_update_position = false
+	
+	if !Stock.check_full(Stock.Type.LIT_CIGARETTES):
+		var shot_timer: Timer = Timing.create_shot_timer()
+		shot_timer.timeout.connect(_start_smoke)
+		
+		var slot: Slot = target_shelf.create_slot()
+		complete.connect(target_shelf.remove_slot.bind(slot))
+		complete.connect(slot.queue_free)
+		
+		await get_tree().process_frame
+		
+		origin_marker = slot.marker
+		set_arc_end_marker(slot.marker)
+	
 	visuals.anim_arc(Timing.shot_duration) #TODO: use global stats
 	
 func update_position() -> void:
@@ -57,10 +70,11 @@ func update_position() -> void:
 	
 func set_arc_end_marker(end_marker: Marker2D) -> void:
 	visuals.bezier_curve.end_point = end_marker
-	visuals.arc_end_angle = end_marker.rotation_degrees
-	visuals.arc_end_scale = end_marker.scale
+	visuals.arc_end_angle = 90 + rad_to_deg(end_marker.global_position.angle_to_point(get_viewport().get_visible_rect().size * Vector2(0.5, 1.5)))
 
 func _start_smoke() -> void:
+	update_position()
+	
 	var success: bool = Stock.try_add(Stock.Type.LIT_CIGARETTES)
 	
 	if !success:

@@ -41,9 +41,10 @@ size_flags_vertical = 1
 max_value = 1.0
 script = ExtResource("1_5ymk8")
 
-[node name="Carton" parent="." unique_id=60993000 node_paths=PackedStringArray("shelf", "fail_marker") instance=ExtResource("4_05as6")]
+[node name="Carton" parent="." unique_id=60993000 node_paths=PackedStringArray("shelf", "target_shelf", "fail_marker") instance=ExtResource("4_05as6")]
 position = Vector2(108, 469)
 shelf = NodePath("Shelf")
+target_shelf = NodePath("../Mouth/Shelf")
 fail_marker = NodePath("FailMarker")
 
 [node name="FailMarker" type="Marker2D" parent="Carton" unique_id=379244003]
@@ -143,4 +144,18 @@ end_point = NodePath("../OldMouth/CigaretteContainer/Marker2D")
 
 [node name="Mouth" parent="." unique_id=1923189056 instance=ExtResource("7_ctebd")]
 
+[node name="Shelf" parent="Mouth" index="0" unique_id=683217144]
+offset_left = 575.0
+offset_top = 619.0
+offset_right = 703.0
+offset_bottom = 696.0
+
+[node name="CenterContainer" parent="Mouth/Shelf" index="0" unique_id=357354104]
+offset_left = -227.0
+offset_top = -46.0
+offset_right = 133.0
+offset_bottom = -46.0
+
 [editable path="Carton/Shelf"]
+[editable path="Mouth"]
+[editable path="Mouth/Shelf"]

@@ -14,6 +14,8 @@ extends Node2D
 @export var settle_duration: float = 0.1
 @export var settle_bounce_amount: float = 1.1
 
+var is_rotating: bool
+
 var _initial_scale: Vector2
 var _debug_tween: Tween
 
@@ -27,6 +29,8 @@ func anim_windup() -> void:
 	_debug_tween.tween_property(self, "position", position + wind_up_distance * transform.y, wind_up_duration).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_IN_OUT)
 
 func anim_arc(duration: float) -> void:
+	is_rotating = true
+	
 	var settle_angle: float = arc_end_angle + randf_range(settle_min_angle, settle_max_angle)
 	
 	_debug_tween = get_tree().create_tween().set_parallel()
@@ -42,6 +46,10 @@ func anim_settle() -> void:
 	_debug_tween.tween_property(self, "rotation_degrees", arc_end_angle, settle_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	_debug_tween.tween_property(self, "scale", arc_end_scale * settle_bounce_amount, settle_duration * 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_debug_tween.tween_property(self, "scale", arc_end_scale, settle_duration * 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(settle_duration * 0.5)
+	
+	await _debug_tween.finished
+		
+	is_rotating = false
 	
 func _set_arc_position(t: float) -> void:
 	global_position = bezier_curve.cubic_bezier(t, start_point.global_position)

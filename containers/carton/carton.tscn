@@ -11,7 +11,10 @@ size = Vector2(154.16661, 214.99991)
 script = ExtResource("1_m54g2")
 visuals = NodePath("CartonVisual")
 click_area = NodePath("ClickArea")
+debug_arc_duration = null
 cigarette_scene = ExtResource("2_ulucd")
+replenish_duration = null
+max_quantity = null
 
 [node name="CartonVisual" parent="." unique_id=864136102 instance=ExtResource("1_0enj2")]
 

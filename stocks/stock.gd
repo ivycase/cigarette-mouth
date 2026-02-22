@@ -37,7 +37,7 @@ func try_remove(type: Type, amount: int = 1) -> bool:
 	return true
 	
 func check_full(type: Type) -> bool:
-	return max_quantities[type] != -1 and quantities[type] >= max_quantities[type]
+	return max_quantities.get_or_add(type, -1) != -1 and quantities.get_or_add(type, 0) >= max_quantities[type]
 	
 func set_quantity(type: Type, amount: int) -> void:
 	quantities[type] = amount
