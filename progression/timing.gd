@@ -4,23 +4,20 @@ signal shot_timer_timeout
 signal cigarette_timer_timeout
 signal bonus_timer_timeout
 
-@export_category("Debug")
-@export var shot_duration: float = 1.0
-@export var bonus_duration: float = 10.0
-@export var cigarette_duration: float = 5.0
-
 var bonus_timer: Timer
 
 func _ready() -> void:
+	await get_tree().process_frame
+	
 	bonus_timer = Timer.new()
-	bonus_timer.wait_time = bonus_duration # TODO: use global stat
+	bonus_timer.wait_time = Attributes.get_product_value(Attributes.Product.BONUS_DURATION)
 	bonus_timer.timeout.connect(_on_bonus_timer_timeout)
 	add_child(bonus_timer)
 	
 func create_shot_timer() -> Timer:
 	var shot_timer: Timer = Timer.new()
 	shot_timer.one_shot = true
-	shot_timer.wait_time = shot_duration # TODO: use global stat
+	shot_timer.wait_time = Attributes.get_product_value(Attributes.Product.SHOT_DURATION)
 	shot_timer.timeout.connect(_on_shot_timer_timeout)
 	add_child(shot_timer)
 	
@@ -31,7 +28,7 @@ func create_shot_timer() -> Timer:
 func create_cigarette_timer() -> Timer:
 	var cig_timer: Timer = Timer.new()
 	cig_timer.one_shot = true
-	cig_timer.wait_time = cigarette_duration # TODO: use global stat
+	cig_timer.wait_time = Attributes.get_product_value(Attributes.Product.SMOKE_DURATION)
 	cig_timer.timeout.connect(_on_cigarette_timer_timeout)
 	add_child(cig_timer)
 	

@@ -7,17 +7,16 @@ extends Node2D
 @export var click_area: Area2D
 
 @export_category("Debug")
-@export var debug_arc_duration: float = 1.0
 @export var cigarette_scene: PackedScene
 @export var fail_marker: Marker2D
-@export var replenish_duration: float = 1.0
-@export var max_quantity: int = 6
 
 var contents: Array[Cigarette]
 
 var _disable_click: bool
 
 func _ready() -> void:
+	var max_quantity: int = Attributes.get_sum_value(Attributes.Sum.CARTON_MAX)
+	
 	Stock.reset_stock(Stock.Type.CARTON_CIGARETTES, max_quantity, max_quantity)
 	shelf.create_n_slots(max_quantity, false) # TODO: use global stats
 	await get_tree().process_frame
@@ -34,6 +33,8 @@ func activate_next_cigarette() -> void:
 	cigarette.activate(target_shelf)
 	
 	if len(contents) <= 0:
+		var replenish_duration: float = Attributes.get_product_value(Attributes.Product.RESTOCK_DURATION)
+		
 		_disable_click = true
 		await get_tree().create_timer(replenish_duration).timeout
 		_disable_click = false
@@ -41,6 +42,8 @@ func activate_next_cigarette() -> void:
 		replenish()
 	
 func replenish() -> void:
+	var max_quantity: int = Attributes.get_sum_value(Attributes.Sum.CARTON_MAX)
+	
 	if max_quantity > len(shelf.slots): # TODO: use global stats
 		shelf.create_n_slots(max_quantity, false) # TODO: use global stats
 		await get_tree().process_frame

@@ -7,7 +7,6 @@ signal complete
 @export var origin_marker: Marker2D
 
 @export_category("Debug")
-@export var worth: int = 10
 @export var bezier_scene: PackedScene
 @export var position_update_speed: float = 0.75
 
@@ -58,7 +57,8 @@ func activate(target_shelf: Shelf) -> void:
 		origin_marker = slot.marker
 		set_arc_end_marker(slot.marker)
 	
-	visuals.anim_arc(Timing.shot_duration) #TODO: use global stats
+	var shot_duration: int = Attributes.get_product_value(Attributes.Product.SHOT_DURATION)
+	visuals.anim_arc(shot_duration)
 	
 func update_position() -> void:
 	visuals.start_point.global_position = origin_marker.global_position
@@ -75,6 +75,8 @@ func _start_smoke() -> void:
 	_smoke_timer.timeout.connect(_end_smoke)
 	
 func _end_smoke() -> void:
+	var worth: int = Attributes.get_sum_value(Attributes.Sum.CIGARETTE_WORTH)
+	
 	Stock.try_add(Stock.Type.SPARKS, worth)
 	Stock.get_quantity(Stock.Type.SPARKS)
 	

@@ -2,8 +2,6 @@ class_name CartonVisual
 extends Node2D
 
 @export var debug_visual: Node2D
-@export var debug_cigarette: Cigarette
-@export var debug_cigarette_visual: CigaretteVisual
 
 @export_category("Anim Parameters")
 

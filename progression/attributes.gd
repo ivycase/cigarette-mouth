@@ -9,33 +9,47 @@ enum Sum
 
 enum Product
 {
+	SHOT_DURATION,
 	SMOKE_DURATION,
-	RESTOCK_DURATION
+	BONUS_DURATION,
+	RESTOCK_DURATION,
 }
 
-var sum_values: Dictionary[Sum, float]
+var sum_values: Dictionary[Sum, int]
 var product_values: Dictionary[Product, float]
 
 func _ready() -> void:
-	for sum in Sum.keys():
+	for sum in len(Sum.keys()):
 		sum_values[sum] = 0
 		
-	for product in Product.keys():
-		sum_values[product] = 1
+	for product in len(Product.keys()):
+		product_values[product] = 1.0
+		
+	set_defaults()
+	
+func set_defaults() -> void:
+	sum_values[Sum.MOUTH_MAX] = 1
+	sum_values[Sum.CARTON_MAX] = 3
+	sum_values[Sum.CIGARETTE_WORTH] = 10
+	
+	product_values[Product.SHOT_DURATION] = 1.0
+	product_values[Product.SMOKE_DURATION] = 5.0
+	product_values[Product.BONUS_DURATION] = 10.0
+	product_values[Product.RESTOCK_DURATION] = 1.0
 
-func add_value(attribute: Sum, addend: float) -> void:
+func add_value(attribute: Sum, addend: int) -> void:
 	sum_values[attribute] += addend
 	
 func multiply_value(attribute: Product, factor: float) -> void:
 	product_values[attribute] *= factor
 	
-func get_sum_value(attribute: Sum) -> float:
+func get_sum_value(attribute: Sum) -> int:
 	return sum_values[attribute]
 	
 func get_product_value(attribute: Product) -> float:
 	return product_values[attribute]
 	
-func set_sum_value(attribute: Sum, value: float) -> void:
+func set_sum_value(attribute: Sum, value: int) -> void:
 	sum_values[attribute] = value
 	
 func set_product_value(attribute: Product, value: float) -> void:
