@@ -49,12 +49,13 @@ func activate(target_shelf: Shelf) -> void:
 	
 	var shot_duration: float = Attributes.get_product_value(Attributes.Product.SHOT_DURATION)
 	
-	if Stock.check_full(Stock.Type.LIT_CIGARETTES) and Timing.soonest_cigarette_timeout() > shot_duration:
-		visuals.anim_arc(shot_duration)
-		return
-		
-	var timer_count: int = len(Timing.shot_timers)
-	if timer_count > 0:
+	var total_cigs: int = Stock.get_quantity(Stock.Type.LIT_CIGARETTES) + Stock.get_quantity(Stock.Type.WAITING_CIGARETTES) + len(Timing.shot_timers) 
+	var max_cigs: int = Stock.get_max_quantity(Stock.Type.LIT_CIGARETTES) + Timing.cigarette_timers_below_threshold(shot_duration)
+	
+	print("total cigs: " + str(total_cigs) + " | max_cigs: " + str(max_cigs))
+	
+	if total_cigs >= max_cigs:
+		print("cig rejected: 3")
 		visuals.anim_arc(shot_duration)
 		return
 		
@@ -82,8 +83,13 @@ func set_arc_end_marker(end_marker: Marker2D) -> void:
 
 func _start_smoke() -> void:
 	update_position()
-	
-	Stock.try_add(Stock.Type.LIT_CIGARETTES)
+
+	if !Stock.try_add(Stock.Type.LIT_CIGARETTES):
+		Stock.try_add(Stock.Type.WAITING_CIGARETTES)
+		await Timing.cigarette_timer_timeout
+		Stock.try_remove(Stock.Type.WAITING_CIGARETTES)
+		_start_smoke()
+		return
 	
 	_smoke_timer = Timing.create_cigarette_timer()
 	_smoke_timer.timeout.connect(_end_smoke)

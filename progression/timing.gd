@@ -51,6 +51,16 @@ func soonest_cigarette_timeout() -> float:
 	print(cigarette_timers[0].time_left)
 	return cigarette_timers[0].time_left
 	
+func cigarette_timers_below_threshold(threshold: float) -> int:
+	var count: int = 0
+	for timer in cigarette_timers:
+		if timer.time_left > threshold:
+			continue
+		
+		count += 1
+	
+	return count
+	
 func _on_shot_timer_timeout() -> void:
 	shot_timers.pop_front()
 	

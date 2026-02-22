@@ -6,7 +6,8 @@ enum Type
 {
 	SPARKS,
 	LIT_CIGARETTES,
-	CARTON_CIGARETTES
+	CARTON_CIGARETTES,
+	WAITING_CIGARETTES
 }
 
 var quantities: Dictionary[Type, int]
