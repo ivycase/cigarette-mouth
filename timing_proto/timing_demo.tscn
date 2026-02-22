@@ -123,9 +123,5 @@ size_flags_vertical = 1
 max_value = 1.0
 fill_mode = 2
 
-[node name="TimingManager" type="Node" parent="." unique_id=1125053859 node_paths=PackedStringArray("bonus_progress_bar", "shot_progress_bar", "cigarette_progress_bars")]
+[node name="TimingManager" type="Node" parent="." unique_id=1125053859]
 script = ExtResource("1_84jyy")
-cigarette_duration = 5.0
-bonus_progress_bar = NodePath("../BonusProgress")
-shot_progress_bar = NodePath("../ProgressBar")
-cigarette_progress_bars = [NodePath("../CigProgress"), NodePath("../CigProgress2"), NodePath("../CigProgress3"), NodePath("../CigProgress4")]

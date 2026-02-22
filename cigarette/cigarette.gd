@@ -34,8 +34,8 @@ func _start_smoke() -> void:
 	Timing.start_cigarette_timer()
 	
 func _end_smoke() -> void:
-	Currency.add_currency(Currency.CurrencyType.SPARKS, worth)
-	Currency.get_currency_amount(Currency.CurrencyType.SPARKS)
+	Stock.try_add(Stock.Type.SPARKS, worth)
+	Stock.get_quantity(Stock.Type.SPARKS)
 	
 	complete.emit()
 	queue_free()

@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Currency="*uid://cp1fmiov2jnhd"
 Timing="*uid://dlyihcrk7oga7"
+Stock="*uid://c0kgsv74po3v2"
 
 [editor]
 
