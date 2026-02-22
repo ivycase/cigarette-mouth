@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cxvcosr303aer"]
+
+[ext_resource type="Script" uid="uid://dp5axuh18amji" path="res://containers/slot/slot.gd" id="1_ylsbo"]
+
+[node name="Slot" type="Control" unique_id=1432464666 node_paths=PackedStringArray("marker")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ylsbo")
+marker = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1920520164]

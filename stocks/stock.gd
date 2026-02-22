@@ -3,7 +3,8 @@ extends Node
 enum Type 
 {
 	SPARKS,
-	LIT_CIGARETTES
+	LIT_CIGARETTES,
+	CARTON_CIGARETTES
 }
 
 var quantities: Dictionary[Type, int]
@@ -34,6 +35,9 @@ func try_remove(type: Type, amount: int = 1) -> bool:
 	
 	quantities[type] = new_total
 	return true
+	
+func check_full(type: Type) -> bool:
+	return max_quantities[type] != -1 and quantities[type] >= max_quantities[type]
 	
 func set_quantity(type: Type, amount: int) -> void:
 	quantities[type] = amount

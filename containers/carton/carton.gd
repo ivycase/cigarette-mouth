@@ -1,8 +1,8 @@
 class_name Carton
 extends Node2D
 
-@export var container: CigaretteContainer
-@export var target_container: CigaretteContainer
+@export var shelf: Shelf
+@export var target_shelf: Shelf
 @export var visuals: CartonVisual
 @export var click_area: Area2D
 
@@ -11,63 +11,68 @@ extends Node2D
 @export var cigarette_scene: PackedScene
 @export var fail_marker: Marker2D
 @export var replenish_duration: float = 1.0
+@export var max_quantity: int = 6
 
-var _next_cigarette: Cigarette
+var contents: Array[Cigarette]
+
 var _disable_click: bool
 
 func _ready() -> void:
-	replenish_cigarettes()
+	Stock.reset_stock(Stock.Type.CARTON_CIGARETTES, max_quantity, max_quantity)
+	shelf.create_n_slots(max_quantity, false) # TODO: use global stats
+	await get_tree().process_frame
+	
+	replenish()
 	
 func activate_next_cigarette() -> void:
-	var target_marker: Marker2D = target_container.next_available_hold_marker()
-	var success: bool = target_container.try_add_cigarette(_next_cigarette)
-	if success:
-		_next_cigarette.set_arc_end_marker(target_marker)
-		#TODO: remove
-		get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette._start_smoke)
-	else:
-		_next_cigarette.set_arc_end_marker(fail_marker)
-		#TODO: remove
-		get_tree().create_timer(debug_arc_duration).timeout.connect(_next_cigarette.queue_free)
+	var cigarette: Cigarette = contents.pop_back()
+	cigarette.set_arc_end_marker(fail_marker)
+	cigarette.activate()
 	
-	_next_cigarette.visuals.anim_arc(debug_arc_duration)
-
-	_next_cigarette = container.pop_first_cigarette()
+	var slot: Slot = shelf.remove_last_slot()
+	slot.queue_free()
 	
-	if !_next_cigarette:
+	if len(contents) <= 0:
 		_disable_click = true
 		await get_tree().create_timer(replenish_duration).timeout
 		_disable_click = false
 		
-		replenish_cigarettes()
+		replenish()
 	
-func replenish_cigarettes() -> void:
-	for i in container.max_cigarettes:
+func replenish() -> void:
+	if max_quantity > len(shelf.slots): # TODO: use global stats
+		shelf.create_n_slots(max_quantity, false) # TODO: use global stats
+		await get_tree().process_frame
+	
+	for i in max_quantity: # TODO: use global stats
 		var cig: Cigarette = cigarette_scene.instantiate()
+		contents.append(cig)
+		
+		cig.origin_marker = shelf.slots[i].marker
+		
 		get_parent().add_child.call_deferred(cig)
-		
-		cig.global_position = container.next_available_hold_marker().global_position
-		
-		container.add_cigarette(cig)
 	
-	_next_cigarette = container.pop_first_cigarette()
+	Stock.reset_stock(Stock.Type.CARTON_CIGARETTES, max_quantity, max_quantity)
 
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if !(event is InputEventMouseButton):
+	if _disable_click or !(event is InputEventMouseButton):
 		return
+		
+	if len(contents) <= 0:
+		return
+		
+	var next_cig: Cigarette = contents[-1]
 	
-	if !_disable_click and event.is_action_pressed("click"):
+	if event.is_action_pressed("click"):
 		visuals.anim_squeeze()
 		
-		if _next_cigarette:
-			_next_cigarette.visuals.anim_windup()
+		next_cig.visuals.anim_windup()
 		
-	if !_disable_click and event.is_action_released("click"):
+	if event.is_action_released("click"):
 		visuals.anim_release()
 		
-		if _next_cigarette:
-			activate_next_cigarette()
-			
+		activate_next_cigarette()
+		
 		_disable_click = true
 		await get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout
 		_disable_click = false

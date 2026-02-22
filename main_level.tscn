@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dbpjvf2qthbar" path="res://containers/cigarette_container.tscn" id="2_bhu08"]
 [ext_resource type="PackedScene" uid="uid://bw2jpg7jj48i2" path="res://cigarette/visuals/cigarette_visual.tscn" id="3_05as6"]
 [ext_resource type="PackedScene" uid="uid://dn2gqlcqcinkn" path="res://containers/carton/carton.tscn" id="4_05as6"]
+[ext_resource type="PackedScene" uid="uid://fkcd8gasod5l" path="res://containers/shelf/shelf.tscn" id="6_4mnpp"]
+[ext_resource type="PackedScene" uid="uid://c0rhrhly2v0jn" path="res://containers/mouth/mouth.tscn" id="7_ctebd"]
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
@@ -39,9 +41,9 @@ size_flags_vertical = 1
 max_value = 1.0
 script = ExtResource("1_5ymk8")
 
-[node name="Carton" parent="." unique_id=60993000 node_paths=PackedStringArray("target_container", "fail_marker") instance=ExtResource("4_05as6")]
+[node name="Carton" parent="." unique_id=60993000 node_paths=PackedStringArray("shelf", "fail_marker") instance=ExtResource("4_05as6")]
 position = Vector2(108, 469)
-target_container = NodePath("../Mouth/CigaretteContainer")
+shelf = NodePath("Shelf")
 fail_marker = NodePath("FailMarker")
 
 [node name="FailMarker" type="Marker2D" parent="Carton" unique_id=379244003]
@@ -49,75 +51,96 @@ position = Vector2(945, 311)
 rotation = 6.2831855
 scale = Vector2(1.5, 1.5)
 
+[node name="Shelf" parent="Carton" unique_id=683217144 instance=ExtResource("6_4mnpp")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -67.0
+offset_top = -143.0
+offset_right = 67.0
+offset_bottom = -108.0
+grow_horizontal = 2
+
+[node name="CenterContainer" parent="Carton/Shelf" index="0" unique_id=357354104]
+offset_right = 2.0
+
+[node name="HBoxContainer" parent="Carton/Shelf/CenterContainer" index="0" unique_id=1288467332]
+theme_override_constants/separation = 25
+
 [node name="Debug" type="Node2D" parent="." unique_id=1301101157]
 position = Vector2(-29, -5)
 
 [node name="StartPoint" type="Marker2D" parent="Debug" unique_id=1923530296]
 position = Vector2(135, 350)
 
-[node name="Mouth" type="Node2D" parent="." unique_id=980037226]
+[node name="OldMouth" type="Node2D" parent="." unique_id=980037226]
+visible = false
 
-[node name="CigaretteContainer" parent="Mouth" unique_id=729049616 node_paths=PackedStringArray("hold_markers") instance=ExtResource("2_bhu08")]
+[node name="CigaretteContainer" parent="OldMouth" unique_id=729049616 node_paths=PackedStringArray("hold_markers") instance=ExtResource("2_bhu08")]
 modulate = Color(1, 1, 1, 0)
 hold_markers = [NodePath("Marker2D"), NodePath("Marker2D8"), NodePath("Marker2D7"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D6"), NodePath("Marker2D4"), NodePath("Marker2D5")]
 max_cigarettes = 3
 
-[node name="Marker2D" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=941135392]
+[node name="Marker2D" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=941135392]
 position = Vector2(557, 651)
 rotation = 3.0466793
 scale = Vector2(2, 1)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D" unique_id=1466853867 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D" unique_id=1466853867 instance=ExtResource("3_05as6")]
 
-[node name="Marker2D8" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=1922048506]
+[node name="Marker2D8" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=1922048506]
 position = Vector2(607, 651)
 rotation = 3.1917274
 scale = Vector2(2, 1)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D8" unique_id=335173711 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D8" unique_id=335173711 instance=ExtResource("3_05as6")]
 
-[node name="Marker2D7" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=1504131592]
+[node name="Marker2D7" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=1504131592]
 position = Vector2(658, 663.24)
 rotation = 3.4302049
 scale = Vector2(2, 0.9)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D7" unique_id=62892709 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D7" unique_id=62892709 instance=ExtResource("3_05as6")]
 
-[node name="Marker2D2" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=1683432420]
+[node name="Marker2D2" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=1683432420]
 position = Vector2(501, 654.24)
 rotation = 2.796187
 scale = Vector2(2, 0.9)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D2" unique_id=229105806 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D2" unique_id=229105806 instance=ExtResource("3_05as6")]
 
-[node name="Marker2D3" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=1901482457]
+[node name="Marker2D3" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=1901482457]
 position = Vector2(438.99997, 667.4166)
 rotation = 2.6603544
 scale = Vector2(2, 0.75)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D3" unique_id=1098845430 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D3" unique_id=1098845430 instance=ExtResource("3_05as6")]
 
-[node name="Marker2D6" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=423120168]
+[node name="Marker2D6" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=423120168]
 position = Vector2(712, 661.4166)
 rotation = 3.6594203
 scale = Vector2(2, 0.75)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D6" unique_id=489940439 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D6" unique_id=489940439 instance=ExtResource("3_05as6")]
 
-[node name="Marker2D4" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=1947410336]
+[node name="Marker2D4" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=1947410336]
 position = Vector2(377, 679.4166)
 rotation = 2.516242
 scale = Vector2(2, 0.7)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D4" unique_id=868050227 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D4" unique_id=868050227 instance=ExtResource("3_05as6")]
 
-[node name="Marker2D5" type="Marker2D" parent="Mouth/CigaretteContainer" unique_id=1816517210]
+[node name="Marker2D5" type="Marker2D" parent="OldMouth/CigaretteContainer" unique_id=1816517210]
 position = Vector2(784, 675.4166)
 rotation = 3.7770936
 scale = Vector2(2, 0.7)
 
-[node name="CigaretteVisual" parent="Mouth/CigaretteContainer/Marker2D5" unique_id=1669358407 instance=ExtResource("3_05as6")]
+[node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D5" unique_id=1669358407 instance=ExtResource("3_05as6")]
 
 [node name="BezierControls" parent="." unique_id=27044555 node_paths=PackedStringArray("dummy_start_point", "end_point") instance=ExtResource("1_bw3m6")]
 dummy_start_point = NodePath("../Debug/StartPoint")
-end_point = NodePath("../Mouth/CigaretteContainer/Marker2D")
+end_point = NodePath("../OldMouth/CigaretteContainer/Marker2D")
+
+[node name="Mouth" parent="." unique_id=1923189056 instance=ExtResource("7_ctebd")]
+
+[editable path="Carton/Shelf"]

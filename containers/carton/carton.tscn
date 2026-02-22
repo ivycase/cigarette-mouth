@@ -3,14 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://r0c00fyclgsm" path="res://containers/carton/visuals/carton_visual.tscn" id="1_0enj2"]
 [ext_resource type="Script" uid="uid://dcq4d3e0mlpdx" path="res://containers/carton/carton.gd" id="1_m54g2"]
 [ext_resource type="PackedScene" uid="uid://gbb7l6khrst1" path="res://cigarette/cigarette.tscn" id="2_ulucd"]
-[ext_resource type="PackedScene" uid="uid://dbpjvf2qthbar" path="res://containers/cigarette_container.tscn" id="3_s4g3x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m54g2"]
 size = Vector2(154.16661, 214.99991)
 
-[node name="Carton" type="Node2D" unique_id=60993000 node_paths=PackedStringArray("container", "visuals", "click_area")]
+[node name="Carton" type="Node2D" unique_id=60993000 node_paths=PackedStringArray("visuals", "click_area")]
 script = ExtResource("1_m54g2")
-container = NodePath("CigaretteContainer")
 visuals = NodePath("CartonVisual")
 click_area = NodePath("ClickArea")
 cigarette_scene = ExtResource("2_ulucd")
@@ -23,28 +21,6 @@ cigarette_scene = ExtResource("2_ulucd")
 position = Vector2(0, 17.499996)
 scale = Vector2(1.0000004, 1.0000004)
 shape = SubResource("RectangleShape2D_m54g2")
-
-[node name="CigaretteContainer" parent="." unique_id=729049616 node_paths=PackedStringArray("hold_markers") instance=ExtResource("3_s4g3x")]
-hold_markers = [NodePath("Marker2D"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D4"), NodePath("Marker2D5"), NodePath("Marker2D6")]
-max_cigarettes = 6
-
-[node name="Marker2D" type="Marker2D" parent="CigaretteContainer" unique_id=1157620423]
-position = Vector2(-52, -142)
-
-[node name="Marker2D2" type="Marker2D" parent="CigaretteContainer" unique_id=2096606119]
-position = Vector2(-31, -142)
-
-[node name="Marker2D3" type="Marker2D" parent="CigaretteContainer" unique_id=350281583]
-position = Vector2(-9, -142)
-
-[node name="Marker2D4" type="Marker2D" parent="CigaretteContainer" unique_id=1138857894]
-position = Vector2(10, -142)
-
-[node name="Marker2D5" type="Marker2D" parent="CigaretteContainer" unique_id=520337008]
-position = Vector2(30, -142)
-
-[node name="Marker2D6" type="Marker2D" parent="CigaretteContainer" unique_id=809076726]
-position = Vector2(51, -142)
 
 [connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
 [connection signal="mouse_entered" from="ClickArea" to="." method="_on_click_area_mouse_entered"]
