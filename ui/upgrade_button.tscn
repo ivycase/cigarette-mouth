@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://bn62a2nsg2qgf"]
+
+[ext_resource type="Script" uid="uid://228fhoguo4ct" path="res://ui/upgrade_button.gd" id="1_hwdby"]
+
+[node name="UpgradeButton" type="Control" unique_id=1845006325 node_paths=PackedStringArray("buy_button", "cost_label")]
+layout_mode = 3
+anchors_preset = 0
+focus_mode = 3
+mouse_filter = 2
+script = ExtResource("1_hwdby")
+buy_button = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/Button")
+cost_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/PriceLabel")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1924947862]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 3
+mouse_filter = 2
+use_top_left = true
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1257042635]
+layout_mode = 2
+focus_mode = 3
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1881016342]
+layout_mode = 2
+focus_mode = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=197673179]
+layout_mode = 2
+focus_mode = 3
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=978604247]
+layout_mode = 2
+focus_mode = 3
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=722492075]
+layout_mode = 2
+focus_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=153957481]
+layout_mode = 2
+focus_mode = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1882999766]
+layout_mode = 2
+focus_mode = 3
+mouse_filter = 2
+theme_override_constants/separation = 40
+
+[node name="EmojiLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=852185398]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "😏"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1451697148]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b]name here"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PriceLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=113656706]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "🔥100"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="desc label" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=403415371]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[i]lorem ipsum dolor sit amet etc etc"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/Button" to="." method="_on_button_pressed"]

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://fkcd8gasod5l" path="res://containers/shelf/shelf.tscn" id="6_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://c0rhrhly2v0jn" path="res://containers/mouth/mouth.tscn" id="7_ctebd"]
 [ext_resource type="Script" uid="uid://0ag4aau65hdw" path="res://ui/stock_label.gd" id="8_eqmdw"]
+[ext_resource type="PackedScene" uid="uid://bn62a2nsg2qgf" path="res://ui/upgrade_button.tscn" id="9_uhmka"]
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
@@ -170,6 +171,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("8_eqmdw")
 label_text = "sparks: %s"
+
+[node name="UpgradeButton" parent="." unique_id=1845006325 instance=ExtResource("9_uhmka")]
+offset_left = 483.0
+offset_top = 213.0
+offset_right = 483.0
+offset_bottom = 213.0
+upgrade_factor = 0.5
 
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]
