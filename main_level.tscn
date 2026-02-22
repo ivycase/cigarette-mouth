@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dn2gqlcqcinkn" path="res://containers/carton/carton.tscn" id="4_05as6"]
 [ext_resource type="PackedScene" uid="uid://fkcd8gasod5l" path="res://containers/shelf/shelf.tscn" id="6_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://c0rhrhly2v0jn" path="res://containers/mouth/mouth.tscn" id="7_ctebd"]
+[ext_resource type="Script" uid="uid://0ag4aau65hdw" path="res://ui/stock_label.gd" id="8_eqmdw"]
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
@@ -155,6 +156,20 @@ offset_left = -227.0
 offset_top = -46.0
 offset_right = 133.0
 offset_bottom = -46.0
+
+[node name="StockLabel" type="RichTextLabel" parent="." unique_id=1421777227]
+offset_left = 75.0
+offset_top = 37.0
+offset_right = 277.0
+offset_bottom = 121.0
+bbcode_enabled = true
+text = "sparks: 0"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("8_eqmdw")
+label_text = "sparks: %s"
 
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]

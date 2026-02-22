@@ -1,5 +1,7 @@
 extends Node
 
+signal update_stock(type: Type, quantity: int)
+
 enum Type 
 {
 	SPARKS,
@@ -13,6 +15,8 @@ var max_quantities: Dictionary[Type, int]
 func reset_stock(type: Type, reset_quantity: int, reset_max_quantity: int) -> void:
 	quantities[type] = reset_quantity
 	max_quantities[type] = reset_max_quantity
+	
+	update_stock.emit(type, reset_quantity)
 
 func try_add(type: Type, amount: int = 1) -> bool:
 	if amount < 0:
@@ -23,6 +27,7 @@ func try_add(type: Type, amount: int = 1) -> bool:
 		return false
 	
 	quantities[type] = new_total
+	update_stock.emit(type, new_total)
 	return true
 	
 func try_remove(type: Type, amount: int = 1) -> bool:
@@ -34,6 +39,7 @@ func try_remove(type: Type, amount: int = 1) -> bool:
 		return false
 	
 	quantities[type] = new_total
+	update_stock.emit(type, new_total)
 	return true
 	
 func check_full(type: Type) -> bool:
@@ -41,6 +47,7 @@ func check_full(type: Type) -> bool:
 	
 func set_quantity(type: Type, amount: int) -> void:
 	quantities[type] = amount
+	update_stock.emit(type, amount)
 
 func get_quantity(type: Type) -> int:
 	print("{0}: {1}".format([Type.keys()[type], quantities.get_or_add(type, 0)])) #TODO: remove debug
