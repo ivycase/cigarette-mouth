@@ -9,19 +9,36 @@ signal complete
 @export_category("Debug")
 @export var worth: int = 10
 @export var bezier_scene: PackedScene
+@export var position_update_speed: float = 2.5
 
+var _do_update_position: bool
 var _smoke_timer: Timer
 
 func _ready() -> void:
-	global_position = origin_marker.global_position
+	if origin_marker:
+		visuals.start_point.global_position = origin_marker.global_position
+		visuals.global_position = origin_marker.global_position
 	
 	var new_bezier: Bezier = bezier_scene.instantiate()
 	new_bezier.global_position = visuals.start_point.global_position
 	add_child(new_bezier)
 	visuals.bezier_curve = new_bezier
 	
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	queue_redraw()
+	
+	if !_do_update_position:
+		return
+		
+	if !origin_marker:
+		_do_update_position = false
+		return
+		
+	visuals.global_position = lerp(visuals.global_position, origin_marker.global_position, delta * position_update_speed)
+	
+	if visuals.global_position.distance_to(origin_marker.global_position) <= 0.01:
+		_do_update_position = false
+		return
 	
 func _draw() -> void:
 	if _smoke_timer:
@@ -30,10 +47,13 @@ func _draw() -> void:
 func activate() -> void:
 	var shot_timer: Timer = Timing.create_shot_timer()
 	shot_timer.timeout.connect(_start_smoke)
+	
+	_do_update_position = false
 	visuals.anim_arc(Timing.shot_duration) #TODO: use global stats
 	
 func update_position() -> void:
-	global_position = origin_marker.global_position
+	visuals.start_point.global_position = origin_marker.global_position
+	_do_update_position = true
 	
 func set_arc_end_marker(end_marker: Marker2D) -> void:
 	visuals.bezier_curve.end_point = end_marker

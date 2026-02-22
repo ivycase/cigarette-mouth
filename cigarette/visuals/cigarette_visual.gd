@@ -14,19 +14,17 @@ extends Node2D
 @export var settle_duration: float = 0.1
 @export var settle_bounce_amount: float = 1.1
 
-var _initial_position: Vector2
 var _initial_scale: Vector2
 var _debug_tween: Tween
 
 func _ready() -> void:
-	_initial_position = position
 	_initial_scale = scale
 
 func anim_windup() -> void:
 	_reset_position()
 	
 	_debug_tween = get_tree().create_tween().set_parallel()
-	_debug_tween.tween_property(self, "position", _initial_position + wind_up_distance * transform.y, wind_up_duration).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_IN_OUT)
+	_debug_tween.tween_property(self, "position", position + wind_up_distance * transform.y, wind_up_duration).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_IN_OUT)
 
 func anim_arc(duration: float) -> void:
 	var settle_angle: float = arc_end_angle + randf_range(settle_min_angle, settle_max_angle)
@@ -53,5 +51,4 @@ func _reset_position() -> void:
 		_debug_tween.kill()
 		
 	scale = _initial_scale
-	position = _initial_position
 	rotation = 0
