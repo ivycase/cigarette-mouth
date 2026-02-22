@@ -4,6 +4,8 @@ signal shot_timer_timeout
 signal cigarette_timer_timeout
 signal bonus_timer_timeout
 
+var shot_timers: Array[Timer]
+var cigarette_timers: Array[Timer]
 var bonus_timer: Timer
 
 func _ready() -> void:
@@ -19,7 +21,10 @@ func create_shot_timer() -> Timer:
 	shot_timer.one_shot = true
 	shot_timer.wait_time = Attributes.get_product_value(Attributes.Product.SHOT_DURATION)
 	shot_timer.timeout.connect(_on_shot_timer_timeout)
+	shot_timer.timeout.connect(shot_timer.queue_free)
 	add_child(shot_timer)
+	
+	shot_timers.append(shot_timer)
 	
 	shot_timer.start()
 	
@@ -30,15 +35,24 @@ func create_cigarette_timer() -> Timer:
 	cig_timer.one_shot = true
 	cig_timer.wait_time = Attributes.get_product_value(Attributes.Product.SMOKE_DURATION)
 	cig_timer.timeout.connect(_on_cigarette_timer_timeout)
+	cig_timer.timeout.connect(cig_timer.queue_free)
 	add_child(cig_timer)
+	
+	cigarette_timers.append(cig_timer)
 	
 	cig_timer.start()
 	
 	return cig_timer
 	
+func soonest_cigarette_timeout() -> float:
+	if len(cigarette_timers) <= 0:
+		return 0
+	
+	print(cigarette_timers[0].time_left)
+	return cigarette_timers[0].time_left
+	
 func _on_shot_timer_timeout() -> void:
-	# create new cigarette timer
-	# create_cigarette_timer()
+	shot_timers.pop_front()
 	
 	if bonus_timer.is_stopped():
 		bonus_timer.start()
@@ -57,6 +71,8 @@ func _on_cigarette_timer_timeout() -> void:
 	# if no lit cigarettes, pause bonus timer
 	if Stock.get_quantity(Stock.Type.LIT_CIGARETTES) <= 1:
 		bonus_timer.paused = true
+		
+	cigarette_timers.pop_front()
 	
 	cigarette_timer_timeout.emit()
 	print("[Timing] cigarette timer timeout")

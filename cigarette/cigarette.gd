@@ -26,6 +26,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	# TODO: do this in visual?
 	
+	if _smoke_timer:
+		modulate.b = _smoke_timer.time_left / _smoke_timer.wait_time
+	
 	if !_do_update_position:
 		return
 		
@@ -44,20 +47,29 @@ func _process(delta: float) -> void:
 func activate(target_shelf: Shelf) -> void:
 	_do_update_position = false
 	
-	if Stock.try_add(Stock.Type.LIT_CIGARETTES):
-		var shot_timer: Timer = Timing.create_shot_timer()
-		shot_timer.timeout.connect(_start_smoke)
-		
-		var slot: Slot = target_shelf.create_slot()
-		complete.connect(target_shelf.remove_slot.bind(slot))
-		complete.connect(slot.queue_free)
-		
-		await get_tree().process_frame
-		
-		origin_marker = slot.marker
-		set_arc_end_marker(slot.marker)
+	var shot_duration: float = Attributes.get_product_value(Attributes.Product.SHOT_DURATION)
 	
-	var shot_duration: int = Attributes.get_product_value(Attributes.Product.SHOT_DURATION)
+	if Stock.check_full(Stock.Type.LIT_CIGARETTES) and Timing.soonest_cigarette_timeout() > shot_duration:
+		visuals.anim_arc(shot_duration)
+		return
+		
+	var timer_count: int = len(Timing.shot_timers)
+	if timer_count > 0:
+		visuals.anim_arc(shot_duration)
+		return
+		
+	var shot_timer: Timer = Timing.create_shot_timer()
+	shot_timer.timeout.connect(_start_smoke)
+	
+	var slot: Slot = target_shelf.create_slot()
+	complete.connect(target_shelf.remove_slot.bind(slot))
+	complete.connect(slot.queue_free)
+	
+	await get_tree().process_frame
+	
+	origin_marker = slot.marker
+	set_arc_end_marker(slot.marker)
+	
 	visuals.anim_arc(shot_duration)
 	
 func update_position() -> void:
@@ -70,6 +82,8 @@ func set_arc_end_marker(end_marker: Marker2D) -> void:
 
 func _start_smoke() -> void:
 	update_position()
+	
+	Stock.try_add(Stock.Type.LIT_CIGARETTES)
 	
 	_smoke_timer = Timing.create_cigarette_timer()
 	_smoke_timer.timeout.connect(_end_smoke)
