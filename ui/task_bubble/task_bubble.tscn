@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dl8jl5n6yj35u"]
+
+[ext_resource type="Script" uid="uid://cwbc7jbc2qe8u" path="res://ui/task_bubble/task_bubble.gd" id="1_nbvir"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uhmka"]
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uhmka"]
+radius = 50.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhmka"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fjre"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oeaww"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8, 0.8, 0.8, 0.49803922)
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nbvir"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4qmax"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="TaskBubble" type="RigidBody2D" unique_id=1326283748 node_paths=PackedStringArray("ui_control", "button")]
+physics_material_override = SubResource("PhysicsMaterial_uhmka")
+gravity_scale = -0.3
+can_sleep = false
+lock_rotation = true
+script = ExtResource("1_nbvir")
+ui_control = NodePath("TaskBubbleUI")
+button = NodePath("TaskBubbleUI/CenterContainer/Button")
+collider = SubResource("CircleShape2D_uhmka")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=88364951]
+shape = SubResource("CircleShape2D_uhmka")
+
+[node name="TaskBubbleUI" type="Control" parent="." unique_id=998096542]
+top_level = true
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TaskBubbleUI" unique_id=389583674]
+layout_mode = 0
+use_top_left = true
+
+[node name="Button" type="Button" parent="TaskBubbleUI/CenterContainer" unique_id=1453057964]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_uhmka")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5fjre")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oeaww")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_nbvir")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_4qmax")
+toggle_mode = true
+
+[connection signal="toggled" from="TaskBubbleUI/CenterContainer/Button" to="." method="_on_button_toggled"]

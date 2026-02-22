@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Timing="*uid://dlyihcrk7oga7"
 Stock="*uid://c0kgsv74po3v2"
 Attributes="*uid://bc7dbm5sr7l38"
+Tasks="*uid://5ecox68w47gl"
 
 [editor]
 

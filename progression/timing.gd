@@ -74,6 +74,7 @@ func _on_shot_timer_timeout() -> void:
 	print("[Timing] shot timer timeout")
 		
 func _on_bonus_timer_timeout() -> void:
+	Tasks.add_active_subtask_progress(60) #TODO: just for testing!
 	bonus_timer_timeout.emit()
 	print("[Timing] bonus timer timeout")
 		
