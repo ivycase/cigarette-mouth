@@ -2,10 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cos8yo7dik7dt" path="res://cigarette/visuals/cigarette_visual.gd" id="1_qw7gl"]
 
-[node name="CigaretteVisual" type="Node2D" unique_id=1466853867]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0rp3"]
+bg_color = Color(0.92800003, 1, 0.84000003, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obb1t"]
+bg_color = Color(0.25882354, 0.23529412, 0.35686275, 1)
+
+[node name="CigaretteVisual" type="Node2D" unique_id=1466853867 node_paths=PackedStringArray("progress_bar")]
 z_index = -1
 z_as_relative = false
 script = ExtResource("1_qw7gl")
+progress_bar = NodePath("ProgressBar")
 wind_up_distance = 20.0
 wind_up_duration = 0.2
 arc_end_angle = 163.1
@@ -14,44 +21,25 @@ settle_min_angle = 10.0
 settle_max_angle = 20.0
 settle_duration = 0.5
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=870719723]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -57.0
-offset_top = 7.0
-offset_right = 57.0
-offset_bottom = 165.0
-grow_horizontal = 2
-scale = Vector2(0.08635682, 0.8839342)
-pivot_offset_ratio = Vector2(0.5, 0.75)
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1917046908]
+offset_left = -6.0
+offset_top = 35.0
+offset_right = 5.9482756
+offset_bottom = 161.0
 mouse_filter = 2
-color = Color(0.9299563, 0.9999998, 0.84226584, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_y0rp3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_obb1t")
+max_value = 1.0
+step = 0.001
+fill_mode = 3
+show_percentage = false
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=840200140]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -57.0
-offset_top = -92.40569
-offset_right = 57.0
-offset_bottom = 65.59431
-grow_horizontal = 2
-scale = Vector2(0.08635682, 0.22020511)
-pivot_offset_ratio = Vector2(0.5, 0.75)
-mouse_filter = 2
-color = Color(1, 0.6745098, 0.35686275, 1)
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1228566929]
+color = Color(0.9764706, 0.7607843, 0.23529412, 1)
+polygon = PackedVector2Array(-6, 35, -6, 0, 6, 0, 6, 35)
 
-[node name="ColorRect3" type="ColorRect" parent="." unique_id=1022123358]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -57.0
-offset_top = 40.0
-offset_right = 57.0
-offset_bottom = 198.0
-grow_horizontal = 2
-scale = Vector2(0.08635682, 0.06171379)
-pivot_offset_ratio = Vector2(0.5, 0.75)
-mouse_filter = 2
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=1910600202]
+position = Vector2(0, 161)
+scale = Vector2(1, 0.3428571)
 color = Color(0.25882354, 0.23529412, 0.35686275, 1)
+polygon = PackedVector2Array(-6, 35, -6, 0, 6, 0, 5.9999995, 23.333344, 0.06739044, 35.000004)

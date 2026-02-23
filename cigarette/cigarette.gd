@@ -27,7 +27,10 @@ func _process(delta: float) -> void:
 	# TODO: do this in visual?
 	
 	if _smoke_timer:
-		modulate.b = _smoke_timer.time_left / _smoke_timer.wait_time
+		#modulate.b = _smoke_timer.time_left / _smoke_timer.wait_time
+		visuals.progress_bar.value = 1.0 - _smoke_timer.time_left  / _smoke_timer.wait_time
+		#visuals.scale = Vector2(visuals.arc_end_scale.x, visuals.arc_end_scale.y / visuals.progress_bar.value)
+		#visuals.scale = clamp(visuals.scale, Vector2(0.2, 0.2), Vector2(2.0, 2.0))
 	
 	if !_do_update_position:
 		return
@@ -94,6 +97,8 @@ func _start_smoke() -> void:
 	_smoke_timer = Timing.create_cigarette_timer()
 	_smoke_timer.timeout.connect(_end_smoke)
 	
+	visuals.anim_shrink(Vector2(visuals.arc_end_scale.x, visuals.arc_end_scale.y * 0.9), _smoke_timer.wait_time)
+	
 func _end_smoke() -> void:
 	var worth: int = Attributes.get_sum_value(Attributes.Sum.CIGARETTE_WORTH)
 	
@@ -103,6 +108,9 @@ func _end_smoke() -> void:
 	Stock.try_remove(Stock.Type.LIT_CIGARETTES)
 	
 	complete.emit()
+	
+	visuals.anim_fade(0.25)
+	await get_tree().create_timer(0.25).timeout
 	queue_free()
 	
 	

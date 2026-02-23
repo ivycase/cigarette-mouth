@@ -1,6 +1,8 @@
 class_name CigaretteVisual
 extends Node2D
 
+@export var progress_bar: ProgressBar
+
 @export var start_point: Marker2D
 @export var bezier_curve: Bezier
 
@@ -21,7 +23,7 @@ var _debug_tween: Tween
 
 func _ready() -> void:
 	_initial_scale = scale
-
+	
 func anim_windup() -> void:
 	_reset_position()
 	
@@ -50,6 +52,22 @@ func anim_settle() -> void:
 	await _debug_tween.finished
 		
 	is_rotating = false
+	
+func anim_shrink(end_scale: Vector2, duration: float) -> void:
+	#if _debug_tween:
+		#await _debug_tween.finished
+	
+	_debug_tween = get_tree().create_tween().set_parallel()
+	_debug_tween.tween_property(self, "scale", end_scale, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	
+func anim_fade(duration: float):
+	if _debug_tween:
+		_debug_tween.stop()
+	
+	_debug_tween = get_tree().create_tween().set_parallel()
+	_debug_tween.tween_property(self, "modulate", Color(modulate, 0.0), duration).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	
+	anim_shrink(Vector2(0,0), duration * 1.1)
 	
 func _set_arc_position(t: float) -> void:
 	global_position = bezier_curve.cubic_bezier(t, start_point.global_position)
