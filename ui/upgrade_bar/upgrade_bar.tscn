@@ -2,6 +2,21 @@
 
 [ext_resource type="Script" uid="uid://c8qmn15efx4xs" path="res://ui/upgrade_bar/upgrade_bar.gd" id="1_hly2r"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqiim"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pb3s"]
+bg_color = Color(0.16924527, 0.16924533, 0.16924518, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fjre"]
 bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
 corner_radius_top_left = 100
@@ -58,11 +73,6 @@ corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqiim"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pb3s"]
-bg_color = Color(0.16924527, 0.16924533, 0.16924518, 1)
-
 [node name="UpgradeBar" type="Control" unique_id=1650273638 node_paths=PackedStringArray("progress_bar", "button")]
 layout_mode = 3
 anchors_preset = 7
@@ -96,19 +106,8 @@ use_top_left = true
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=261074043]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_5fjre")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_oeaww")
-theme_override_styles/hover = SubResource("StyleBoxFlat_aonjr")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_do8ha")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_htena")
-toggle_mode = true
-
 [node name="ProgressBar" type="ProgressBar" parent="CenterContainer/VBoxContainer" unique_id=1240800517]
-custom_minimum_size = Vector2(0, 500)
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/background = SubResource("StyleBoxFlat_xqiim")
@@ -141,5 +140,16 @@ scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=261074043]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5fjre")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oeaww")
+theme_override_styles/hover = SubResource("StyleBoxFlat_aonjr")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_do8ha")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_htena")
+toggle_mode = true
 
 [connection signal="toggled" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_toggled"]

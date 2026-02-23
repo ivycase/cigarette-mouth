@@ -70,7 +70,8 @@ max_value = 1.0
 script = ExtResource("1_5ymk8")
 
 [node name="Carton" parent="." unique_id=60993000 node_paths=PackedStringArray("shelf", "target_shelf", "fail_marker") instance=ExtResource("4_05as6")]
-position = Vector2(499, 324)
+z_index = 10
+position = Vector2(174, 538)
 shelf = NodePath("Shelf")
 target_shelf = NodePath("../Mouth/Shelf")
 fail_marker = NodePath("FailMarker")
@@ -211,15 +212,24 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 833.0
-offset_top = 348.0
-offset_right = 833.0
-offset_bottom = 348.0
+offset_left = -72.0
+offset_top = 195.0
+offset_right = -72.0
+offset_bottom = 195.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_do8ha")
 upgrade_bars = [NodePath("HBoxContainer2/CigWorthSkill"), NodePath("HBoxContainer2/ShotSpeedSkill"), NodePath("HBoxContainer2/SmokeSpeedSkill"), NodePath("HBoxContainer2/GameSpeedSkill")]
 target_controls = [NodePath("HBoxContainer/Control"), NodePath("HBoxContainer/Control2"), NodePath("HBoxContainer/Control3"), NodePath("HBoxContainer/Control4")]
+
+[node name="SkillDesc" type="RichTextLabel" parent="SkillList" unique_id=275026173]
+layout_mode = 0
+offset_left = 88.0
+offset_top = -192.0
+offset_right = 402.55237
+offset_bottom = -152.0
+text = "click the carton to start smoking"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="SkillList" unique_id=138686745]
 layout_mode = 1
@@ -248,14 +258,18 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 686.0
-offset_right = 911.0
+offset_left = -787.0
+offset_right = -562.0
 grow_vertical = 2
 theme_override_constants/separation = 75
+alignment = 2
 
 [node name="ShotSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1647098475 instance=ExtResource("10_5fjre")]
 layout_mode = 2
 upgrade = ExtResource("11_8m212")
+
+[node name="EmojiLabel" parent="SkillList/HBoxContainer2/ShotSpeedSkill/CenterContainer/VBoxContainer/ProgressBar/MarginContainer" parent_id_path=PackedInt32Array(1647098475, 2036003300) index="0" unique_id=1678533864]
+text = "🔫"
 
 [node name="CigWorthSkill" parent="SkillList/HBoxContainer2" unique_id=1650273638 instance=ExtResource("10_5fjre")]
 layout_mode = 2
@@ -272,9 +286,9 @@ upgrade = SubResource("Resource_t3g51")
 [node name="UpgradeList" type="Control" parent="." unique_id=1558262039 node_paths=PackedStringArray("button_parent", "target_parent")]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 202.0
+offset_left = 1078.0
 offset_top = 112.0
-offset_right = 202.0
+offset_right = 1078.0
 offset_bottom = 112.0
 script = ExtResource("12_xqiim")
 button_parent = NodePath("VBoxContainer2")
@@ -356,6 +370,7 @@ text = "[i]learn a new skill"
 [node name="CartonSlots" parent="UpgradeList/VBoxContainer2" unique_id=835801742 instance=ExtResource("9_uhmka")]
 visible = false
 layout_mode = 2
+disabled = true
 upgrade = ExtResource("15_e3ldi")
 
 [node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/CartonSlots/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(835801742, 1882999766) index="0" unique_id=852185398]
@@ -412,6 +427,10 @@ text = "[b][wave freq=2]evolve"
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]
 [editable path="Mouth/Shelf"]
+[editable path="SkillList/HBoxContainer2/ShotSpeedSkill"]
+[editable path="SkillList/HBoxContainer2/CigWorthSkill"]
+[editable path="SkillList/HBoxContainer2/SmokeSpeedSkill"]
+[editable path="SkillList/HBoxContainer2/GameSpeedSkill"]
 [editable path="UpgradeList/VBoxContainer2/MouthSlots"]
 [editable path="UpgradeList/VBoxContainer2/UnlockSkill"]
 [editable path="UpgradeList/VBoxContainer2/CartonSlots"]

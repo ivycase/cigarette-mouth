@@ -1,7 +1,13 @@
 class_name UpgradeBar
 extends Control
 
+signal selected
+signal upgraded
+
 @export var upgrade: Upgrade
+
+@export var desc_text: String = "placeholder %s"
+@export var do_percent_format: bool = false
 
 @export var progress_bar: ProgressBar
 @export var button: Button
@@ -65,12 +71,16 @@ func increment_upgrade() -> void:
 		return
 		
 	_start_new_task(0, upgrade.cost)
+	
+	upgraded.emit()
 
 func _on_button_toggled(toggled_on: bool) -> void:
-	Tasks.set_active_task(task if toggled_on else null)
-	
 	if !toggled_on:
 		return
+		
+	Tasks.set_active_task(task)
+	
+	selected.emit()
 		
 	if _tween:
 		_tween.stop()

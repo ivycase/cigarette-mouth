@@ -4,6 +4,8 @@ extends Control
 signal buy_failed
 signal buy_success
 
+@export var disabled: bool = false
+
 @export var upgrade: Upgrade
 
 @export var buy_button: Button
