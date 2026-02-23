@@ -6,7 +6,10 @@ enum Sum
 	MOUTH_MAX,
 	CARTON_MAX,
 	CIGARETTE_WORTH,
-	TASK_UPDATE_INCREMENT
+	TASK_UPDATE_INCREMENT,
+	SHOT_AMOUNT,
+	CARTONS_UNLOCKED,
+	SKILLS_UNLOCKED
 }
 
 enum Product
@@ -15,7 +18,7 @@ enum Product
 	SHOT_DURATION,
 	SMOKE_DURATION,
 	BONUS_DURATION,
-	RESTOCK_DURATION,
+	RESTOCK_DURATION
 }
 
 var sum_values: Dictionary[Sum, int]
@@ -31,10 +34,13 @@ func _ready() -> void:
 	set_defaults()
 	
 func set_defaults() -> void:
-	sum_values[Sum.MOUTH_MAX] = 3
-	sum_values[Sum.CARTON_MAX] = 3
+	sum_values[Sum.MOUTH_MAX] = 7
+	sum_values[Sum.CARTON_MAX] = 6
 	sum_values[Sum.CIGARETTE_WORTH] = 10
 	sum_values[Sum.TASK_UPDATE_INCREMENT] = 1
+	sum_values[Sum.SHOT_AMOUNT] = 2
+	sum_values[Sum.CARTONS_UNLOCKED] = 0
+	sum_values[Sum.SKILLS_UNLOCKED] = 0
 	
 	product_values[Product.SHOT_DURATION] = 1.0
 	product_values[Product.SMOKE_DURATION] = 5.0

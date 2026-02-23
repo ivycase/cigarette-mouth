@@ -75,7 +75,9 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 	if event.is_action_released("click"):
 		visuals.anim_release()
 		
-		activate_next_cigarette()
+		var shots: int = clamp(Attributes.get_sum_value(Attributes.Sum.SHOT_AMOUNT), 1, len(contents))
+		for i in shots:
+			activate_next_cigarette()
 		
 		_disable_click = true
 		await get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout
