@@ -38,7 +38,7 @@ func win_game() -> void:
 
 class Task:
 	signal complete
-	signal update(new_total: int)
+	signal update(new_total: int, update_amount: int)
 	signal selected
 	signal deselected
 	
@@ -52,7 +52,7 @@ class Task:
 	func add_progress(amount: int) -> void:
 		progress += amount
 		
-		update.emit(progress)
+		update.emit(progress, amount)
 		
 		if progress >= goal:
 			complete.emit() 

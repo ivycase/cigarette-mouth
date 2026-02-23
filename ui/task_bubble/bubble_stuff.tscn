@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://y007j75lhbh1"]
+
+[ext_resource type="PackedScene" uid="uid://dl8jl5n6yj35u" path="res://ui/task_bubble/task_bubble.tscn" id="1_4tuga"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uhmka"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5fjre"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oeaww"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_aonjr"]
+normal = Vector2(-1, 0)
+
+[node name="BubbleStuff" type="Node2D" unique_id=1077196063]
+
+[node name="BubbleCage" type="Node2D" parent="." unique_id=1861949338]
+position = Vector2(1020, 515)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BubbleCage" unique_id=1485735490]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=338678925]
+position = Vector2(0, -284)
+shape = SubResource("WorldBoundaryShape2D_uhmka")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=1068445339]
+position = Vector2(0, 134)
+shape = SubResource("WorldBoundaryShape2D_5fjre")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=1017287429]
+position = Vector2(-164, 67)
+shape = SubResource("WorldBoundaryShape2D_oeaww")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=1394311057]
+position = Vector2(133, 67)
+shape = SubResource("WorldBoundaryShape2D_aonjr")
+
+[node name="TaskBubble" parent="." unique_id=1326283748 instance=ExtResource("1_4tuga")]
+position = Vector2(1082, 456)
+
+[node name="TaskBubble2" parent="." unique_id=708117079 instance=ExtResource("1_4tuga")]
+position = Vector2(950, 561)

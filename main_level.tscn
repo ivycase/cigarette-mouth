@@ -9,18 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c0rhrhly2v0jn" path="res://containers/mouth/mouth.tscn" id="7_ctebd"]
 [ext_resource type="Script" uid="uid://0ag4aau65hdw" path="res://ui/stock_label.gd" id="8_eqmdw"]
 [ext_resource type="PackedScene" uid="uid://bn62a2nsg2qgf" path="res://ui/upgrade_button.tscn" id="9_uhmka"]
-[ext_resource type="PackedScene" uid="uid://dl8jl5n6yj35u" path="res://ui/task_bubble/task_bubble.tscn" id="10_5fjre"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uhmka"]
-normal = Vector2(0, 1)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5fjre"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oeaww"]
-normal = Vector2(1, 0)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_aonjr"]
-normal = Vector2(-1, 0)
+[ext_resource type="PackedScene" uid="uid://dngv5c85sfnqp" path="res://ui/upgrade_bar/upgrade_bar.tscn" id="10_5fjre"]
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
@@ -192,32 +181,10 @@ offset_right = 483.0
 offset_bottom = 213.0
 upgrade_factor = 0.9
 
-[node name="BubbleCage" type="Node2D" parent="." unique_id=451279732]
-position = Vector2(1020, 515)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="BubbleCage" unique_id=2030560810]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=1141303962]
-position = Vector2(0, -284)
-shape = SubResource("WorldBoundaryShape2D_uhmka")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=1910713817]
-position = Vector2(0, 134)
-shape = SubResource("WorldBoundaryShape2D_5fjre")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=1361987932]
-position = Vector2(-164, 67)
-shape = SubResource("WorldBoundaryShape2D_oeaww")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="BubbleCage/StaticBody2D" unique_id=1015201958]
-position = Vector2(133, 67)
-shape = SubResource("WorldBoundaryShape2D_aonjr")
-
-[node name="TaskBubble" parent="." unique_id=1326283748 instance=ExtResource("10_5fjre")]
-position = Vector2(1082, 456)
-
-[node name="TaskBubble2" parent="." unique_id=585580798 instance=ExtResource("10_5fjre")]
-position = Vector2(950, 561)
+[node name="UpgradeBar" parent="." unique_id=1650273638 instance=ExtResource("10_5fjre")]
+sum_attribute_type = 4
+upgrade_addend = 1
+initial_goal = 50
 
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]

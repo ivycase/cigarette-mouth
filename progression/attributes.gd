@@ -2,6 +2,7 @@ extends Node
 
 enum Sum
 {
+	EMPTY,
 	MOUTH_MAX,
 	CARTON_MAX,
 	CIGARETTE_WORTH,
@@ -10,6 +11,7 @@ enum Sum
 
 enum Product
 {
+	EMPTY,
 	SHOT_DURATION,
 	SMOKE_DURATION,
 	BONUS_DURATION,

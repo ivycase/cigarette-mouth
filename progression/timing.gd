@@ -29,8 +29,9 @@ func _process(delta: float) -> void:
 	_task_interval += delta
 	
 	if _task_interval >= _task_update_seconds:
+		#print("progress: %s" % Tasks.active_subtask.progress)
 		_task_interval = 0
-		Tasks.active_subtask.add_progress(Attributes.get_sum_value(Attributes.Sum.TASK_UPDATE_INCREMENT))
+		Tasks.add_active_subtask_progress(Attributes.get_sum_value(Attributes.Sum.TASK_UPDATE_INCREMENT))
 	
 func create_shot_timer() -> Timer:
 	var shot_timer: Timer = Timer.new()

@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dngv5c85sfnqp"]
+
+[ext_resource type="Script" uid="uid://c8qmn15efx4xs" path="res://ui/upgrade_bar/upgrade_bar.gd" id="1_hly2r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fjre"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oeaww"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aonjr"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8, 0.8, 0.8, 0.49803922)
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do8ha"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htena"]
+bg_color = Color(0.6, 0.6, 0.6, 0.47058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqiim"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pb3s"]
+bg_color = Color(0.16924527, 0.16924533, 0.16924518, 1)
+
+[node name="UpgradeBar" type="Control" unique_id=1650273638 node_paths=PackedStringArray("progress_bar", "button")]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 1083.0
+offset_top = 340.0
+offset_right = 1083.0
+offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_hly2r")
+progress_bar = NodePath("CenterContainer/VBoxContainer/ProgressBar")
+button = NodePath("CenterContainer/VBoxContainer/Button")
+fill_tween_duration = 0.5
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=462761742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+use_top_left = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=602312686]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=261074043]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5fjre")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oeaww")
+theme_override_styles/hover = SubResource("StyleBoxFlat_aonjr")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_do8ha")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_htena")
+toggle_mode = true
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/VBoxContainer" unique_id=1240800517]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_xqiim")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6pb3s")
+rounded = true
+allow_greater = true
+fill_mode = 3
+
+[connection signal="toggled" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_toggled"]
