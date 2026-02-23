@@ -29,7 +29,8 @@ func _ready() -> void:
 	
 	upgrade._init()
 	_start_new_task(0, upgrade.cost)
-	button.pivot_offset_ratio = Vector2(0.5, 0.5)
+	progress_bar.pivot_offset_ratio = Vector2(0.5, 0.5)
+	button.pivot_offset_ratio = Vector2(0.5, 1.0)
 	
 func _start_new_task(progress: int, goal: int) -> void:
 	task = Tasks.create_subtask(progress, goal)
@@ -62,8 +63,8 @@ func increment_upgrade() -> void:
 		_tween.stop()
 		
 	_tween = get_tree().create_tween().set_parallel()
-	_tween.tween_property(button, "scale", fill_bounce_scale, fill_tween_duration * 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_tween.tween_property(button, "scale", Vector2.ONE, fill_tween_duration * 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(fill_tween_duration * 0.3)
+	_tween.tween_property(progress_bar, "scale", fill_bounce_scale, fill_tween_duration * 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(progress_bar, "scale", Vector2.ONE, fill_tween_duration * 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(fill_tween_duration * 0.3)
 		
 	if upgrade.upgrade_level >= upgrade.max_upgrade_level:
 		button.set_pressed_no_signal(false)
