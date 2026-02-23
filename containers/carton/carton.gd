@@ -24,10 +24,10 @@ func _ready() -> void:
 	replenish()
 	
 func activate_next_cigarette() -> void:
-	var slot: Slot = shelf.remove_last_slot()
+	var slot: Slot = shelf.remove_slot_at(0)
 	slot.queue_free()
 	
-	var cigarette: Cigarette = contents.pop_back()
+	var cigarette: Cigarette = contents.pop_front()
 	cigarette.origin_marker = null
 	cigarette.set_arc_end_marker(fail_marker)
 	cigarette.activate(target_shelf)
@@ -65,17 +65,18 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 	if len(contents) <= 0:
 		return
 		
-	var next_cig: Cigarette = contents[-1]
+	var shots: int = clamp(Attributes.get_sum_value(Attributes.Sum.SHOT_AMOUNT), 1, len(contents))
+		
 	
 	if event.is_action_pressed("click"):
 		visuals.anim_squeeze()
 		
-		next_cig.visuals.anim_windup()
+		for i in shots:
+			contents[i].visuals.anim_windup()
 		
 	if event.is_action_released("click"):
 		visuals.anim_release()
 		
-		var shots: int = clamp(Attributes.get_sum_value(Attributes.Sum.SHOT_AMOUNT), 1, len(contents))
 		for i in shots:
 			activate_next_cigarette()
 		

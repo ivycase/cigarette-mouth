@@ -29,6 +29,12 @@ func remove_slot(slot: Slot) -> void:
 		
 	var index: int = slots.find(slot)
 	slots.remove_at(index)
+	
+func remove_slot_at(index: int) -> Slot:
+	if index >= len(slots):
+		return
+		
+	return slots.pop_at(index)
 
 func remove_last_slot() -> Slot:
 	return slots.pop_back()
