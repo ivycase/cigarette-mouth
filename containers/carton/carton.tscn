@@ -5,23 +5,21 @@
 [ext_resource type="PackedScene" uid="uid://gbb7l6khrst1" path="res://cigarette/cigarette.tscn" id="2_ulucd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m54g2"]
-size = Vector2(154.16661, 214.99991)
+size = Vector2(169.08328, 214.99991)
 
 [node name="Carton" type="Node2D" unique_id=60993000 node_paths=PackedStringArray("visuals", "click_area")]
 script = ExtResource("1_m54g2")
 visuals = NodePath("CartonVisual")
 click_area = NodePath("ClickArea")
-debug_arc_duration = null
 cigarette_scene = ExtResource("2_ulucd")
-replenish_duration = null
-max_quantity = null
 
 [node name="CartonVisual" parent="." unique_id=864136102 instance=ExtResource("1_0enj2")]
+tilt_angle = 2.5
 
 [node name="ClickArea" type="Area2D" parent="." unique_id=626739387]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1100154925]
-position = Vector2(0, 17.499996)
+position = Vector2(7.458335, 17.499996)
 scale = Vector2(1.0000004, 1.0000004)
 shape = SubResource("RectangleShape2D_m54g2")
 

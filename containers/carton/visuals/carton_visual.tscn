@@ -11,7 +11,24 @@ tilt_angle = 10.0
 
 [node name="Visual" type="Node2D" parent="." unique_id=1461788595]
 
-[node name="ColorRect" type="ColorRect" parent="Visual" unique_id=153978807]
+[node name="EmojiLabel2" type="RichTextLabel" parent="Visual" unique_id=482450458]
+z_index = 50
+custom_minimum_size = Vector2(40, 40)
+offset_left = -39.000004
+offset_top = -40.999996
+offset_right = 96.70944
+offset_bottom = 94.70944
+rotation = 0.25059634
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 75
+bbcode_enabled = true
+text = "❤️‍🔥"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect3" type="ColorRect" parent="Visual" unique_id=1163593011]
 z_index = 20
 z_as_relative = false
 anchors_preset = 8
@@ -19,16 +36,78 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -57.0
-offset_top = -42.0
-offset_right = 57.0
+offset_left = -58.999996
+offset_top = 66.0
+offset_right = 30.697361
+offset_bottom = 101.71332
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.3002754
+scale = Vector2(1.1995835, 0.9996523)
+pivot_offset_ratio = Vector2(0.5, 0.2)
+mouse_filter = 2
+color = Color(0.9764706, 0.7607843, 0.23529412, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Visual" unique_id=1085114317]
+z_index = 20
+z_as_relative = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 9.999996
+offset_top = -37.0
+offset_right = 100.59976
+offset_bottom = -1.4732819
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.92927593
+scale = Vector2(0.53251594, 0.44376302)
+pivot_offset_ratio = Vector2(0.5, 0.2)
+mouse_filter = 2
+color = Color(0.9764706, 0.7607843, 0.23529412, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Visual" unique_id=153978807]
+z_index = 20
+z_as_relative = false
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -42.000004
+offset_right = 68.0
 offset_bottom = 116.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.1995835, 0.9996523)
 pivot_offset_ratio = Vector2(0.5, 0.2)
 mouse_filter = 2
-color = Color(0, 0.2305566, 0.3972534, 1)
+color = Color(0.9764706, 0.18431373, 0.3764706, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Visual/ColorRect" unique_id=1807955798]
+z_index = 20
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.24275
+offset_top = -66.0065
+offset_right = 176.5424
+offset_bottom = 163.56943
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.92927593
+scale = Vector2(0.53251594, 0.44376302)
+pivot_offset_ratio = Vector2(0.5, 0.2)
+mouse_filter = 2
+color = Color(0.92941177, 1, 0.84313726, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="Visual" unique_id=446298144]
 z_index = -1
@@ -39,12 +118,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -57.0
-offset_top = -76.0
-offset_right = 57.0
-offset_bottom = 82.0
+offset_top = -50.009247
+offset_right = 56.347702
+offset_bottom = 81.99094
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.1995835, 0.9996523)
 pivot_offset_ratio = Vector2(0.5, 0.2)
 mouse_filter = 2
-color = Color(0.042936668, 0.25701186, 0.24912149, 1)
+color = Color(0.9764706, 0.7607843, 0.23529412, 1)

@@ -88,7 +88,7 @@ grow_horizontal = 2
 offset_right = 2.0
 
 [node name="HBoxContainer" parent="Carton/Shelf/CenterContainer" index="0" unique_id=1288467332]
-theme_override_constants/separation = 25
+theme_override_constants/separation = 20
 
 [node name="OldMouth" type="Node2D" parent="." unique_id=980037226]
 visible = false
