@@ -6,6 +6,8 @@
 
 [node name="Cigarette" type="Node2D" unique_id=958171948 node_paths=PackedStringArray("visuals", "origin_marker")]
 top_level = true
+z_index = 10
+z_as_relative = false
 script = ExtResource("1_smraf")
 visuals = NodePath("CigaretteVisual")
 origin_marker = NodePath("Origin")
@@ -14,5 +16,6 @@ bezier_scene = ExtResource("3_dsn5x")
 [node name="Origin" type="Marker2D" parent="." unique_id=379833208]
 
 [node name="CigaretteVisual" parent="." unique_id=1466853867 node_paths=PackedStringArray("start_point") instance=ExtResource("1_tv8qm")]
+z_index = 10
 start_point = NodePath("../Origin")
 arc_end_angle = 0.0

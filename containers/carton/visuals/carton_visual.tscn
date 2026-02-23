@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ch7f6203oc2k0" path="res://containers/carton/visuals/carton_visual.gd" id="1_eq1no"]
 
-[node name="Carton" type="Node2D" unique_id=864136102 node_paths=PackedStringArray("click_area", "debug_visual")]
+[node name="Carton" type="Node2D" unique_id=864136102 node_paths=PackedStringArray("debug_visual")]
 script = ExtResource("1_eq1no")
-click_area = NodePath("")
 debug_visual = NodePath("Visual")
 squeeze_scale = Vector2(1.1, 0.9)
 squeeze_duration = 0.3
@@ -13,6 +12,8 @@ tilt_angle = 10.0
 [node name="Visual" type="Node2D" parent="." unique_id=1461788595]
 
 [node name="ColorRect" type="ColorRect" parent="Visual" unique_id=153978807]
+z_index = 20
+z_as_relative = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

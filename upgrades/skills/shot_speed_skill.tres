@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_qm0s0")
-max_upgrade_level = 10
+max_upgrade_level = 75
 product_attribute_type = 1
 base_upgrade_factor = 0.95
 currency_type = 1
-base_cost = 200
+base_cost = 5
 cost_scaling = 1
 metadata/_custom_type_script = "uid://ca4a3emxsbnpv"

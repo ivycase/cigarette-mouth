@@ -177,6 +177,7 @@ offset_right = 225.0
 use_top_left = true
 
 [node name="HBoxContainer" parent="Mouth/Shelf/CenterContainer" index="0" unique_id=1288467332]
+theme_override_constants/separation = 25
 alignment = 2
 
 [node name="StockLabel" type="RichTextLabel" parent="." unique_id=1421777227]
@@ -292,11 +293,11 @@ text = "🚬"
 [node name="GameSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1303720265 instance=ExtResource("10_5fjre")]
 layout_mode = 2
 upgrade = ExtResource("12_aonjr")
-desc_text = "increase time scale by [b]%s%%[/b]"
+desc_text = "[b]%s%%[/b] delay on [i]everything"
 do_percent_format = true
 
 [node name="EmojiLabel" parent="SkillList/HBoxContainer2/GameSpeedSkill/CenterContainer/VBoxContainer/ProgressBar/MarginContainer" parent_id_path=PackedInt32Array(1303720265, 2036003300) index="0" unique_id=1678533864]
-text = "🧙‍♂️"
+text = "⚡"
 
 [node name="UpgradeList" type="Control" parent="." unique_id=1558262039 node_paths=PackedStringArray("button_parent", "target_parent")]
 layout_mode = 3

@@ -8,7 +8,7 @@ var shot_timers: Array[Timer]
 var cigarette_timers: Array[Timer]
 var bonus_timer: Timer
 
-var _task_update_seconds: float = 0.1
+var _task_update_seconds: float = 0.05
 var _task_interval: float
 
 func _ready() -> void:
