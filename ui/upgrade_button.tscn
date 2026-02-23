@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://228fhoguo4ct" path="res://ui/upgrade_button.gd" id="1_hwdby"]
 
-[node name="UpgradeButton" type="Control" unique_id=1845006325 node_paths=PackedStringArray("buy_button", "cost_label")]
+[node name="UpgradeButton" type="Control" unique_id=1845006325 node_paths=PackedStringArray("buy_button", "cost_label", "name_label", "desc_label")]
 layout_mode = 3
 anchors_preset = 0
 focus_mode = 3
@@ -10,6 +10,8 @@ mouse_filter = 2
 script = ExtResource("1_hwdby")
 buy_button = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/Button")
 cost_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/PriceLabel")
+name_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/NameLabel")
+desc_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/desc label")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1924947862]
 layout_mode = 1

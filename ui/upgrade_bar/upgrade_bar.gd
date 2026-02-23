@@ -19,6 +19,8 @@ var _total_progress: float
 var _overflow_progress: float
 
 func _ready() -> void:
+	hide()
+	
 	upgrade._init()
 	_start_new_task(0, upgrade.cost)
 	button.pivot_offset_ratio = Vector2(0.5, 0.5)

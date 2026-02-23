@@ -8,13 +8,36 @@ signal buy_success
 
 @export var buy_button: Button
 @export var cost_label: RichTextLabel
+@export var name_label: RichTextLabel
+@export var desc_label: RichTextLabel
+
+var _true_name: String
+var _true_desc: String
 
 func _ready() -> void:
+	hide()
+	
+	_true_name = name_label.text
+	_true_desc = desc_label.text
+	
+	name_label.text = "[i]???"
+	desc_label.text = "[i]??????????"
+	
 	upgrade._init()
 	_update_label(str(upgrade.cost))
+	
+func _process(_delta: float) -> void:
+	if upgrade.cost <= Stock.get_quantity(Stock.Type.SPARKS):
+		buy_button.disabled = false
+	else:
+		buy_button.disabled = true
 
 func _update_label(concatenate: String) -> void:
 	cost_label.text = "🔥 %s" % concatenate
+	
+func reveal_label() -> void:
+	name_label.text = _true_name
+	desc_label.text = _true_desc
 
 func _on_button_pressed() -> void:
 	if !upgrade.increment_upgrade_level():

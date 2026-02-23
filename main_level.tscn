@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dngv5c85sfnqp" path="res://ui/upgrade_bar/upgrade_bar.tscn" id="10_5fjre"]
 [ext_resource type="Script" uid="uid://ca4a3emxsbnpv" path="res://upgrades/upgrade.gd" id="11_oeaww"]
 [ext_resource type="Resource" uid="uid://jc26qcrrt3cb" path="res://upgrades/skills/game_speed_skill.tres" id="12_aonjr"]
+[ext_resource type="Script" uid="uid://cqk1gputjpaus" path="res://ui/upgrade_list.gd" id="12_xqiim"]
 [ext_resource type="Resource" uid="uid://bpqrfqrwir4wo" path="res://upgrades/skills_unlocked_upgrade.tres" id="13_htena"]
 
 [sub_resource type="Resource" id="Resource_oeaww"]
@@ -207,7 +208,6 @@ upgrade_bars = [NodePath("UpgradeBar"), NodePath("UpgradeBar2"), NodePath("Upgra
 target_controls = [NodePath("HBoxContainer/Control"), NodePath("HBoxContainer/Control2"), NodePath("HBoxContainer/Control3"), NodePath("HBoxContainer/Control4")]
 
 [node name="UpgradeBar" parent="SkillList" unique_id=1650273638 instance=ExtResource("10_5fjre")]
-visible = false
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
@@ -224,7 +224,6 @@ rotation = 0.2617994
 upgrade = ExtResource("12_aonjr")
 
 [node name="UpgradeBar2" parent="SkillList" unique_id=1647098475 instance=ExtResource("10_5fjre")]
-visible = false
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
@@ -241,7 +240,6 @@ rotation = 0.2617994
 upgrade = ExtResource("12_aonjr")
 
 [node name="UpgradeBar3" parent="SkillList" unique_id=1466247447 instance=ExtResource("10_5fjre")]
-visible = false
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
@@ -258,7 +256,6 @@ rotation = 0.2617994
 upgrade = ExtResource("12_aonjr")
 
 [node name="UpgradeBar4" parent="SkillList" unique_id=1303720265 instance=ExtResource("10_5fjre")]
-visible = false
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
@@ -296,13 +293,56 @@ layout_mode = 2
 [node name="Control4" type="Control" parent="SkillList/HBoxContainer" unique_id=232186355]
 layout_mode = 2
 
-[node name="UpgradeList" type="Control" parent="." unique_id=1558262039]
+[node name="UpgradeList" type="Control" parent="." unique_id=1558262039 node_paths=PackedStringArray("upgrade_buttons", "target_controls")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 202.0
 offset_top = 112.0
 offset_right = 202.0
 offset_bottom = 112.0
+script = ExtResource("12_xqiim")
+upgrade_buttons = [NodePath("UpgradeButton"), NodePath("UpgradeButton2"), NodePath("UpgradeButton3"), NodePath("UpgradeButton4"), NodePath("UpgradeButton5")]
+target_controls = [NodePath("VBoxContainer/Control"), NodePath("VBoxContainer/Control2"), NodePath("VBoxContainer/Control3"), NodePath("VBoxContainer/Control4"), NodePath("VBoxContainer/Control5")]
+
+[node name="UpgradeButton" parent="UpgradeList" unique_id=1845006325 instance=ExtResource("9_uhmka")]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 770.0
+offset_right = 20.0
+offset_bottom = 770.0
+upgrade = ExtResource("13_htena")
+
+[node name="UpgradeButton2" parent="UpgradeList" unique_id=1902476112 instance=ExtResource("9_uhmka")]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 890.0
+offset_right = 20.0
+offset_bottom = 890.0
+upgrade = SubResource("Resource_oeaww")
+
+[node name="UpgradeButton3" parent="UpgradeList" unique_id=835801742 instance=ExtResource("9_uhmka")]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 1010.0
+offset_right = 20.0
+offset_bottom = 1010.0
+upgrade = SubResource("Resource_oeaww")
+
+[node name="UpgradeButton4" parent="UpgradeList" unique_id=122225122 instance=ExtResource("9_uhmka")]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 1130.0
+offset_right = 20.0
+offset_bottom = 1130.0
+upgrade = SubResource("Resource_oeaww")
+
+[node name="UpgradeButton5" parent="UpgradeList" unique_id=595859007 instance=ExtResource("9_uhmka")]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 1250.0
+offset_right = 20.0
+offset_bottom = 1250.0
+upgrade = SubResource("Resource_oeaww")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UpgradeList" unique_id=1659674719]
 layout_mode = 1
@@ -316,25 +356,20 @@ grow_horizontal = 2
 theme_override_constants/separation = 120
 alignment = 1
 
-[node name="UpgradeButton" parent="UpgradeList/VBoxContainer" unique_id=1845006325 instance=ExtResource("9_uhmka")]
+[node name="Control" type="Control" parent="UpgradeList/VBoxContainer" unique_id=2046054194]
 layout_mode = 2
-upgrade = ExtResource("13_htena")
 
-[node name="UpgradeButton2" parent="UpgradeList/VBoxContainer" unique_id=1902476112 instance=ExtResource("9_uhmka")]
+[node name="Control2" type="Control" parent="UpgradeList/VBoxContainer" unique_id=318421009]
 layout_mode = 2
-upgrade = SubResource("Resource_oeaww")
 
-[node name="UpgradeButton3" parent="UpgradeList/VBoxContainer" unique_id=835801742 instance=ExtResource("9_uhmka")]
+[node name="Control3" type="Control" parent="UpgradeList/VBoxContainer" unique_id=1686500341]
 layout_mode = 2
-upgrade = SubResource("Resource_oeaww")
 
-[node name="UpgradeButton4" parent="UpgradeList/VBoxContainer" unique_id=122225122 instance=ExtResource("9_uhmka")]
+[node name="Control4" type="Control" parent="UpgradeList/VBoxContainer" unique_id=264964853]
 layout_mode = 2
-upgrade = SubResource("Resource_oeaww")
 
-[node name="UpgradeButton5" parent="UpgradeList/VBoxContainer" unique_id=595859007 instance=ExtResource("9_uhmka")]
+[node name="Control5" type="Control" parent="UpgradeList/VBoxContainer" unique_id=2022392495]
 layout_mode = 2
-upgrade = SubResource("Resource_oeaww")
 
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]
