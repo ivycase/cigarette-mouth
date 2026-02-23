@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://fkcd8gasod5l" path="res://containers/shelf/shelf.tscn" id="6_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://c0rhrhly2v0jn" path="res://containers/mouth/mouth.tscn" id="7_ctebd"]
 [ext_resource type="Script" uid="uid://0ag4aau65hdw" path="res://ui/stock_label.gd" id="8_eqmdw"]
+[ext_resource type="Script" uid="uid://7mpx2bihxfya" path="res://ui/win_screen.gd" id="8_t3g51"]
 [ext_resource type="Script" uid="uid://ln2xdyucmmnq" path="res://ui/skill_list.gd" id="9_do8ha"]
 [ext_resource type="PackedScene" uid="uid://bn62a2nsg2qgf" path="res://ui/upgrade_button.tscn" id="9_uhmka"]
 [ext_resource type="PackedScene" uid="uid://dngv5c85sfnqp" path="res://ui/upgrade_bar/upgrade_bar.tscn" id="10_5fjre"]
@@ -159,6 +160,177 @@ autowrap_mode = 0
 vertical_alignment = 1
 script = ExtResource("8_eqmdw")
 label_text = "🔥[wave amp=10][b]%s"
+
+[node name="WinScreen" type="Control" parent="." unique_id=1957121393]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -87.0
+offset_top = -100.0
+offset_right = -47.0
+offset_bottom = -60.0
+mouse_filter = 2
+script = ExtResource("8_t3g51")
+
+[node name="WinLabel" type="RichTextLabel" parent="WinScreen" unique_id=1683836144]
+modulate = Color(1, 0.62352943, 1, 0.9843137)
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 351.0
+offset_top = 275.0
+offset_right = 960.0
+offset_bottom = 412.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 75
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "[wave]you are winner :)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="WinLabel4" type="RichTextLabel" parent="WinScreen" unique_id=932120269]
+modulate = Color(0.47058824, 1, 0.43529412, 1)
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 725.0
+offset_top = 600.99994
+offset_right = 1334.0
+offset_bottom = 737.99994
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.6891612
+scale = Vector2(1.1590003, 1.0063962)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 75
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "[wave]you are winner :)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="WinLabel5" type="RichTextLabel" parent="WinScreen" unique_id=888527131]
+modulate = Color(0.47058824, 1, 0.43529412, 1)
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 637.0
+offset_top = 53.0
+offset_right = 1246.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.3160739
+scale = Vector2(0.88424635, 1.3395361)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 75
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "[wave]you are winner :)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="WinLabel6" type="RichTextLabel" parent="WinScreen" unique_id=1592616700]
+modulate = Color(0.9332808, 0.49253005, 0.36404043, 1)
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 267.0
+offset_top = 536.0
+offset_right = 876.0
+offset_bottom = 673.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.36821425
+scale = Vector2(0.88424635, 1.3395361)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 75
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "[wave]you are winner :)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="WinLabel2" type="RichTextLabel" parent="WinScreen" unique_id=1054847098]
+modulate = Color(0.9332808, 0.49253005, 0.36404043, 1)
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0000305
+offset_top = 346.0
+offset_right = 607.0
+offset_bottom = 483.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.6277552
+scale = Vector2(1.0612099, 1.4879462)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 75
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "[wave]you are winner :)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="WinLabel3" type="RichTextLabel" parent="WinScreen" unique_id=1461572653]
+modulate = Color(0.47058824, 1, 0.43529412, 1)
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 416.0
+offset_top = 629.0
+offset_right = 1025.0
+offset_bottom = 766.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.2969556
+scale = Vector2(1.3771799, 1.22503)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 75
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "[wave]you are winner :)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
 
 [node name="SkillList" type="Control" parent="." unique_id=468861354 node_paths=PackedStringArray("desc_label", "upgrade_bars", "target_controls")]
 layout_mode = 3
