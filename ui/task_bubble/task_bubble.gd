@@ -50,9 +50,10 @@ func _pop():
 	button.disabled = true
 	
 	if _tween:
-		await _tween.finished
+		_tween.stop()
 	
 	_tween = get_tree().create_tween().set_parallel()
+	_tween.tween_property(self, "_fill_radius", 2 * radius, fill_tween_duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(button, "custom_minimum_size", Vector2.ONE * 3 * radius, fill_tween_duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(ui_control, "modulate", Color(modulate, 0.0), fill_tween_duration * 0.4).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, "modulate", Color(modulate, 0.0), fill_tween_duration * 0.4).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
