@@ -1,14 +1,6 @@
 extends Control
 
-@export var sum_attribute_type: Attributes.Sum
-@export var upgrade_addend: int = 0
-
-@export var product_attribute_type: Attributes.Product
-@export var upgrade_factor: float = 1
-
-@export var initial_progress: int = 0
-@export var initial_goal: int = 100
-@export var upgrade_level: int = 0
+@export var upgrade: Upgrade
 
 @export var progress_bar: ProgressBar
 @export var button: Button
@@ -23,9 +15,11 @@ var _tween: Tween
 
 var _display_progress: float
 var _total_progress: float
+var _overflow_progress: float
 
 func _ready() -> void:
-	_start_new_task(initial_progress, initial_goal)
+	upgrade._init()
+	_start_new_task(0, upgrade.cost)
 	button.pivot_offset_ratio = Vector2(0.5, 0.5)
 	
 func _start_new_task(progress: int, goal: int) -> void:
@@ -33,28 +27,27 @@ func _start_new_task(progress: int, goal: int) -> void:
 	task.deselected.connect(button.set_pressed.bind(false))
 	task.update.connect(_update_progress)
 	
-	progress_bar.value = progress
 	progress_bar.max_value = goal
+	progress_bar.value = progress
 	
 func _physics_process(delta: float) -> void:
 	_display_progress = lerp(_display_progress, _total_progress, delta * display_speed)
 	
 func _process(_delta: float) -> void:
-	progress_bar.value = roundi(_display_progress) % roundi(progress_bar.max_value)
+	if upgrade.upgrade_level >= upgrade.max_upgrade_level:
+		return
 	
-	if _display_progress / progress_bar.max_value >= upgrade_level + 1:
-		upgrade_level += 1
-		_update_attribute()
+	progress_bar.value = _display_progress - _overflow_progress
+	
+	if progress_bar.value > progress_bar.max_value:
+		_overflow_progress += progress_bar.max_value
+		increment_upgrade()
 	
 func _update_progress(_new_total: int, update_amount: int) -> void:
 	_total_progress += update_amount
 	
-func _update_attribute() -> void:
-	if upgrade_addend > 0:
-		Attributes.add_value(sum_attribute_type, upgrade_addend)
-		
-	if upgrade_factor != 1:
-		Attributes.multiply_value(product_attribute_type, upgrade_factor)
+func increment_upgrade() -> void:
+	upgrade.increment_upgrade_level()
 		
 	if _tween:
 		_tween.stop()
@@ -63,7 +56,12 @@ func _update_attribute() -> void:
 	_tween.tween_property(button, "scale", fill_bounce_scale, fill_tween_duration * 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(button, "scale", Vector2.ONE, fill_tween_duration * 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(fill_tween_duration * 0.3)
 		
-	_start_new_task(initial_progress, initial_goal)
+	if upgrade.upgrade_level >= upgrade.max_upgrade_level:
+		_on_button_toggled(false)
+		button.disabled = true
+		return
+		
+	_start_new_task(0, upgrade.cost)
 
 func _on_button_toggled(toggled_on: bool) -> void:
 	Tasks.set_active_task(task if toggled_on else null)

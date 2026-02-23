@@ -48,9 +48,11 @@ func multiply_value(attribute: Product, factor: float) -> void:
 	product_values[attribute] *= factor
 	
 func get_sum_value(attribute: Sum) -> int:
+	#print("{0}: {1}".format([Sum.keys()[attribute], sum_values[attribute]])) #TODO: remove debug
 	return sum_values[attribute]
 	
 func get_product_value(attribute: Product) -> float:
+	#print("{0}: {1}".format([Product.keys()[attribute], product_values[attribute]])) #TODO: remove debug
 	return product_values[attribute]
 	
 func set_sum_value(attribute: Sum, value: int) -> void:

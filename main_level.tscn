@@ -10,6 +10,25 @@
 [ext_resource type="Script" uid="uid://0ag4aau65hdw" path="res://ui/stock_label.gd" id="8_eqmdw"]
 [ext_resource type="PackedScene" uid="uid://bn62a2nsg2qgf" path="res://ui/upgrade_button.tscn" id="9_uhmka"]
 [ext_resource type="PackedScene" uid="uid://dngv5c85sfnqp" path="res://ui/upgrade_bar/upgrade_bar.tscn" id="10_5fjre"]
+[ext_resource type="Script" uid="uid://ca4a3emxsbnpv" path="res://upgrades/upgrade.gd" id="11_oeaww"]
+
+[sub_resource type="Resource" id="Resource_oeaww"]
+script = ExtResource("11_oeaww")
+max_upgrade_level = 2
+sum_attribute_type = 4
+base_upgrade_addend = 1
+base_cost = 10
+cost_scaling = 1
+metadata/_custom_type_script = "uid://ca4a3emxsbnpv"
+
+[sub_resource type="Resource" id="Resource_aonjr"]
+script = ExtResource("11_oeaww")
+max_upgrade_level = 5
+sum_attribute_type = 3
+base_upgrade_addend = 10
+currency_type = 1
+base_cost = 100
+metadata/_custom_type_script = "uid://ca4a3emxsbnpv"
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
@@ -179,12 +198,12 @@ offset_left = 483.0
 offset_top = 213.0
 offset_right = 483.0
 offset_bottom = 213.0
-upgrade_factor = 0.9
+upgrade = SubResource("Resource_oeaww")
 
 [node name="UpgradeBar" parent="." unique_id=1650273638 instance=ExtResource("10_5fjre")]
-sum_attribute_type = 4
-upgrade_addend = 1
-initial_goal = 50
+offset_left = 988.0
+offset_right = 988.0
+upgrade = SubResource("Resource_aonjr")
 
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]

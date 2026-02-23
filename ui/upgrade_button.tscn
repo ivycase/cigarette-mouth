@@ -92,11 +92,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PriceLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=113656706]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
 bbcode_enabled = true
 text = "🔥100"
-fit_content = true
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -110,5 +110,6 @@ text = "[i]lorem ipsum dolor sit amet etc etc"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+horizontal_alignment = 1
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/Button" to="." method="_on_button_pressed"]

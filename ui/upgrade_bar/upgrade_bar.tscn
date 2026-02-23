@@ -113,7 +113,6 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/background = SubResource("StyleBoxFlat_xqiim")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6pb3s")
-rounded = true
 allow_greater = true
 fill_mode = 3
 

@@ -5,6 +5,7 @@ signal update_stock(type: Type, quantity: int)
 enum Type 
 {
 	SPARKS,
+	PROGRESS,
 	LIT_CIGARETTES,
 	CARTON_CIGARETTES,
 	WAITING_CIGARETTES

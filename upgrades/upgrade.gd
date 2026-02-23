@@ -1,8 +1,5 @@
 class_name Upgrade
-extends Node
-
-signal buy_failed
-signal buy_success
+extends Resource
 
 enum ScalingType 
 {
@@ -34,28 +31,32 @@ var upgrade_addend: int
 var upgrade_factor: float
 var cost: int
 
-func _ready() -> void:
+func _init() -> void:
 	upgrade_level = base_upgrade_level
 	upgrade_addend = ceili(calc_scaling(upgrade_addend_scaling, base_upgrade_addend, upgrade_level))
 	upgrade_factor = calc_scaling(upgrade_factor_scaling, base_upgrade_factor, upgrade_level)
 	cost = floori(calc_scaling(cost_scaling, base_cost, upgrade_level))
 
-func apply_upgrade() -> void:
-	if !Stock.try_remove(currency_type, cost):
-		buy_failed.emit()
-		return
-		
-	if upgrade_addend > 0:
+func increment_upgrade_level() -> bool:
+	if currency_type != Stock.Type.PROGRESS and !Stock.try_remove(currency_type, cost):
+		return false
+	
+	if upgrade_level >= max_upgrade_level:
+		return false
+
+	if upgrade_addend != 0:
 		Attributes.add_value(sum_attribute_type, upgrade_addend)
 		
 	if upgrade_factor != 1:
 		Attributes.multiply_value(product_attribute_type, upgrade_factor)
 		
+	upgrade_level += 1
+		
 	upgrade_addend = ceili(calc_scaling(upgrade_addend_scaling, base_upgrade_addend, upgrade_level))
 	upgrade_factor = calc_scaling(upgrade_factor_scaling, base_upgrade_factor, upgrade_level)
 	cost = floori(calc_scaling(cost_scaling, base_cost, upgrade_level))
 	
-	buy_success.emit()
+	return true
 	
 func calc_scaling(scaling_type: ScalingType, base_value: float, level: float) -> float:
 	match scaling_type:
