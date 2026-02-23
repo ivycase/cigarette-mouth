@@ -1,12 +1,27 @@
 extends Control
 
-@export var upgrade_buttons: Array[UpgradeButton]
-@export var target_controls: Array[Control]
+@export var button_parent: Control
+@export var target_parent: Control
 @export var reveal_duration: float = 1.0
 
+var upgrade_buttons: Array[UpgradeButton]
+var target_controls: Array[Control]
+
 func _ready() -> void:
-	for button in upgrade_buttons:
-		button.reparent(self)
+	for button in button_parent.get_children():
+		if typeof(button) != typeof(UpgradeButton):
+			continue
+		upgrade_buttons.append(button)
+		
+	for target in target_parent.get_children():
+		if typeof(target) != typeof(Control):
+			continue
+		target_controls.append(target)
+	
+	for i in len(upgrade_buttons):
+		upgrade_buttons[i].reparent(self)
+		
+		upgrade_buttons[i].buy_success.connect(_show_button_at.bind(i + 1))
 	
 	Stock.update_stock.connect(_check_reveal_upgrade)
 	_show_button(upgrade_buttons[0])
@@ -15,7 +30,6 @@ func _check_reveal_upgrade(type: Stock.Type, quantity: int) -> void:
 	if type != Stock.Type.SPARKS:
 		return
 		
-	var num_revealed: int = 0
 	for button in upgrade_buttons:
 		if button.upgrade.cost > quantity:
 			continue
@@ -23,18 +37,17 @@ func _check_reveal_upgrade(type: Stock.Type, quantity: int) -> void:
 		button.reveal_label()
 		if !button.visible:
 			_show_button(button)
-			num_revealed += 1
 			
-	if num_revealed <= 0:
-		return	
-			
-	# also show the next one
-	for button in upgrade_buttons:
-		if !button.visible:
-			_show_button(button)
-			break
+func _show_button_at(index: int) -> void:
+	if index >= len(upgrade_buttons):
+		return
+		
+	_show_button(upgrade_buttons[index])
 		
 func _show_button(button: UpgradeButton) -> void:
+	if button.visible:
+		return
+	
 	button.show()
 	
 	button.modulate.a = 0.0

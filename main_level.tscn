@@ -65,7 +65,7 @@ target_shelf = NodePath("../Mouth/Shelf")
 fail_marker = NodePath("FailMarker")
 
 [node name="FailMarker" type="Marker2D" parent="Carton" unique_id=379244003]
-position = Vector2(945, 311)
+position = Vector2(1212, 399)
 rotation = 6.2831855
 scale = Vector2(1.5, 1.5)
 
@@ -162,16 +162,23 @@ end_point = NodePath("../OldMouth/CigaretteContainer/Marker2D")
 [node name="Mouth" parent="." unique_id=1923189056 instance=ExtResource("7_ctebd")]
 
 [node name="Shelf" parent="Mouth" index="0" unique_id=683217144]
-offset_left = 576.0
-offset_top = 619.0
-offset_right = 576.0
-offset_bottom = 619.0
+offset_left = 773.0
+offset_top = 736.0
+offset_right = 773.0
+offset_bottom = 736.0
 
 [node name="CenterContainer" parent="Mouth/Shelf" index="0" unique_id=357354104]
-offset_left = -227.0
-offset_top = -46.0
-offset_right = 133.0
-offset_bottom = -46.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_right = 225.0
+use_top_left = true
+
+[node name="HBoxContainer" parent="Mouth/Shelf/CenterContainer" index="0" unique_id=1288467332]
+alignment = 2
 
 [node name="StockLabel" type="RichTextLabel" parent="." unique_id=1421777227]
 offset_left = 503.0
@@ -254,7 +261,7 @@ upgrade = ExtResource("13_xjl4t")
 layout_mode = 2
 upgrade = ExtResource("12_aonjr")
 
-[node name="UpgradeList" type="Control" parent="." unique_id=1558262039 node_paths=PackedStringArray("upgrade_buttons", "target_controls")]
+[node name="UpgradeList" type="Control" parent="." unique_id=1558262039 node_paths=PackedStringArray("button_parent", "target_parent")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 202.0
@@ -262,8 +269,8 @@ offset_top = 112.0
 offset_right = 202.0
 offset_bottom = 112.0
 script = ExtResource("12_xqiim")
-upgrade_buttons = [NodePath("VBoxContainer2/MouthSlots"), NodePath("VBoxContainer2/CartonSlots"), NodePath("VBoxContainer2/UnlockSkill"), NodePath("VBoxContainer2/RestockSpeed"), NodePath("VBoxContainer2/ShotAmount"), NodePath("VBoxContainer2/SkillSpeed"), NodePath("VBoxContainer2/UnlockCarton"), NodePath("VBoxContainer2/UnlockEnding")]
-target_controls = [NodePath("VBoxContainer/Control"), NodePath("VBoxContainer/Control2"), NodePath("VBoxContainer/Control3"), NodePath("VBoxContainer/Control4"), NodePath("VBoxContainer/Control5"), NodePath("VBoxContainer/Control5"), NodePath("VBoxContainer/Control6"), NodePath("VBoxContainer/Control7")]
+button_parent = NodePath("VBoxContainer2")
+target_parent = NodePath("VBoxContainer")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UpgradeList" unique_id=1659674719]
 layout_mode = 1
@@ -319,13 +326,13 @@ alignment = 1
 layout_mode = 2
 upgrade = ExtResource("14_6pb3s")
 
-[node name="CartonSlots" parent="UpgradeList/VBoxContainer2" unique_id=835801742 instance=ExtResource("9_uhmka")]
-layout_mode = 2
-upgrade = ExtResource("15_e3ldi")
-
 [node name="UnlockSkill" parent="UpgradeList/VBoxContainer2" unique_id=1845006325 instance=ExtResource("9_uhmka")]
 layout_mode = 2
 upgrade = ExtResource("13_htena")
+
+[node name="CartonSlots" parent="UpgradeList/VBoxContainer2" unique_id=835801742 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("15_e3ldi")
 
 [node name="RestockSpeed" parent="UpgradeList/VBoxContainer2" unique_id=122225122 instance=ExtResource("9_uhmka")]
 layout_mode = 2

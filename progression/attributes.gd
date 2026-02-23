@@ -3,6 +3,7 @@ extends Node
 signal unlock_carton(carton_index: int)
 signal unlock_skill(skill_index: int)
 signal unlock_ending()
+signal upgrade_mouth_slots(new_max: int)
 signal update_game_speed()
 
 enum Sum
@@ -57,6 +58,8 @@ func _set_defaults() -> void:
 	
 func _check_special_cases(sum_type: Sum, product_type: Product) -> void:
 	match sum_type:
+		Sum.MOUTH_MAX:
+			upgrade_mouth_slots.emit(sum_values[sum_type])
 		Sum.CARTONS_UNLOCKED:
 			unlock_carton.emit(sum_values[sum_type] - 1)
 		Sum.SKILLS_UNLOCKED:
