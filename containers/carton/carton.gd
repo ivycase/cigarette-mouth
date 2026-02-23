@@ -80,9 +80,9 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 		for i in shots:
 			activate_next_cigarette()
 		
-		_disable_click = true
-		await get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout
-		_disable_click = false
+		#_disable_click = true
+		#await get_tree().create_timer(visuals.squeeze_duration * 0.5).timeout
+		#_disable_click = false
 		
 func _on_click_area_mouse_entered() -> void:
 	visuals.anim_tilt()
