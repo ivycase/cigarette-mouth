@@ -22,8 +22,8 @@ func _ready() -> void:
 	_true_name = name_label.text
 	_true_desc = desc_label.text
 	
-	name_label.text = "[i]???"
-	desc_label.text = "[i]??????????"
+	#name_label.text = "[i]???"
+	#desc_label.text = "[i]??????????"
 	
 	upgrade._init()
 	_update_label(str(upgrade.cost))

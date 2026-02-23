@@ -8,7 +8,7 @@ extends Control
 func _ready() -> void:
 	for bar in upgrade_bars:
 		bar.reparent(self)
-		bar.rotation_degrees += 30
+		bar.rotation_degrees -= 30
 		bar.selected.connect(set_desc.bind(bar))
 		bar.upgraded.connect(set_desc.bind(bar))
 	
