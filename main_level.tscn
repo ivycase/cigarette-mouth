@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0e3c4i8s7a8w" path="res://ui/bonus_progress_bar.gd" id="1_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://b3u1phlafusw4" path="res://visuals/bezier/bezier_controls.tscn" id="1_bw3m6"]
+[ext_resource type="Shader" uid="uid://b85gygrgwu8jh" path="res://visuals/background.gdshader" id="1_xjl4t"]
 [ext_resource type="PackedScene" uid="uid://dn2gqlcqcinkn" path="res://containers/carton/carton.tscn" id="4_05as6"]
 [ext_resource type="PackedScene" uid="uid://fkcd8gasod5l" path="res://containers/shelf/shelf.tscn" id="6_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://c0rhrhly2v0jn" path="res://containers/mouth/mouth.tscn" id="7_ctebd"]
@@ -23,7 +24,30 @@
 [ext_resource type="Resource" uid="uid://df4irotx5nbip" path="res://upgrades/cartons_unlocked_upgrade.tres" id="20_08fmi"]
 [ext_resource type="Resource" uid="uid://lj0c3jgjfyv0" path="res://upgrades/ending_unlocked_upgrade.tres" id="21_08fmi"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t3g51"]
+shader = ExtResource("1_xjl4t")
+shader_parameter/speed = 0.02
+shader_parameter/pixelation = 0.1
+shader_parameter/zoom = -0.375
+shader_parameter/gradient_pixelation = 0.28300001344250003
+shader_parameter/background_threshold = 0.0
+shader_parameter/color_low_threshold = 0.12800000608
+shader_parameter/color_mid_threshold = 0.2750000130625
+shader_parameter/color_low = Color(0.48000002, 0.61, 1, 0.59607846)
+shader_parameter/color_mid = Color(0.82, 1, 0.76, 0.4627451)
+shader_parameter/color_high = Color(0.7556267, 0.92, 0.30359998, 0.56078434)
+
 [node name="Node2D" type="Node2D" unique_id=1175323123]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1854712681]
+z_index = -500
+z_as_relative = false
+material = SubResource("ShaderMaterial_t3g51")
+offset_left = -179.0
+offset_top = -453.0
+offset_right = 1487.0
+offset_bottom = 1213.0
+mouse_filter = 2
 
 [node name="TimingDemo" type="Control" parent="." unique_id=1520781483]
 visible = false

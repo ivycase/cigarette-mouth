@@ -13,7 +13,7 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pb3s"]
-bg_color = Color(0.16924527, 0.16924533, 0.16924518, 1)
+bg_color = Color(0.9764706, 0.18431373, 0.3764706, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 
