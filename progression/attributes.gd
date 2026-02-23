@@ -45,7 +45,7 @@ func _set_defaults() -> void:
 	#Stock.set_quantity(Stock.Type.SPARKS, 100000)
 	
 	sum_values[Sum.MOUTH_MAX] = 1
-	sum_values[Sum.CARTON_MAX] = 6
+	sum_values[Sum.CARTON_MAX] = 5
 	sum_values[Sum.CIGARETTE_WORTH] = 1
 	sum_values[Sum.TASK_UPDATE_INCREMENT] = 1
 	sum_values[Sum.SHOT_AMOUNT] = 1
@@ -53,7 +53,7 @@ func _set_defaults() -> void:
 	sum_values[Sum.SKILLS_UNLOCKED] = 0
 	
 	product_values[Product.SHOT_DURATION] = 1.0
-	product_values[Product.SMOKE_DURATION] = 3.0
+	product_values[Product.SMOKE_DURATION] = 5.0
 	#product_values[Product.BONUS_DURATION] = 10.0
 	product_values[Product.RESTOCK_DURATION] = 2.0
 	product_values[Product.GAME_ENGINE_SPEED] = 1.0

@@ -33,7 +33,7 @@ func _ready() -> void:
 	
 func _start_new_task(progress: int, goal: int) -> void:
 	task = Tasks.create_subtask(progress, goal)
-	task.deselected.connect(button.set_pressed.bind(false))
+	task.deselected.connect(button.set_pressed_no_signal.bind(false))
 	task.update.connect(_update_progress)
 	
 	progress_bar.max_value = goal

@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bn62a2nsg2qgf" path="res://ui/upgrade_button.tscn" id="9_uhmka"]
 [ext_resource type="PackedScene" uid="uid://dngv5c85sfnqp" path="res://ui/upgrade_bar/upgrade_bar.tscn" id="10_5fjre"]
 [ext_resource type="Resource" uid="uid://cqicouj6px8nj" path="res://upgrades/skills/shot_speed_skill.tres" id="11_8m212"]
-[ext_resource type="Script" uid="uid://ca4a3emxsbnpv" path="res://upgrades/upgrade.gd" id="11_oeaww"]
+[ext_resource type="Resource" uid="uid://trcdcmk3mm4x" path="res://upgrades/skills/cig_worth_skill.tres" id="11_t3g51"]
 [ext_resource type="Resource" uid="uid://jc26qcrrt3cb" path="res://upgrades/skills/game_speed_skill.tres" id="12_aonjr"]
 [ext_resource type="Script" uid="uid://cqk1gputjpaus" path="res://ui/upgrade_list.gd" id="12_xqiim"]
 [ext_resource type="Resource" uid="uid://bpqrfqrwir4wo" path="res://upgrades/skills_unlocked_upgrade.tres" id="13_htena"]
@@ -24,16 +24,6 @@
 [ext_resource type="Resource" uid="uid://df8j8tyg2sjom" path="res://upgrades/skill_speed_upgrade.tres" id="19_52es0"]
 [ext_resource type="Resource" uid="uid://df4irotx5nbip" path="res://upgrades/cartons_unlocked_upgrade.tres" id="20_08fmi"]
 [ext_resource type="Resource" uid="uid://lj0c3jgjfyv0" path="res://upgrades/ending_unlocked_upgrade.tres" id="21_08fmi"]
-
-[sub_resource type="Resource" id="Resource_t3g51"]
-script = ExtResource("11_oeaww")
-max_upgrade_level = 3
-product_attribute_type = 5
-base_upgrade_factor = 1.15
-currency_type = 1
-base_cost = 10000
-cost_scaling = 1
-metadata/_custom_type_script = "uid://ca4a3emxsbnpv"
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
@@ -275,7 +265,7 @@ alignment = 2
 
 [node name="CigWorthSkill" parent="SkillList/HBoxContainer2" unique_id=1650273638 instance=ExtResource("10_5fjre")]
 layout_mode = 2
-upgrade = ExtResource("12_aonjr")
+upgrade = ExtResource("11_t3g51")
 desc_text = "[b]+%s[/b] 🔥 per cigarette"
 
 [node name="EmojiLabel" parent="SkillList/HBoxContainer2/CigWorthSkill/CenterContainer/VBoxContainer/ProgressBar/MarginContainer" parent_id_path=PackedInt32Array(1650273638, 2036003300) index="0" unique_id=1678533864]
@@ -301,7 +291,7 @@ text = "🚬"
 
 [node name="GameSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1303720265 instance=ExtResource("10_5fjre")]
 layout_mode = 2
-upgrade = SubResource("Resource_t3g51")
+upgrade = ExtResource("12_aonjr")
 desc_text = "increase time scale by [b]%s%%[/b]"
 do_percent_format = true
 
