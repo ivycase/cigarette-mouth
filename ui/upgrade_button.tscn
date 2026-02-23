@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://228fhoguo4ct" path="res://ui/upgrade_button.gd" id="1_hwdby"]
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_hwdby"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hwdby"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwdby"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
 [node name="UpgradeButton" type="Control" unique_id=1845006325 node_paths=PackedStringArray("buy_button", "cost_label", "name_label", "desc_label")]
 layout_mode = 3
 anchors_preset = 0
@@ -30,6 +42,7 @@ use_top_left = true
 layout_mode = 2
 focus_mode = 3
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxLine_hwdby")
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1881016342]
 layout_mode = 2
@@ -49,10 +62,13 @@ mouse_filter = 2
 layout_mode = 2
 focus_mode = 3
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hwdby")
 
 [node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=722492075]
 layout_mode = 2
 focus_mode = 3
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hwdby")
+disabled = true
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=153957481]
 layout_mode = 2
@@ -67,7 +83,7 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 focus_mode = 3
 mouse_filter = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 0
 
 [node name="EmojiLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=852185398]
 custom_minimum_size = Vector2(40, 40)
@@ -76,18 +92,17 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
 text = "😏"
-fit_content = true
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NameLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1451697148]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 mouse_filter = 2
 bbcode_enabled = true
 text = "[b]name here"
-fit_content = true
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -105,11 +120,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="desc label" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=403415371]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 bbcode_enabled = true
 text = "[i]lorem ipsum dolor sit amet etc etc"
-fit_content = true
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
