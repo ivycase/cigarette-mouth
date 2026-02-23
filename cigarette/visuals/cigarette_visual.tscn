@@ -4,9 +4,13 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0rp3"]
 bg_color = Color(0.92800003, 1, 0.84000003, 1)
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obb1t"]
 bg_color = Color(0.25882354, 0.23529412, 0.35686275, 1)
+expand_margin_left = 1.0
+expand_margin_right = 1.0
+anti_aliasing = false
 
 [node name="CigaretteVisual" type="Node2D" unique_id=1466853867 node_paths=PackedStringArray("progress_bar")]
 z_index = -1
@@ -22,10 +26,11 @@ settle_max_angle = 20.0
 settle_duration = 0.5
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1917046908]
-offset_left = -6.0
-offset_top = 35.0
-offset_right = 5.9482756
-offset_bottom = 161.0
+offset_left = -6.9999995
+offset_top = 40.0
+offset_right = 4.948276
+offset_bottom = 166.0
+scale = Vector2(1.1599976, 1.1599976)
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_y0rp3")
 theme_override_styles/fill = SubResource("StyleBoxFlat_obb1t")
@@ -35,11 +40,12 @@ fill_mode = 3
 show_percentage = false
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1228566929]
+scale = Vector2(1.1599976, 1.1599976)
 color = Color(0.9764706, 0.7607843, 0.23529412, 1)
 polygon = PackedVector2Array(-6, 35, -6, 0, 6, 0, 6, 35)
 
 [node name="Polygon2D2" type="Polygon2D" parent="." unique_id=1910600202]
-position = Vector2(0, 161)
-scale = Vector2(1, 0.3428571)
+position = Vector2(0, 186.00002)
+scale = Vector2(1.1599976, 0.3977134)
 color = Color(0.25882354, 0.23529412, 0.35686275, 1)
 polygon = PackedVector2Array(-6, 35, -6, 0, 6, 0, 5.9999995, 23.333344, 0.06739044, 35.000004)

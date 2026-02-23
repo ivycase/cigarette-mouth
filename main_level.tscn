@@ -110,7 +110,7 @@ offset_right = 225.0
 use_top_left = true
 
 [node name="HBoxContainer" parent="Mouth/Shelf/CenterContainer" index="0" unique_id=1288467332]
-theme_override_constants/separation = 25
+theme_override_constants/separation = 35
 alignment = 2
 
 [node name="StockLabel" type="RichTextLabel" parent="." unique_id=1421777227]
