@@ -14,10 +14,10 @@ end_point = NodePath("EndPoint")
 [node name="DummyStartPoint" type="Marker2D" parent="." unique_id=456429208]
 
 [node name="Control1" type="Marker2D" parent="." unique_id=369665104]
-position = Vector2(49, -294)
+position = Vector2(38, -294)
 
 [node name="Control2" type="Marker2D" parent="." unique_id=1888093430]
-position = Vector2(244, -260)
+position = Vector2(199, -260)
 
 [node name="EndPoint" type="Marker2D" parent="." unique_id=1492075492]
 position = Vector2(349, 55)
