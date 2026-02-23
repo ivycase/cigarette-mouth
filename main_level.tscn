@@ -11,19 +11,18 @@
 [ext_resource type="Script" uid="uid://ln2xdyucmmnq" path="res://ui/skill_list.gd" id="9_do8ha"]
 [ext_resource type="PackedScene" uid="uid://bn62a2nsg2qgf" path="res://ui/upgrade_button.tscn" id="9_uhmka"]
 [ext_resource type="PackedScene" uid="uid://dngv5c85sfnqp" path="res://ui/upgrade_bar/upgrade_bar.tscn" id="10_5fjre"]
-[ext_resource type="Script" uid="uid://ca4a3emxsbnpv" path="res://upgrades/upgrade.gd" id="11_oeaww"]
+[ext_resource type="Resource" uid="uid://cqicouj6px8nj" path="res://upgrades/skills/shot_speed_skill.tres" id="11_8m212"]
 [ext_resource type="Resource" uid="uid://jc26qcrrt3cb" path="res://upgrades/skills/game_speed_skill.tres" id="12_aonjr"]
 [ext_resource type="Script" uid="uid://cqk1gputjpaus" path="res://ui/upgrade_list.gd" id="12_xqiim"]
 [ext_resource type="Resource" uid="uid://bpqrfqrwir4wo" path="res://upgrades/skills_unlocked_upgrade.tres" id="13_htena"]
-
-[sub_resource type="Resource" id="Resource_oeaww"]
-script = ExtResource("11_oeaww")
-max_upgrade_level = 2
-sum_attribute_type = 4
-base_upgrade_addend = 1
-base_cost = 10
-cost_scaling = 1
-metadata/_custom_type_script = "uid://ca4a3emxsbnpv"
+[ext_resource type="Resource" uid="uid://clsixrreqmhec" path="res://upgrades/skills/smoke_speed_skill.tres" id="13_xjl4t"]
+[ext_resource type="Resource" uid="uid://bsxllnmibwum5" path="res://upgrades/mouth_slots_upgrade.tres" id="14_6pb3s"]
+[ext_resource type="Resource" uid="uid://bryatp8agvqmf" path="res://upgrades/carton_slots_upgrade.tres" id="15_e3ldi"]
+[ext_resource type="Resource" uid="uid://lbq6i5yjve6r" path="res://upgrades/restock_speed_upgrade.tres" id="17_ah7fh"]
+[ext_resource type="Resource" uid="uid://bsskps47mfg8c" path="res://upgrades/shot_amount_upgrade.tres" id="18_x2wht"]
+[ext_resource type="Resource" uid="uid://df8j8tyg2sjom" path="res://upgrades/skill_speed_upgrade.tres" id="19_52es0"]
+[ext_resource type="Resource" uid="uid://df4irotx5nbip" path="res://upgrades/cartons_unlocked_upgrade.tres" id="20_08fmi"]
+[ext_resource type="Resource" uid="uid://lj0c3jgjfyv0" path="res://upgrades/ending_unlocked_upgrade.tres" id="21_08fmi"]
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
@@ -175,9 +174,9 @@ offset_right = 133.0
 offset_bottom = -46.0
 
 [node name="StockLabel" type="RichTextLabel" parent="." unique_id=1421777227]
-offset_left = 89.0
+offset_left = 503.0
 offset_top = 32.0
-offset_right = 313.0
+offset_right = 727.0
 offset_bottom = 169.0
 theme_override_font_sizes/normal_font_size = 100
 theme_override_font_sizes/bold_font_size = 75
@@ -204,72 +203,8 @@ offset_bottom = 348.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_do8ha")
-upgrade_bars = [NodePath("UpgradeBar"), NodePath("UpgradeBar2"), NodePath("UpgradeBar3"), NodePath("UpgradeBar4")]
+upgrade_bars = [NodePath("HBoxContainer2/CigWorthSkill"), NodePath("HBoxContainer2/ShotSpeedSkill"), NodePath("HBoxContainer2/SmokeSpeedSkill"), NodePath("HBoxContainer2/GameSpeedSkill")]
 target_controls = [NodePath("HBoxContainer/Control"), NodePath("HBoxContainer/Control2"), NodePath("HBoxContainer/Control3"), NodePath("HBoxContainer/Control4")]
-
-[node name="UpgradeBar" parent="SkillList" unique_id=1650273638 instance=ExtResource("10_5fjre")]
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 625.00006
-offset_top = 0.0
-offset_right = 625.00006
-offset_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-rotation = 0.2617994
-upgrade = ExtResource("12_aonjr")
-
-[node name="UpgradeBar2" parent="SkillList" unique_id=1647098475 instance=ExtResource("10_5fjre")]
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 781.00006
-offset_top = 0.0
-offset_right = 781.00006
-offset_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-rotation = 0.2617994
-upgrade = ExtResource("12_aonjr")
-
-[node name="UpgradeBar3" parent="SkillList" unique_id=1466247447 instance=ExtResource("10_5fjre")]
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 856.00006
-offset_top = 0.0
-offset_right = 856.00006
-offset_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-rotation = 0.2617994
-upgrade = ExtResource("12_aonjr")
-
-[node name="UpgradeBar4" parent="SkillList" unique_id=1303720265 instance=ExtResource("10_5fjre")]
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 931.00006
-offset_top = 0.0
-offset_right = 931.00006
-offset_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-rotation = 0.2617994
-upgrade = ExtResource("12_aonjr")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="SkillList" unique_id=138686745]
 layout_mode = 1
@@ -293,6 +228,32 @@ layout_mode = 2
 [node name="Control4" type="Control" parent="SkillList/HBoxContainer" unique_id=232186355]
 layout_mode = 2
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="SkillList" unique_id=1295207262]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 686.0
+offset_right = 911.0
+grow_vertical = 2
+theme_override_constants/separation = 75
+
+[node name="ShotSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1647098475 instance=ExtResource("10_5fjre")]
+layout_mode = 2
+upgrade = ExtResource("11_8m212")
+
+[node name="CigWorthSkill" parent="SkillList/HBoxContainer2" unique_id=1650273638 instance=ExtResource("10_5fjre")]
+layout_mode = 2
+upgrade = ExtResource("12_aonjr")
+
+[node name="SmokeSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1466247447 instance=ExtResource("10_5fjre")]
+layout_mode = 2
+upgrade = ExtResource("13_xjl4t")
+
+[node name="GameSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1303720265 instance=ExtResource("10_5fjre")]
+layout_mode = 2
+upgrade = ExtResource("12_aonjr")
+
 [node name="UpgradeList" type="Control" parent="." unique_id=1558262039 node_paths=PackedStringArray("upgrade_buttons", "target_controls")]
 layout_mode = 3
 anchors_preset = 0
@@ -301,48 +262,8 @@ offset_top = 112.0
 offset_right = 202.0
 offset_bottom = 112.0
 script = ExtResource("12_xqiim")
-upgrade_buttons = [NodePath("UpgradeButton"), NodePath("UpgradeButton2"), NodePath("UpgradeButton3"), NodePath("UpgradeButton4"), NodePath("UpgradeButton5")]
-target_controls = [NodePath("VBoxContainer/Control"), NodePath("VBoxContainer/Control2"), NodePath("VBoxContainer/Control3"), NodePath("VBoxContainer/Control4"), NodePath("VBoxContainer/Control5")]
-
-[node name="UpgradeButton" parent="UpgradeList" unique_id=1845006325 instance=ExtResource("9_uhmka")]
-layout_mode = 0
-offset_left = -20.0
-offset_top = 770.0
-offset_right = 20.0
-offset_bottom = 770.0
-upgrade = ExtResource("13_htena")
-
-[node name="UpgradeButton2" parent="UpgradeList" unique_id=1902476112 instance=ExtResource("9_uhmka")]
-layout_mode = 0
-offset_left = -20.0
-offset_top = 890.0
-offset_right = 20.0
-offset_bottom = 890.0
-upgrade = SubResource("Resource_oeaww")
-
-[node name="UpgradeButton3" parent="UpgradeList" unique_id=835801742 instance=ExtResource("9_uhmka")]
-layout_mode = 0
-offset_left = -20.0
-offset_top = 1010.0
-offset_right = 20.0
-offset_bottom = 1010.0
-upgrade = SubResource("Resource_oeaww")
-
-[node name="UpgradeButton4" parent="UpgradeList" unique_id=122225122 instance=ExtResource("9_uhmka")]
-layout_mode = 0
-offset_left = -20.0
-offset_top = 1130.0
-offset_right = 20.0
-offset_bottom = 1130.0
-upgrade = SubResource("Resource_oeaww")
-
-[node name="UpgradeButton5" parent="UpgradeList" unique_id=595859007 instance=ExtResource("9_uhmka")]
-layout_mode = 0
-offset_left = -20.0
-offset_top = 1250.0
-offset_right = 20.0
-offset_bottom = 1250.0
-upgrade = SubResource("Resource_oeaww")
+upgrade_buttons = [NodePath("VBoxContainer2/MouthSlots"), NodePath("VBoxContainer2/CartonSlots"), NodePath("VBoxContainer2/UnlockSkill"), NodePath("VBoxContainer2/RestockSpeed"), NodePath("VBoxContainer2/ShotAmount"), NodePath("VBoxContainer2/SkillSpeed"), NodePath("VBoxContainer2/UnlockCarton"), NodePath("VBoxContainer2/UnlockEnding")]
+target_controls = [NodePath("VBoxContainer/Control"), NodePath("VBoxContainer/Control2"), NodePath("VBoxContainer/Control3"), NodePath("VBoxContainer/Control4"), NodePath("VBoxContainer/Control5"), NodePath("VBoxContainer/Control5"), NodePath("VBoxContainer/Control6"), NodePath("VBoxContainer/Control7")]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UpgradeList" unique_id=1659674719]
 layout_mode = 1
@@ -370,6 +291,60 @@ layout_mode = 2
 
 [node name="Control5" type="Control" parent="UpgradeList/VBoxContainer" unique_id=2022392495]
 layout_mode = 2
+
+[node name="Control6" type="Control" parent="UpgradeList/VBoxContainer" unique_id=2030378338]
+layout_mode = 2
+
+[node name="Control7" type="Control" parent="UpgradeList/VBoxContainer" unique_id=1227381009]
+layout_mode = 2
+
+[node name="Control8" type="Control" parent="UpgradeList/VBoxContainer" unique_id=662101261]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UpgradeList" unique_id=915755327]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 799.0
+offset_right = 20.0
+offset_bottom = 1279.0
+grow_horizontal = 2
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="MouthSlots" parent="UpgradeList/VBoxContainer2" unique_id=1902476112 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("14_6pb3s")
+
+[node name="CartonSlots" parent="UpgradeList/VBoxContainer2" unique_id=835801742 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("15_e3ldi")
+
+[node name="UnlockSkill" parent="UpgradeList/VBoxContainer2" unique_id=1845006325 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("13_htena")
+
+[node name="RestockSpeed" parent="UpgradeList/VBoxContainer2" unique_id=122225122 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("17_ah7fh")
+
+[node name="ShotAmount" parent="UpgradeList/VBoxContainer2" unique_id=116590978 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("18_x2wht")
+
+[node name="SkillSpeed" parent="UpgradeList/VBoxContainer2" unique_id=1729249145 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("19_52es0")
+
+[node name="UnlockCarton" parent="UpgradeList/VBoxContainer2" unique_id=27982537 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("20_08fmi")
+
+[node name="UnlockEnding" parent="UpgradeList/VBoxContainer2" unique_id=595859007 instance=ExtResource("9_uhmka")]
+layout_mode = 2
+upgrade = ExtResource("21_08fmi")
 
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]

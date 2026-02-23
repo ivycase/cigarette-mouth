@@ -5,6 +5,10 @@ extends Control
 @export var reveal_duration: float = 1.0
 
 func _ready() -> void:
+	for bar in upgrade_bars:
+		bar.reparent(self)
+		bar.rotation_degrees += 30
+	
 	Attributes.unlock_skill.connect(_show_skill)
 	
 func _show_skill(index: int) -> void:

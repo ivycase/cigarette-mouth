@@ -5,6 +5,9 @@ extends Control
 @export var reveal_duration: float = 1.0
 
 func _ready() -> void:
+	for button in upgrade_buttons:
+		button.reparent(self)
+	
 	Stock.update_stock.connect(_check_reveal_upgrade)
 	_show_button(upgrade_buttons[0])
 	

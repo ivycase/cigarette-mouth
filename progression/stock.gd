@@ -52,7 +52,7 @@ func set_quantity(type: Type, amount: int) -> void:
 	update_stock.emit(type, amount)
 
 func get_quantity(type: Type) -> int:
-	print("{0}: {1}".format([Type.keys()[type], quantities.get_or_add(type, 0)])) #TODO: remove debug
+	#print("{0}: {1}".format([Type.keys()[type], quantities.get_or_add(type, 0)])) #TODO: remove debug
 	return quantities.get_or_add(type, 0)
 	
 func set_max_quantity(type: Type, amount: int) -> void:
