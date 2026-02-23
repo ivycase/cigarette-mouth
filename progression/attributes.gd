@@ -43,16 +43,16 @@ func _ready() -> void:
 func _set_defaults() -> void:
 	sum_values[Sum.MOUTH_MAX] = 1
 	sum_values[Sum.CARTON_MAX] = 3
-	sum_values[Sum.CIGARETTE_WORTH] = 10
+	sum_values[Sum.CIGARETTE_WORTH] = 1
 	sum_values[Sum.TASK_UPDATE_INCREMENT] = 1
 	sum_values[Sum.SHOT_AMOUNT] = 1
 	sum_values[Sum.CARTONS_UNLOCKED] = 0
 	sum_values[Sum.SKILLS_UNLOCKED] = 0
 	
 	product_values[Product.SHOT_DURATION] = 1.0
-	product_values[Product.SMOKE_DURATION] = 5.0
-	product_values[Product.BONUS_DURATION] = 10.0
-	product_values[Product.RESTOCK_DURATION] = 1.0
+	product_values[Product.SMOKE_DURATION] = 7.5
+	#product_values[Product.BONUS_DURATION] = 10.0
+	product_values[Product.RESTOCK_DURATION] = 2.0
 	product_values[Product.GAME_ENGINE_SPEED] = 1.0
 	
 func _check_special_cases(sum_type: Sum, product_type: Product) -> void:

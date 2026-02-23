@@ -6,5 +6,5 @@
 script = ExtResource("1_4by05")
 sum_attribute_type = 5
 base_upgrade_addend = 1
-base_cost = 10
+base_cost = 100
 metadata/_custom_type_script = "uid://ca4a3emxsbnpv"

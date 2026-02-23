@@ -271,10 +271,11 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -20.0
+offset_top = -37.0
 offset_right = 20.0
-offset_bottom = 120.0
+offset_bottom = 663.0
 grow_horizontal = 2
-theme_override_constants/separation = 120
+theme_override_constants/separation = 100
 alignment = 1
 
 [node name="Control" type="Control" parent="UpgradeList/VBoxContainer" unique_id=2046054194]
@@ -311,7 +312,7 @@ offset_top = 799.0
 offset_right = 20.0
 offset_bottom = 1279.0
 grow_horizontal = 2
-theme_override_constants/separation = 120
+theme_override_constants/separation = 100
 alignment = 1
 
 [node name="MouthSlots" parent="UpgradeList/VBoxContainer2" unique_id=1902476112 instance=ExtResource("9_uhmka")]
