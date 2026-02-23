@@ -52,8 +52,8 @@ func _set_defaults() -> void:
 	sum_values[Sum.CARTONS_UNLOCKED] = 0
 	sum_values[Sum.SKILLS_UNLOCKED] = 0
 	
-	product_values[Product.SHOT_DURATION] = 0.6
-	product_values[Product.SMOKE_DURATION] = 3.5
+	product_values[Product.SHOT_DURATION] = 0.75
+	product_values[Product.SMOKE_DURATION] = 4.0
 	#product_values[Product.BONUS_DURATION] = 10.0
 	product_values[Product.RESTOCK_DURATION] = 2.0
 	product_values[Product.GAME_ENGINE_SPEED] = 1.0
