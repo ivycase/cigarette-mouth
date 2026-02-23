@@ -229,6 +229,7 @@ offset_left = 88.0
 offset_top = -192.0
 offset_right = 402.55237
 offset_bottom = -152.0
+bbcode_enabled = true
 text = "click the carton to start smoking"
 horizontal_alignment = 1
 
@@ -276,7 +277,8 @@ text = "🔥"
 [node name="ShotSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1647098475 instance=ExtResource("10_5fjre")]
 layout_mode = 2
 upgrade = ExtResource("11_8m212")
-desc_text = "shoot cigs %s% faster"
+desc_text = "shoot cigs [b]%s%%[/b] faster"
+do_percent_format = true
 
 [node name="EmojiLabel" parent="SkillList/HBoxContainer2/ShotSpeedSkill/CenterContainer/VBoxContainer/ProgressBar/MarginContainer" parent_id_path=PackedInt32Array(1647098475, 2036003300) index="0" unique_id=1678533864]
 text = "🔫"
@@ -284,7 +286,8 @@ text = "🔫"
 [node name="SmokeSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1466247447 instance=ExtResource("10_5fjre")]
 layout_mode = 2
 upgrade = ExtResource("13_xjl4t")
-desc_text = "smoke cigs %s% faster"
+desc_text = "smoke cigs [b]%s%%[/b] faster"
+do_percent_format = true
 
 [node name="EmojiLabel" parent="SkillList/HBoxContainer2/SmokeSpeedSkill/CenterContainer/VBoxContainer/ProgressBar/MarginContainer" parent_id_path=PackedInt32Array(1466247447, 2036003300) index="0" unique_id=1678533864]
 text = "🚬"
@@ -292,7 +295,8 @@ text = "🚬"
 [node name="GameSpeedSkill" parent="SkillList/HBoxContainer2" unique_id=1303720265 instance=ExtResource("10_5fjre")]
 layout_mode = 2
 upgrade = SubResource("Resource_t3g51")
-desc_text = "increase time scale by %s%"
+desc_text = "increase time scale by [b]%s%%[/b]"
+do_percent_format = true
 
 [node name="EmojiLabel" parent="SkillList/HBoxContainer2/GameSpeedSkill/CenterContainer/VBoxContainer/ProgressBar/MarginContainer" parent_id_path=PackedInt32Array(1303720265, 2036003300) index="0" unique_id=1678533864]
 text = "🧙‍♂️"
@@ -426,6 +430,7 @@ text = "[b]headrush"
 [node name="UnlockCarton" parent="UpgradeList/VBoxContainer2" unique_id=27982537 instance=ExtResource("9_uhmka")]
 visible = false
 layout_mode = 2
+disabled = true
 upgrade = ExtResource("20_08fmi")
 
 [node name="UnlockEnding" parent="UpgradeList/VBoxContainer2" unique_id=595859007 instance=ExtResource("9_uhmka")]

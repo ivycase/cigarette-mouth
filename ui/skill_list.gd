@@ -18,7 +18,7 @@ func set_desc(skill: UpgradeBar) -> void:
 	var display_value: float = skill.upgrade.upgrade_addend
 	
 	if skill.do_percent_format:
-		display_value = 1.0 - skill.upgrade.upgrade_factor * 100.0
+		display_value = (1.0 - skill.upgrade.upgrade_factor) * 100.0
 		
 	desc_label.text = skill.desc_text % str(display_value)
 	

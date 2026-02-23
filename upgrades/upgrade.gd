@@ -63,15 +63,15 @@ func calc_scaling(scaling_type: ScalingType, base_value: float, level: float) ->
 		ScalingType.CONSTANT:
 			return base_value
 		ScalingType.LINEAR:
-			return ceil(_calc_linear(base_value, base_value, level))
+			return _calc_linear(base_value, base_value, level)
 		ScalingType.QUADRATIC:
-			return ceil(_calc_quadratic(base_value, base_value, base_value, level))
+			return _calc_quadratic(base_value, base_value, base_value, level)
 		ScalingType.CUBIC:
-			return ceil(_calc_cubic(base_value, base_value, base_value, base_value, level))
+			return _calc_cubic(base_value, base_value, base_value, base_value, level)
 		ScalingType.SUBLINEAR:
-			return ceil(_calc_sublinear(base_value, base_value, level))
+			return _calc_sublinear(base_value, base_value, level)
 		ScalingType.SUBQUADRATIC:
-			return ceil(_calc_subquadratic(base_value, base_value, level))
+			return _calc_subquadratic(base_value, base_value, level)
 	
 	return base_value
 
