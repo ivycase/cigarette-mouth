@@ -1,3 +1,4 @@
+class_name UpgradeBar
 extends Control
 
 @export var upgrade: Upgrade

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://lj0c3jgjfyv0"]
+
+[ext_resource type="Script" uid="uid://ca4a3emxsbnpv" path="res://upgrades/upgrade.gd" id="1_tancl"]
+
+[resource]
+script = ExtResource("1_tancl")
+sum_attribute_type = 8
+base_upgrade_addend = 1
+base_cost = 10
+metadata/_custom_type_script = "uid://ca4a3emxsbnpv"

@@ -22,6 +22,12 @@ Stock="*uid://c0kgsv74po3v2"
 Attributes="*uid://bc7dbm5sr7l38"
 Tasks="*uid://5ecox68w47gl"
 
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="viewport"
+
 [editor]
 
 version_control/plugin_name="GitPlugin"
@@ -44,3 +50,5 @@ click={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true

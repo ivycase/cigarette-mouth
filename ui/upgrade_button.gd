@@ -1,3 +1,4 @@
+class_name UpgradeButton
 extends Control
 
 signal buy_failed

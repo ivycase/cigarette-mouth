@@ -1,5 +1,10 @@
 extends Node
 
+signal unlock_carton(carton_index: int)
+signal unlock_skill(skill_index: int)
+signal unlock_ending()
+signal update_game_speed()
+
 enum Sum
 {
 	EMPTY,
@@ -9,7 +14,8 @@ enum Sum
 	TASK_UPDATE_INCREMENT,
 	SHOT_AMOUNT,
 	CARTONS_UNLOCKED,
-	SKILLS_UNLOCKED
+	SKILLS_UNLOCKED,
+	ENDING_UNLOCKED
 }
 
 enum Product
@@ -18,7 +24,8 @@ enum Product
 	SHOT_DURATION,
 	SMOKE_DURATION,
 	BONUS_DURATION,
-	RESTOCK_DURATION
+	RESTOCK_DURATION,
+	GAME_ENGINE_SPEED
 }
 
 var sum_values: Dictionary[Sum, int]
@@ -31,9 +38,9 @@ func _ready() -> void:
 	for product in len(Product.keys()):
 		product_values[product] = 1.0
 		
-	set_defaults()
+	_set_defaults()
 	
-func set_defaults() -> void:
+func _set_defaults() -> void:
 	sum_values[Sum.MOUTH_MAX] = 7
 	sum_values[Sum.CARTON_MAX] = 6
 	sum_values[Sum.CIGARETTE_WORTH] = 10
@@ -46,12 +53,30 @@ func set_defaults() -> void:
 	product_values[Product.SMOKE_DURATION] = 5.0
 	product_values[Product.BONUS_DURATION] = 10.0
 	product_values[Product.RESTOCK_DURATION] = 1.0
+	product_values[Product.GAME_ENGINE_SPEED] = 1.0
+	
+func _check_special_cases(sum_type: Sum, product_type: Product) -> void:
+	match sum_type:
+		Sum.CARTONS_UNLOCKED:
+			unlock_carton.emit(sum_values[sum_type] - 1)
+		Sum.SKILLS_UNLOCKED:
+			unlock_skill.emit(sum_values[sum_type] - 1)
+		Sum.ENDING_UNLOCKED:
+			unlock_ending.emit()
+			
+	match product_type:
+		Product.GAME_ENGINE_SPEED:
+			update_game_speed.emit()
+			# TODO: handle this elsewhere?
+			Engine.time_scale = product_values[Product.GAME_ENGINE_SPEED]
 
 func add_value(attribute: Sum, addend: int) -> void:
 	sum_values[attribute] += addend
+	_check_special_cases(attribute, Product.EMPTY)
 	
 func multiply_value(attribute: Product, factor: float) -> void:
 	product_values[attribute] *= factor
+	_check_special_cases(Sum.EMPTY, attribute)
 	
 func get_sum_value(attribute: Sum) -> int:
 	#print("{0}: {1}".format([Sum.keys()[attribute], sum_values[attribute]])) #TODO: remove debug
@@ -63,7 +88,9 @@ func get_product_value(attribute: Product) -> float:
 	
 func set_sum_value(attribute: Sum, value: int) -> void:
 	sum_values[attribute] = value
+	_check_special_cases(attribute, Product.EMPTY)
 	
 func set_product_value(attribute: Product, value: float) -> void:
 	product_values[attribute] = value
+	_check_special_cases(Sum.EMPTY, attribute)
 	
