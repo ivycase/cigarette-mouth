@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, _fill_radius, fill_color)
+	draw_circle(ui_control.global_position - global_position, _fill_radius, fill_color)
 	
 func _update_fill_radius(amount: int) -> void:
 	if _tween:

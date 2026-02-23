@@ -8,6 +8,9 @@ var shot_timers: Array[Timer]
 var cigarette_timers: Array[Timer]
 var bonus_timer: Timer
 
+var _task_update_seconds: float = 0.1
+var _task_interval: float
+
 func _ready() -> void:
 	await get_tree().process_frame
 	
@@ -15,6 +18,19 @@ func _ready() -> void:
 	bonus_timer.wait_time = Attributes.get_product_value(Attributes.Product.BONUS_DURATION)
 	bonus_timer.timeout.connect(_on_bonus_timer_timeout)
 	add_child(bonus_timer)
+	
+func _process(delta: float) -> void:
+	if len(cigarette_timers) <= 0: # if not smoking
+		return
+		
+	if !Tasks.active_subtask:
+		return
+		
+	_task_interval += delta
+	
+	if _task_interval >= _task_update_seconds:
+		_task_interval = 0
+		Tasks.active_subtask.add_progress(Attributes.get_sum_value(Attributes.Sum.TASK_UPDATE_INCREMENT))
 	
 func create_shot_timer() -> Timer:
 	var shot_timer: Timer = Timer.new()
@@ -74,7 +90,7 @@ func _on_shot_timer_timeout() -> void:
 	print("[Timing] shot timer timeout")
 		
 func _on_bonus_timer_timeout() -> void:
-	Tasks.add_active_subtask_progress(60) #TODO: just for testing!
+	#Tasks.add_active_subtask_progress(60) #TODO: just for testing!
 	bonus_timer_timeout.emit()
 	print("[Timing] bonus timer timeout")
 		

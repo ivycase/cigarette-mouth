@@ -25,6 +25,7 @@ normal = Vector2(-1, 0)
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
 [node name="TimingDemo" type="Control" parent="." unique_id=1520781483]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

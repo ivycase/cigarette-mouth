@@ -4,7 +4,8 @@ enum Sum
 {
 	MOUTH_MAX,
 	CARTON_MAX,
-	CIGARETTE_WORTH
+	CIGARETTE_WORTH,
+	TASK_UPDATE_INCREMENT
 }
 
 enum Product
@@ -31,6 +32,7 @@ func set_defaults() -> void:
 	sum_values[Sum.MOUTH_MAX] = 3
 	sum_values[Sum.CARTON_MAX] = 3
 	sum_values[Sum.CIGARETTE_WORTH] = 10
+	sum_values[Sum.TASK_UPDATE_INCREMENT] = 1
 	
 	product_values[Product.SHOT_DURATION] = 1.0
 	product_values[Product.SMOKE_DURATION] = 5.0
