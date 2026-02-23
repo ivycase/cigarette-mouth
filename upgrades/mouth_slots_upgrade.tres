@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_qvxtw")
+max_upgrade_level = 10
 sum_attribute_type = 1
 base_upgrade_addend = 1
 base_cost = 3

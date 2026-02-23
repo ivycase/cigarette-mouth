@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_xxtlx")
+max_upgrade_level = 2
 product_attribute_type = 4
 base_upgrade_factor = 0.5
 base_cost = 50

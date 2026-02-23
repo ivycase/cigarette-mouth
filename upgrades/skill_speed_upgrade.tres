@@ -4,5 +4,8 @@
 
 [resource]
 script = ExtResource("1_jp88k")
+max_upgrade_level = 3
+sum_attribute_type = 4
+base_upgrade_addend = 1
 base_cost = 200
 metadata/_custom_type_script = "uid://ca4a3emxsbnpv"

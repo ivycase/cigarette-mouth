@@ -15,6 +15,7 @@ func _check_reveal_upgrade(type: Stock.Type, quantity: int) -> void:
 	if type != Stock.Type.SPARKS:
 		return
 		
+	var num_revealed: int = 0
 	for button in upgrade_buttons:
 		if button.upgrade.cost > quantity:
 			continue
@@ -22,6 +23,10 @@ func _check_reveal_upgrade(type: Stock.Type, quantity: int) -> void:
 		button.reveal_label()
 		if !button.visible:
 			_show_button(button)
+			num_revealed += 1
+			
+	if num_revealed <= 0:
+		return	
 			
 	# also show the next one
 	for button in upgrade_buttons:
