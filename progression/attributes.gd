@@ -42,7 +42,7 @@ func _ready() -> void:
 	_set_defaults()
 	
 func _set_defaults() -> void:
-	Stock.set_quantity(Stock.Type.SPARKS, 100000)
+	#Stock.set_quantity(Stock.Type.SPARKS, 100000)
 	
 	sum_values[Sum.MOUTH_MAX] = 1
 	sum_values[Sum.CARTON_MAX] = 6

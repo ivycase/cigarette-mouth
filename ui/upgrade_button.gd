@@ -40,7 +40,7 @@ func _update_label(concatenate: String) -> void:
 	cost_label.text = "🔥 %s" % concatenate
 	
 	#special case
-	if !_true_desc.contains("%%s"):
+	if !_true_desc.contains("%s"):
 		desc_label.text = _true_desc
 		return
 	
