@@ -6,6 +6,8 @@ signal buy_success
 
 @export var disabled: bool = false
 
+@export var do_percent_format: bool = false
+
 @export var upgrade: Upgrade
 
 @export var buy_button: Button
@@ -13,13 +15,13 @@ signal buy_success
 @export var name_label: RichTextLabel
 @export var desc_label: RichTextLabel
 
-var _true_name: String
+#var _true_name: String
 var _true_desc: String
 
 func _ready() -> void:
 	hide()
 	
-	_true_name = name_label.text
+	#_true_name = name_label.text
 	_true_desc = desc_label.text
 	
 	#name_label.text = "[i]???"
@@ -29,7 +31,7 @@ func _ready() -> void:
 	_update_label(str(upgrade.cost))
 	
 func _process(_delta: float) -> void:
-	if upgrade.cost <= Stock.get_quantity(Stock.Type.SPARKS):
+	if upgrade.cost <= Stock.get_quantity(Stock.Type.SPARKS) and upgrade.upgrade_level < upgrade.max_upgrade_level:
 		buy_button.disabled = false
 	else:
 		buy_button.disabled = true
@@ -37,9 +39,20 @@ func _process(_delta: float) -> void:
 func _update_label(concatenate: String) -> void:
 	cost_label.text = "🔥 %s" % concatenate
 	
-func reveal_label() -> void:
-	name_label.text = _true_name
-	desc_label.text = _true_desc
+	#special case
+	if !_true_desc.contains("%%s"):
+		desc_label.text = _true_desc
+		return
+	
+	if do_percent_format:
+		desc_label.text = _true_desc % str(roundi((1.0 - upgrade.upgrade_factor) * 100.0))
+		
+	else:
+		desc_label.text = _true_desc % str(ceili(upgrade.upgrade_addend))
+	
+#func reveal_label() -> void:
+	#name_label.text = _true_name
+	#desc_label.text = _true_desc
 
 func _on_button_pressed() -> void:
 	if !upgrade.increment_upgrade_level():

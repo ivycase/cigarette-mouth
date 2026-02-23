@@ -66,7 +66,7 @@ func increment_upgrade() -> void:
 	_tween.tween_property(button, "scale", Vector2.ONE, fill_tween_duration * 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(fill_tween_duration * 0.3)
 		
 	if upgrade.upgrade_level >= upgrade.max_upgrade_level:
-		_on_button_toggled(false)
+		button.set_pressed_no_signal(false)
 		button.disabled = true
 		return
 		
@@ -76,6 +76,7 @@ func increment_upgrade() -> void:
 
 func _on_button_toggled(toggled_on: bool) -> void:
 	if !toggled_on:
+		button.set_pressed_no_signal(true)
 		return
 		
 	Tasks.set_active_task(task)

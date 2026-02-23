@@ -37,7 +37,7 @@ func _check_reveal_upgrade(type: Stock.Type, quantity: int) -> void:
 		if button.upgrade.cost > quantity:
 			continue
 			
-		button.reveal_label()
+		#button.reveal_label()
 		if !button.visible:
 			_show_button(button)
 			

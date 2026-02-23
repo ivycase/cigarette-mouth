@@ -15,12 +15,11 @@ func _ready() -> void:
 	Attributes.unlock_skill.connect(_show_skill)
 	
 func set_desc(skill: UpgradeBar) -> void:
-	var display_value: float = skill.upgrade.upgrade_addend
-	
 	if skill.do_percent_format:
-		display_value = (1.0 - skill.upgrade.upgrade_factor) * 100.0
+		desc_label.text = skill.desc_text % roundi((1.0 - skill.upgrade.upgrade_factor) * 100.0)
 		
-	desc_label.text = skill.desc_text % str(display_value)
+	else:
+		desc_label.text = skill.desc_text % ceili(skill.upgrade.upgrade_addend)
 	
 func _show_skill(index: int) -> void:
 	upgrade_bars[index].show()
