@@ -105,7 +105,6 @@ bbcode_enabled = true
 text = "[b]name here"
 scroll_active = false
 autowrap_mode = 0
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PriceLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=113656706]
@@ -127,6 +126,5 @@ bbcode_enabled = true
 text = "[i]lorem ipsum dolor sit amet etc etc"
 scroll_active = false
 autowrap_mode = 0
-horizontal_alignment = 1
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/Button" to="." method="_on_button_pressed"]

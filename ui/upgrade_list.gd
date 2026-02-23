@@ -11,6 +11,9 @@ func _ready() -> void:
 	for button in button_parent.get_children():
 		if typeof(button) != typeof(UpgradeButton):
 			continue
+		if !button.visible:
+			continue
+			
 		upgrade_buttons.append(button)
 		
 	for target in target_parent.get_children():

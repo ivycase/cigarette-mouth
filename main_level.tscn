@@ -70,10 +70,13 @@ max_value = 1.0
 script = ExtResource("1_5ymk8")
 
 [node name="Carton" parent="." unique_id=60993000 node_paths=PackedStringArray("shelf", "target_shelf", "fail_marker") instance=ExtResource("4_05as6")]
-position = Vector2(108, 469)
+position = Vector2(499, 324)
 shelf = NodePath("Shelf")
 target_shelf = NodePath("../Mouth/Shelf")
 fail_marker = NodePath("FailMarker")
+
+[node name="StartPoint" type="Marker2D" parent="Carton" unique_id=1923530296]
+position = Vector2(-2, -124)
 
 [node name="FailMarker" type="Marker2D" parent="Carton" unique_id=379244003]
 position = Vector2(1212, 399)
@@ -95,12 +98,6 @@ offset_right = 2.0
 
 [node name="HBoxContainer" parent="Carton/Shelf/CenterContainer" index="0" unique_id=1288467332]
 theme_override_constants/separation = 25
-
-[node name="Debug" type="Node2D" parent="." unique_id=1301101157]
-position = Vector2(-29, -5)
-
-[node name="StartPoint" type="Marker2D" parent="Debug" unique_id=1923530296]
-position = Vector2(135, 350)
 
 [node name="OldMouth" type="Node2D" parent="." unique_id=980037226]
 visible = false
@@ -167,7 +164,7 @@ scale = Vector2(2, 0.7)
 [node name="CigaretteVisual" parent="OldMouth/CigaretteContainer/Marker2D5" unique_id=1669358407 instance=ExtResource("3_05as6")]
 
 [node name="BezierControls" parent="." unique_id=27044555 node_paths=PackedStringArray("dummy_start_point", "end_point") instance=ExtResource("1_bw3m6")]
-dummy_start_point = NodePath("../Debug/StartPoint")
+dummy_start_point = NodePath("../Carton/StartPoint")
 end_point = NodePath("../OldMouth/CigaretteContainer/Marker2D")
 
 [node name="Mouth" parent="." unique_id=1923189056 instance=ExtResource("7_ctebd")]
@@ -337,27 +334,68 @@ alignment = 1
 layout_mode = 2
 upgrade = ExtResource("14_6pb3s")
 
+[node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/MouthSlots/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1902476112, 1882999766) index="0" unique_id=852185398]
+text = "💋"
+
+[node name="NameLabel" parent="UpgradeList/VBoxContainer2/MouthSlots/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1902476112, 1882999766) index="1" unique_id=1451697148]
+text = "[b] mouth feel"
+
 [node name="UnlockSkill" parent="UpgradeList/VBoxContainer2" unique_id=1845006325 instance=ExtResource("9_uhmka")]
 layout_mode = 2
 upgrade = ExtResource("13_htena")
 
+[node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/UnlockSkill/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1845006325, 1882999766) index="0" unique_id=852185398]
+text = "🧪"
+
+[node name="NameLabel" parent="UpgradeList/VBoxContainer2/UnlockSkill/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1845006325, 1882999766) index="1" unique_id=1451697148]
+text = "[b]fresh taste"
+
+[node name="desc label" parent="UpgradeList/VBoxContainer2/UnlockSkill/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1845006325, 197673179) index="1" unique_id=403415371]
+text = "[i]learn a new skill"
+
 [node name="CartonSlots" parent="UpgradeList/VBoxContainer2" unique_id=835801742 instance=ExtResource("9_uhmka")]
+visible = false
 layout_mode = 2
 upgrade = ExtResource("15_e3ldi")
+
+[node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/CartonSlots/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(835801742, 1882999766) index="0" unique_id=852185398]
+text = "🧃"
+
+[node name="NameLabel" parent="UpgradeList/VBoxContainer2/CartonSlots/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(835801742, 1882999766) index="1" unique_id=1451697148]
+text = "[b]bigger cartons"
 
 [node name="RestockSpeed" parent="UpgradeList/VBoxContainer2" unique_id=122225122 instance=ExtResource("9_uhmka")]
 layout_mode = 2
 upgrade = ExtResource("17_ah7fh")
 
+[node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/RestockSpeed/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(122225122, 1882999766) index="0" unique_id=852185398]
+text = "♻️"
+
+[node name="NameLabel" parent="UpgradeList/VBoxContainer2/RestockSpeed/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(122225122, 1882999766) index="1" unique_id=1451697148]
+text = "[b]bulk order"
+
 [node name="ShotAmount" parent="UpgradeList/VBoxContainer2" unique_id=116590978 instance=ExtResource("9_uhmka")]
 layout_mode = 2
 upgrade = ExtResource("18_x2wht")
+
+[node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/ShotAmount/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(116590978, 1882999766) index="0" unique_id=852185398]
+text = "🎯"
+
+[node name="NameLabel" parent="UpgradeList/VBoxContainer2/ShotAmount/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(116590978, 1882999766) index="1" unique_id=1451697148]
+text = "[b]shotgun"
 
 [node name="SkillSpeed" parent="UpgradeList/VBoxContainer2" unique_id=1729249145 instance=ExtResource("9_uhmka")]
 layout_mode = 2
 upgrade = ExtResource("19_52es0")
 
+[node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/SkillSpeed/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1729249145, 1882999766) index="0" unique_id=852185398]
+text = "🧠"
+
+[node name="NameLabel" parent="UpgradeList/VBoxContainer2/SkillSpeed/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1729249145, 1882999766) index="1" unique_id=1451697148]
+text = "[b]headrush"
+
 [node name="UnlockCarton" parent="UpgradeList/VBoxContainer2" unique_id=27982537 instance=ExtResource("9_uhmka")]
+visible = false
 layout_mode = 2
 upgrade = ExtResource("20_08fmi")
 
@@ -365,6 +403,20 @@ upgrade = ExtResource("20_08fmi")
 layout_mode = 2
 upgrade = ExtResource("21_08fmi")
 
+[node name="EmojiLabel" parent="UpgradeList/VBoxContainer2/UnlockEnding/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(595859007, 1882999766) index="0" unique_id=852185398]
+text = "❓"
+
+[node name="NameLabel" parent="UpgradeList/VBoxContainer2/UnlockEnding/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(595859007, 1882999766) index="1" unique_id=1451697148]
+text = "[b][wave freq=2]evolve"
+
 [editable path="Carton/Shelf"]
 [editable path="Mouth"]
 [editable path="Mouth/Shelf"]
+[editable path="UpgradeList/VBoxContainer2/MouthSlots"]
+[editable path="UpgradeList/VBoxContainer2/UnlockSkill"]
+[editable path="UpgradeList/VBoxContainer2/CartonSlots"]
+[editable path="UpgradeList/VBoxContainer2/RestockSpeed"]
+[editable path="UpgradeList/VBoxContainer2/ShotAmount"]
+[editable path="UpgradeList/VBoxContainer2/SkillSpeed"]
+[editable path="UpgradeList/VBoxContainer2/UnlockCarton"]
+[editable path="UpgradeList/VBoxContainer2/UnlockEnding"]

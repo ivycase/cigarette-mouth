@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 func _set_defaults() -> void:
 	sum_values[Sum.MOUTH_MAX] = 1
-	sum_values[Sum.CARTON_MAX] = 3
+	sum_values[Sum.CARTON_MAX] = 6
 	sum_values[Sum.CIGARETTE_WORTH] = 1
 	sum_values[Sum.TASK_UPDATE_INCREMENT] = 1
 	sum_values[Sum.SHOT_AMOUNT] = 1
