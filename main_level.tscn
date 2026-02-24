@@ -27,16 +27,16 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t3g51"]
 shader = ExtResource("1_xjl4t")
-shader_parameter/speed = 0.02
-shader_parameter/pixelation = 0.1
-shader_parameter/zoom = -0.375
-shader_parameter/gradient_pixelation = 0.28300001344250003
+shader_parameter/speed = 0.01
+shader_parameter/pixelation = 0.01
+shader_parameter/zoom = 0.2
+shader_parameter/gradient_pixelation = 0.0010000000475
 shader_parameter/background_threshold = 0.0
-shader_parameter/color_low_threshold = 0.12800000608
-shader_parameter/color_mid_threshold = 0.2750000130625
-shader_parameter/color_low = Color(0.48000002, 0.61, 1, 0.59607846)
-shader_parameter/color_mid = Color(0.82, 1, 0.76, 0.4627451)
-shader_parameter/color_high = Color(0.7556267, 0.92, 0.30359998, 0.56078434)
+shader_parameter/color_low_threshold = 0.25200001197
+shader_parameter/color_mid_threshold = 0.4400000209
+shader_parameter/color_low = Color(0.66999996, 0.813, 1, 0.59607846)
+shader_parameter/color_mid = Color(0.9915, 1, 0.83, 0.4627451)
+shader_parameter/color_high = Color(0.83168, 0.92, 0.5888, 0.56078434)
 
 [node name="Node2D" type="Node2D" unique_id=1175323123]
 
