@@ -60,6 +60,7 @@ func activate(target_shelf: Shelf) -> void:
 	if total_cigs >= max_cigs:
 		print("cig rejected: 3")
 		visuals.anim_arc(shot_duration)
+		get_tree().create_timer(shot_duration).timeout.connect(_waste_cigarette)
 		return
 		
 	var shot_timer: Timer = Timing.create_shot_timer()
@@ -112,5 +113,11 @@ func _end_smoke() -> void:
 	visuals.anim_fade(0.25)
 	await get_tree().create_timer(0.25).timeout
 	queue_free()
+	
+func _waste_cigarette() -> void:
+	var worth: int = Attributes.get_sum_value(Attributes.Sum.WASTED_WORTH)
+	
+	if worth > 0:
+		Stock.try_add(Stock.Type.SPARKS, worth)
 	
 	

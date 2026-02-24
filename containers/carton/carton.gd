@@ -35,9 +35,9 @@ func activate_next_cigarette() -> void:
 	if len(contents) <= 0:
 		var replenish_duration: float = Attributes.get_product_value(Attributes.Product.RESTOCK_DURATION)
 		
-		_disable_click = true
+		#_disable_click = true
 		await get_tree().create_timer(replenish_duration).timeout
-		_disable_click = false
+		#_disable_click = false
 		
 		replenish()
 	
@@ -62,11 +62,10 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 	if _disable_click or !(event is InputEventMouseButton):
 		return
 		
-	if len(contents) <= 0:
-		return
+	#if len(contents) <= 0:
+	#	return
 		
 	var shots: int = clamp(Attributes.get_sum_value(Attributes.Sum.SHOT_AMOUNT), 1, len(contents))
-		
 	
 	if event.is_action_pressed("click"):
 		visuals.anim_squeeze()

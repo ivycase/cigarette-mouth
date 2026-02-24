@@ -16,7 +16,8 @@ enum Sum
 	SHOT_AMOUNT,
 	CARTONS_UNLOCKED,
 	SKILLS_UNLOCKED,
-	ENDING_UNLOCKED
+	ENDING_UNLOCKED,
+	WASTED_WORTH
 }
 
 enum Product
@@ -45,12 +46,13 @@ func _set_defaults() -> void:
 	#Stock.set_quantity(Stock.Type.SPARKS, 100000)
 	
 	sum_values[Sum.MOUTH_MAX] = 1
-	sum_values[Sum.CARTON_MAX] = 5
+	sum_values[Sum.CARTON_MAX] = 6
 	sum_values[Sum.CIGARETTE_WORTH] = 1
 	sum_values[Sum.TASK_UPDATE_INCREMENT] = 1
 	sum_values[Sum.SHOT_AMOUNT] = 1
 	sum_values[Sum.CARTONS_UNLOCKED] = 0
 	sum_values[Sum.SKILLS_UNLOCKED] = 0
+	sum_values[Sum.WASTED_WORTH] = 0
 	
 	product_values[Product.SHOT_DURATION] = 1.0
 	product_values[Product.SMOKE_DURATION] = 4.0

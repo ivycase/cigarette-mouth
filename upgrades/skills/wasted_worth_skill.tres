@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://cfx2itdvi6ogx"]
+
+[ext_resource type="Script" uid="uid://ca4a3emxsbnpv" path="res://upgrades/upgrade.gd" id="1_pqt2c"]
+
+[resource]
+script = ExtResource("1_pqt2c")
+max_upgrade_level = 100
+sum_attribute_type = 9
+base_upgrade_addend = 1
+upgrade_addend_scaling = 4
+currency_type = 1
+base_cost = 20
+cost_scaling = 1
+metadata/_custom_type_script = "uid://ca4a3emxsbnpv"
