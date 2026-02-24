@@ -29,7 +29,7 @@
 shader = ExtResource("1_xjl4t")
 shader_parameter/speed = 0.01
 shader_parameter/pixelation = 0.01
-shader_parameter/zoom = 0.2
+shader_parameter/zoom = 0.54
 shader_parameter/gradient_pixelation = 0.0010000000475
 shader_parameter/background_threshold = 0.0
 shader_parameter/color_low_threshold = 0.25200001197
