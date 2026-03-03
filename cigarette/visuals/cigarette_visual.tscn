@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bw2jpg7jj48i2"]
 
 [ext_resource type="Script" uid="uid://cos8yo7dik7dt" path="res://cigarette/visuals/cigarette_visual.gd" id="1_qw7gl"]
+[ext_resource type="Script" uid="uid://bdalx8ai8mbqt" path="res://cigarette/visuals/burn_anim.gd" id="2_obb1t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0rp3"]
 bg_color = Color(0.92800003, 1, 0.84000003, 1)
@@ -12,11 +13,44 @@ expand_margin_left = 1.0
 expand_margin_right = 1.0
 anti_aliasing = false
 
-[node name="CigaretteVisual" type="Node2D" unique_id=1466853867 node_paths=PackedStringArray("progress_bar")]
+[sub_resource type="Gradient" id="Gradient_obb1t"]
+offsets = PackedFloat32Array(0, 0.23893805, 0.24778761)
+colors = PackedColorArray(0.25882354, 0.23529412, 0.35686275, 1, 0.26207998, 0.2376, 0.36, 1, 0.26207998, 0.2376, 0.36, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6jd3y"]
+gradient = SubResource("Gradient_obb1t")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_obb1t"]
+_data = [Vector2(0, 0.73033714), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_6jd3y"]
+curve = SubResource("Curve_obb1t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_obb1t"]
+lifetime_randomness = 0.5
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(7.5, 7.5, 1)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+flatness = 1.0
+initial_velocity_min = 8.0
+initial_velocity_max = 16.0
+gravity = Vector3(0, -19.6, 0)
+scale_curve = SubResource("CurveTexture_6jd3y")
+
+[node name="CigaretteVisual" type="Node2D" unique_id=1466853867 node_paths=PackedStringArray("progress_bar", "smoke_visuals")]
 z_index = -1
 z_as_relative = false
 script = ExtResource("1_qw7gl")
 progress_bar = NodePath("ProgressBar")
+smoke_visuals = NodePath("SmokeVisuals")
 wind_up_distance = 20.0
 wind_up_duration = 0.2
 arc_end_angle = 163.1
@@ -49,3 +83,88 @@ position = Vector2(0, 186.00002)
 scale = Vector2(1.1599976, 0.3977134)
 color = Color(0.25882354, 0.23529412, 0.35686275, 1)
 polygon = PackedVector2Array(-6, 35, -6, 0, 6, 0, 5.9999995, 23.333344, 0.06739044, 35.000004)
+
+[node name="SmokeVisuals" type="Node2D" parent="." unique_id=548341765]
+modulate = Color(1, 1, 1, 0)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="SmokeVisuals" unique_id=1161421835]
+position = Vector2(0, 188)
+amount = 16
+texture = SubResource("GradientTexture2D_6jd3y")
+lifetime = 5.0
+speed_scale = 2.0
+explosiveness = 0.2
+fixed_fps = 12
+process_material = SubResource("ParticleProcessMaterial_obb1t")
+
+[node name="BurnAnim" type="Node2D" parent="SmokeVisuals" unique_id=85587769]
+visible = false
+position = Vector2(0, 200)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 10.0
+expand_amount = 3.0
+rand_range = 3.0
+anim_speed = 4.0
+
+[node name="BurnAnim2" type="Node2D" parent="SmokeVisuals" unique_id=395736041]
+visible = false
+position = Vector2(7, 191)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 10.0
+expand_amount = 3.0
+rand_range = 3.0
+anim_speed = 3.0
+
+[node name="BurnAnim4" type="Node2D" parent="SmokeVisuals" unique_id=1365270673]
+visible = false
+position = Vector2(-6.999999, 197)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 10.0
+expand_amount = 3.0
+rand_range = 3.0
+anim_speed = 3.0
+
+[node name="BurnAnim3" type="Node2D" parent="SmokeVisuals" unique_id=1737071598]
+position = Vector2(-4, 193)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 4.0
+expand_amount = 0.3
+
+[node name="BurnAnim5" type="Node2D" parent="SmokeVisuals" unique_id=216233596]
+position = Vector2(0, 195)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 4.0
+expand_amount = 0.3
+
+[node name="BurnAnim6" type="Node2D" parent="SmokeVisuals" unique_id=189558513]
+position = Vector2(3, 189)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 4.0
+expand_amount = 0.3
+
+[node name="BurnAnim7" type="Node2D" parent="SmokeVisuals" unique_id=1775324210]
+position = Vector2(-2, 188)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 4.0
+expand_amount = 0.3
+
+[node name="BurnAnim8" type="Node2D" parent="SmokeVisuals" unique_id=1092109362]
+position = Vector2(4, 194)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 4.0
+expand_amount = 0.3
+
+[node name="BurnAnim9" type="Node2D" parent="SmokeVisuals" unique_id=1119896630]
+position = Vector2(-4, 198)
+script = ExtResource("2_obb1t")
+color = Color(1, 0.40392157, 0.13725491, 1)
+radius = 4.0
+expand_amount = 0.3

@@ -5,6 +5,7 @@ extends Node2D
 
 @export var start_point: Marker2D
 @export var bezier_curve: Bezier
+@export var smoke_visuals: Node2D
 
 @export_category("Anim Parameters")
 @export var wind_up_distance: float = 10
@@ -48,6 +49,7 @@ func anim_settle() -> void:
 	_debug_tween.tween_property(self, "rotation_degrees", arc_end_angle, settle_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	_debug_tween.tween_property(self, "scale", arc_end_scale * settle_bounce_amount, settle_duration * 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_debug_tween.tween_property(self, "scale", arc_end_scale, settle_duration * 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(settle_duration * 0.5)
+	_debug_tween.tween_property(smoke_visuals, "modulate", Color(smoke_visuals.modulate, 1.0), settle_duration * 0.2).set_delay(settle_duration * 0.5)
 	
 	await _debug_tween.finished
 		
@@ -65,7 +67,7 @@ func anim_fade(duration: float):
 		_debug_tween.stop()
 	
 	_debug_tween = get_tree().create_tween().set_parallel()
-	_debug_tween.tween_property(self, "modulate", Color(modulate, 0.0), duration).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	_debug_tween.tween_property(self, "modulate", Color(modulate, 0.0), duration * 0.5).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
 	
 	anim_shrink(Vector2(0,0), duration * 1.1)
 	
