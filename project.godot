@@ -21,6 +21,7 @@ Timing="*uid://dlyihcrk7oga7"
 Stock="*uid://c0kgsv74po3v2"
 Attributes="*uid://bc7dbm5sr7l38"
 Tasks="*uid://5ecox68w47gl"
+SoundManager="*uid://btx3hfh6m6a2q"
 
 [display]
 
@@ -32,6 +33,10 @@ window/stretch/mode="viewport"
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/sound_manager/plugin.cfg")
 
 [gui]
 
