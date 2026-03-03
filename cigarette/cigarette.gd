@@ -115,7 +115,7 @@ func _end_smoke() -> void:
 	queue_free()
 	
 func _waste_cigarette() -> void:
-	var worth: int = Attributes.get_sum_value(Attributes.Sum.WASTED_WORTH)
+	var worth: int = ceili(Attributes.get_sum_value(Attributes.Sum.CIGARETTE_WORTH) * Attributes.get_sum_value(Attributes.Sum.WASTED_WORTH) / 100.0)
 	
 	if worth > 0:
 		Stock.try_add(Stock.Type.SPARKS, worth)

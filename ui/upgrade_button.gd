@@ -48,7 +48,7 @@ func _update_label(concatenate: String) -> void:
 		desc_label.text = _true_desc % str(roundi((1.0 - upgrade.upgrade_factor) * 100.0))
 		
 	else:
-		desc_label.text = _true_desc % str(ceili(upgrade.upgrade_addend))
+		desc_label.text = _true_desc % str(ceili(Attributes.get_sum_value(upgrade.sum_attribute_type) + upgrade.upgrade_addend))
 	
 #func reveal_label() -> void:
 	#name_label.text = _true_name

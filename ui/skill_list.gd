@@ -15,11 +15,15 @@ func _ready() -> void:
 	Attributes.unlock_skill.connect(_show_skill)
 	
 func set_desc(skill: UpgradeBar) -> void:
-	if skill.do_percent_format:
-		desc_label.text = skill.desc_text % roundi((1.0 - skill.upgrade.upgrade_factor) * 100.0)
+	# special case
+	if skill.upgrade.sum_attribute_type == Attributes.Sum.WASTED_WORTH:
+		desc_label.text = skill.desc_text % Attributes.get_sum_value(Attributes.Sum.WASTED_WORTH)
+	
+	elif skill.do_percent_format:
+		desc_label.text = skill.desc_text % roundi((2.0 - Attributes.get_product_value(skill.upgrade.product_attribute_type)) * 100.0)
 		
 	else:
-		desc_label.text = skill.desc_text % ceili(skill.upgrade.upgrade_addend)
+		desc_label.text = skill.desc_text % ceili(Attributes.get_sum_value(skill.upgrade.sum_attribute_type))
 	
 func _show_skill(index: int) -> void:
 	upgrade_bars[index].show()
