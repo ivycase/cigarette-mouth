@@ -36,11 +36,13 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/sound_manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/omnemoji/plugin.cfg", "res://addons/sound_manager/plugin.cfg")
 
 [gui]
 
 common/snap_controls_to_pixels=false
+theme/default_font_subpixel_positioning=3
+theme/custom_font="res://addons/omnemoji/resources/OmnEmojiMerged.tres"
 
 [input]
 
@@ -49,6 +51,10 @@ click={
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(202, 28),"global_position":Vector2(211, 76),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
 ]
 }
+
+[omnemoji]
+
+emoji_provider=4
 
 [physics]
 
