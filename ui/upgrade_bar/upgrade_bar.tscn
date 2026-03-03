@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dngv5c85sfnqp"]
 
 [ext_resource type="Script" uid="uid://c8qmn15efx4xs" path="res://ui/upgrade_bar/upgrade_bar.gd" id="1_hly2r"]
+[ext_resource type="AudioStream" uid="uid://btfsg8pt3edea" path="res://audio/click73.wav" id="2_hg3sd"]
+[ext_resource type="AudioStream" uid="uid://h6gm8rrwrk7v" path="res://audio/upgrade2.wav" id="3_qurlf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqiim"]
 draw_center = false
@@ -88,6 +90,8 @@ script = ExtResource("1_hly2r")
 progress_bar = NodePath("CenterContainer/VBoxContainer/ProgressBar")
 button = NodePath("CenterContainer/VBoxContainer/Button")
 fill_tween_duration = 0.5
+click_sound = ExtResource("2_hg3sd")
+upgrade_sound = ExtResource("3_qurlf")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=462761742]
 layout_mode = 1

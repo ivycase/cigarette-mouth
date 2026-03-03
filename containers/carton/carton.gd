@@ -10,11 +10,20 @@ extends Node2D
 @export var cigarette_scene: PackedScene
 @export var fail_marker: Marker2D
 
+@export_category("SFX")
+@export var music: AudioStream
+@export var click_sound: AudioStream
+@export var release_sound: AudioStream
+@export var restock_sound: AudioStream
+
 var contents: Array[Cigarette]
 
 var _disable_click: bool
 
 func _ready() -> void:
+	#play music here i guess lmao
+	SoundManager.play_music(music)
+	
 	var max_quantity: int = Attributes.get_sum_value(Attributes.Sum.CARTON_MAX)
 	
 	Stock.reset_stock(Stock.Type.CARTON_CIGARETTES, max_quantity, max_quantity)
@@ -57,6 +66,7 @@ func replenish() -> void:
 		get_parent().add_child.call_deferred(cig)
 	
 	Stock.reset_stock(Stock.Type.CARTON_CIGARETTES, max_quantity, max_quantity)
+	SoundManager.play_sound_with_pitch(restock_sound, randf_range(0.9, 1.1))
 
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if _disable_click or !(event is InputEventMouseButton):
@@ -68,12 +78,14 @@ func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 	var shots: int = clamp(Attributes.get_sum_value(Attributes.Sum.SHOT_AMOUNT), 1, len(contents))
 	
 	if event.is_action_pressed("click"):
+		SoundManager.play_sound_with_pitch(click_sound, randf_range(0.9, 1.1))
 		visuals.anim_squeeze()
 		
 		for i in shots:
 			contents[i].visuals.anim_windup()
 		
 	if event.is_action_released("click"):
+		SoundManager.play_sound_with_pitch(release_sound, randf_range(0.9, 1.1))
 		visuals.anim_release()
 		
 		for i in shots:

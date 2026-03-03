@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://0e3c4i8s7a8w" path="res://ui/bonus_progress_bar.gd" id="1_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://b3u1phlafusw4" path="res://visuals/bezier/bezier_controls.tscn" id="1_bw3m6"]
 [ext_resource type="Shader" uid="uid://b85gygrgwu8jh" path="res://visuals/background.gdshader" id="1_xjl4t"]
+[ext_resource type="AudioStream" uid="uid://cll75oanpiw66" path="res://audio/mixfeelings.wav" id="4_2px6s"]
 [ext_resource type="PackedScene" uid="uid://dn2gqlcqcinkn" path="res://containers/carton/carton.tscn" id="4_05as6"]
 [ext_resource type="PackedScene" uid="uid://fkcd8gasod5l" path="res://containers/shelf/shelf.tscn" id="6_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://c0rhrhly2v0jn" path="res://containers/mouth/mouth.tscn" id="7_ctebd"]
@@ -89,6 +90,7 @@ position = Vector2(174, 538)
 shelf = NodePath("Shelf")
 target_shelf = NodePath("../Mouth/Shelf")
 fail_marker = NodePath("FailMarker")
+music = ExtResource("4_2px6s")
 
 [node name="StartPoint" type="Marker2D" parent="Carton" unique_id=1923530296]
 position = Vector2(-2, -124)

@@ -50,7 +50,7 @@ func create_shot_timer() -> Timer:
 func create_cigarette_timer() -> Timer:
 	var cig_timer: Timer = Timer.new()
 	cig_timer.one_shot = true
-	cig_timer.wait_time = Attributes.get_product_value(Attributes.Product.SMOKE_DURATION)
+	cig_timer.wait_time = Attributes.get_product_value(Attributes.Product.SMOKE_DURATION) + randf_range(-0.25, 0.25)
 	cig_timer.timeout.connect(_on_cigarette_timer_timeout)
 	cig_timer.timeout.connect(cig_timer.queue_free)
 	add_child(cig_timer)
@@ -71,7 +71,7 @@ func soonest_cigarette_timeout() -> float:
 func cigarette_timers_below_threshold(threshold: float) -> int:
 	var count: int = 0
 	for timer in cigarette_timers:
-		if timer.time_left > threshold:
+		if is_instance_valid(timer) and timer.time_left > threshold:
 			continue
 		
 		count += 1

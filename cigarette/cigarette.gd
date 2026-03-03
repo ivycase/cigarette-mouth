@@ -10,6 +10,11 @@ signal complete
 @export var bezier_scene: PackedScene
 @export var position_update_speed: float = 0.75
 
+@export_category("Audio")
+@export var light_sound: AudioStream
+@export var earn_sound: AudioStream
+@export var catch_sound: AudioStream
+
 var _do_update_position: bool
 var _smoke_timer: Timer
 
@@ -87,6 +92,8 @@ func set_arc_end_marker(end_marker: Marker2D) -> void:
 
 func _start_smoke() -> void:
 	update_position()
+	
+	SoundManager.play_sound_with_pitch(catch_sound, randf_range(0.9, 1.1))
 
 	if !Stock.try_add(Stock.Type.LIT_CIGARETTES):
 		Stock.try_add(Stock.Type.WAITING_CIGARETTES)
@@ -108,6 +115,8 @@ func _end_smoke() -> void:
 	
 	Stock.try_remove(Stock.Type.LIT_CIGARETTES)
 	
+	SoundManager.play_sound_with_pitch(earn_sound, randf_range(0.9, 1.1))
+	
 	complete.emit()
 	
 	visuals.anim_fade(0.25)
@@ -118,6 +127,7 @@ func _waste_cigarette() -> void:
 	var worth: int = ceili(Attributes.get_sum_value(Attributes.Sum.CIGARETTE_WORTH) * Attributes.get_sum_value(Attributes.Sum.WASTED_WORTH) / 100.0)
 	
 	if worth > 0:
+		SoundManager.play_sound_with_pitch(earn_sound, randf_range(0.9, 1.1))
 		Stock.try_add(Stock.Type.SPARKS, worth)
 	
 	

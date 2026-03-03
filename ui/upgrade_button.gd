@@ -15,6 +15,9 @@ signal buy_success
 @export var name_label: RichTextLabel
 @export var desc_label: RichTextLabel
 
+@export_category("Audio")
+@export var click_sound: AudioStream
+
 #var _true_name: String
 var _true_desc: String
 
@@ -59,6 +62,7 @@ func _on_button_pressed() -> void:
 		buy_failed.emit()
 		return
 		
+	SoundManager.play_sound_with_pitch(click_sound, randf_range(0.9, 1.1))
 	_update_label(str(upgrade.cost))
 
 	if upgrade.upgrade_level >= upgrade.max_upgrade_level:

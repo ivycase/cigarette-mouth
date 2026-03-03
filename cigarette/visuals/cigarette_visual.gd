@@ -49,7 +49,6 @@ func anim_settle() -> void:
 	_debug_tween.tween_property(self, "rotation_degrees", arc_end_angle, settle_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	_debug_tween.tween_property(self, "scale", arc_end_scale * settle_bounce_amount, settle_duration * 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_debug_tween.tween_property(self, "scale", arc_end_scale, settle_duration * 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT).set_delay(settle_duration * 0.5)
-	_debug_tween.tween_property(smoke_visuals, "modulate", Color(smoke_visuals.modulate, 1.0), settle_duration * 0.2).set_delay(settle_duration * 0.5)
 	
 	await _debug_tween.finished
 		
@@ -61,6 +60,7 @@ func anim_shrink(end_scale: Vector2, duration: float) -> void:
 	
 	_debug_tween = get_tree().create_tween().set_parallel()
 	_debug_tween.tween_property(self, "scale", end_scale, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_debug_tween.tween_property(smoke_visuals, "modulate", Color(smoke_visuals.modulate, 1.0), 0.5)
 	
 func anim_fade(duration: float):
 	if _debug_tween:

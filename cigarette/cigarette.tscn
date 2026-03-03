@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://djcdbdbwyv1g" path="res://cigarette/cigarette.gd" id="1_smraf"]
 [ext_resource type="PackedScene" uid="uid://bw2jpg7jj48i2" path="res://cigarette/visuals/cigarette_visual.tscn" id="1_tv8qm"]
 [ext_resource type="PackedScene" uid="uid://b3u1phlafusw4" path="res://visuals/bezier/bezier_controls.tscn" id="3_dsn5x"]
+[ext_resource type="AudioStream" uid="uid://bhpixabk23765" path="res://audio/light.wav" id="3_g8nn2"]
+[ext_resource type="AudioStream" uid="uid://k8theltmqarv" path="res://audio/steam.wav" id="4_g8nn2"]
+[ext_resource type="AudioStream" uid="uid://dj5462cxytppr" path="res://audio/catch.wav" id="5_cx0rp"]
 
 [node name="Cigarette" type="Node2D" unique_id=958171948 node_paths=PackedStringArray("visuals", "origin_marker")]
 top_level = true
@@ -12,6 +15,9 @@ script = ExtResource("1_smraf")
 visuals = NodePath("CigaretteVisual")
 origin_marker = NodePath("Origin")
 bezier_scene = ExtResource("3_dsn5x")
+light_sound = ExtResource("3_g8nn2")
+earn_sound = ExtResource("4_g8nn2")
+catch_sound = ExtResource("5_cx0rp")
 
 [node name="Origin" type="Marker2D" parent="." unique_id=379833208]
 

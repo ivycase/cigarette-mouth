@@ -17,6 +17,10 @@ signal upgraded
 
 @export var display_speed: float = 5.0
 
+@export_category("Audio")
+@export var click_sound: AudioStream
+@export var upgrade_sound: AudioStream
+
 var task: Tasks.Task
 var _tween: Tween
 
@@ -58,6 +62,8 @@ func _update_progress(_new_total: int, update_amount: int) -> void:
 	
 func increment_upgrade() -> void:
 	upgrade.increment_upgrade_level()
+	
+	SoundManager.play_sound_with_pitch(upgrade_sound, randf_range(0.9, 1.1))
 		
 	if _tween:
 		_tween.stop()
@@ -79,6 +85,8 @@ func _on_button_toggled(toggled_on: bool) -> void:
 	if !toggled_on:
 		button.set_pressed_no_signal(true)
 		return
+		
+	SoundManager.play_sound_with_pitch(click_sound, randf_range(0.9, 1.1))
 		
 	Tasks.set_active_task(task)
 	

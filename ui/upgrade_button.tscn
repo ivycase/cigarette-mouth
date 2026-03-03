@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn62a2nsg2qgf"]
 
 [ext_resource type="Script" uid="uid://228fhoguo4ct" path="res://ui/upgrade_button.gd" id="1_hwdby"]
+[ext_resource type="AudioStream" uid="uid://btfsg8pt3edea" path="res://audio/click73.wav" id="2_qdyvx"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_hwdby"]
 
@@ -24,6 +25,7 @@ buy_button = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContai
 cost_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/PriceLabel")
 name_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/NameLabel")
 desc_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/desc label")
+click_sound = ExtResource("2_qdyvx")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1924947862]
 layout_mode = 1
