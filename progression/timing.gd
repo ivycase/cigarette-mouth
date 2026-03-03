@@ -50,7 +50,7 @@ func create_shot_timer() -> Timer:
 func create_cigarette_timer() -> Timer:
 	var cig_timer: Timer = Timer.new()
 	cig_timer.one_shot = true
-	cig_timer.wait_time = Attributes.get_product_value(Attributes.Product.SMOKE_DURATION) + randf_range(-0.25, 0.25)
+	cig_timer.wait_time = Attributes.get_product_value(Attributes.Product.SMOKE_DURATION) + randf_range(0.0, 0.25)
 	cig_timer.timeout.connect(_on_cigarette_timer_timeout)
 	cig_timer.timeout.connect(cig_timer.queue_free)
 	add_child(cig_timer)
