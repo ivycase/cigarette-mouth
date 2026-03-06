@@ -129,5 +129,7 @@ func _waste_cigarette() -> void:
 	if worth > 0:
 		SoundManager.play_sound_with_pitch(earn_sound, randf_range(0.9, 1.1))
 		Stock.try_add(Stock.Type.SPARKS, worth)
+		
+	queue_free()
 	
 	

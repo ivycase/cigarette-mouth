@@ -89,12 +89,12 @@ modulate = Color(1, 1, 1, 0)
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="SmokeVisuals" unique_id=1161421835]
 position = Vector2(0, 188)
-amount = 16
+amount = 10
 texture = SubResource("GradientTexture2D_6jd3y")
 lifetime = 5.0
 speed_scale = 2.0
 explosiveness = 0.2
-fixed_fps = 12
+fixed_fps = 4
 process_material = SubResource("ParticleProcessMaterial_obb1t")
 
 [node name="BurnAnim" type="Node2D" parent="SmokeVisuals" unique_id=85587769]
