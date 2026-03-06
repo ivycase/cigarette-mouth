@@ -24,5 +24,5 @@ func try_spend_currency(type: CurrencyType, amount: int) -> bool:
 	return true
 
 func get_currency_amount(type: CurrencyType) -> int:
-	print("{0}: {1}".format([CurrencyType.keys()[type], quantities[type]]))
+	#print("{0}: {1}".format([CurrencyType.keys()[type], quantities[type]]))
 	return quantities[type]

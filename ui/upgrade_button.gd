@@ -48,10 +48,10 @@ func _update_label(concatenate: String) -> void:
 		return
 	
 	if do_percent_format:
-		desc_label.text = _true_desc % str(roundi((1.0 - upgrade.upgrade_factor) * 100.0))
+		desc_label.text = _true_desc % str(roundi((2.0 - Attributes.get_product_value(upgrade.product_attribute_type)) * 100.0))
 		
 	else:
-		desc_label.text = _true_desc % str(ceili(Attributes.get_sum_value(upgrade.sum_attribute_type) + upgrade.upgrade_addend))
+		desc_label.text = _true_desc % str(ceili(Attributes.get_sum_value(upgrade.sum_attribute_type)))
 	
 #func reveal_label() -> void:
 	#name_label.text = _true_name
@@ -69,7 +69,7 @@ func _on_button_pressed() -> void:
 		_update_label("MAX 🔥")
 		buy_button.disabled = true
 		
-	print("buy success")
+	#print("buy success")
 	buy_success.emit()
 		
 	

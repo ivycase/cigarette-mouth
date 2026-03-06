@@ -60,10 +60,10 @@ func activate(target_shelf: Shelf) -> void:
 	var total_cigs: int = Stock.get_quantity(Stock.Type.LIT_CIGARETTES) + Stock.get_quantity(Stock.Type.WAITING_CIGARETTES) + len(Timing.shot_timers) 
 	var max_cigs: int = Stock.get_max_quantity(Stock.Type.LIT_CIGARETTES) + Timing.cigarette_timers_below_threshold(shot_duration)
 	
-	print("total cigs: " + str(total_cigs) + " | max_cigs: " + str(max_cigs))
+	#print("total cigs: " + str(total_cigs) + " | max_cigs: " + str(max_cigs))
 	
 	if total_cigs >= max_cigs:
-		print("cig rejected: 3")
+		#print("cig rejected: 3")
 		visuals.anim_arc(shot_duration)
 		get_tree().create_timer(shot_duration).timeout.connect(_waste_cigarette)
 		return

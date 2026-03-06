@@ -4,21 +4,6 @@
 [ext_resource type="AudioStream" uid="uid://btfsg8pt3edea" path="res://audio/click73.wav" id="2_hg3sd"]
 [ext_resource type="AudioStream" uid="uid://h6gm8rrwrk7v" path="res://audio/upgrade2.wav" id="3_qurlf"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqiim"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pb3s"]
-bg_color = Color(0.9764706, 0.18431373, 0.3764706, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fjre"]
 bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
 corner_radius_top_left = 100
@@ -71,7 +56,22 @@ corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
-[node name="UpgradeBar" type="Control" unique_id=1650273638 node_paths=PackedStringArray("progress_bar", "button")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqiim"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pb3s"]
+bg_color = Color(0.9764706, 0.18431373, 0.3764706, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+
+[node name="UpgradeBar" type="Control" unique_id=1650273638 node_paths=PackedStringArray("progress_bar", "button", "desc_label")]
 layout_mode = 3
 anchors_preset = 7
 anchor_left = 0.5
@@ -87,8 +87,9 @@ grow_vertical = 0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_hly2r")
-progress_bar = NodePath("CenterContainer/VBoxContainer/ProgressBar")
-button = NodePath("CenterContainer/VBoxContainer/Button")
+progress_bar = NodePath("CenterContainer/HBoxContainer/VBoxContainer/ProgressBar")
+button = NodePath("CenterContainer/HBoxContainer/Button")
+desc_label = NodePath("CenterContainer/HBoxContainer/VBoxContainer/SkillDesc")
 fill_tween_duration = 0.5
 click_sound = ExtResource("2_hg3sd")
 upgrade_sound = ExtResource("3_qurlf")
@@ -100,50 +101,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-use_top_left = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=602312686]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=69631004]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/VBoxContainer" unique_id=1240800517]
-custom_minimum_size = Vector2(0, 250)
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/background = SubResource("StyleBoxFlat_xqiim")
-theme_override_styles/fill = SubResource("StyleBoxFlat_6pb3s")
-allow_greater = true
-fill_mode = 3
-show_percentage = false
-
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer/ProgressBar" unique_id=2036003300]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 40.0
-grow_horizontal = 2
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="EmojiLabel" type="RichTextLabel" parent="CenterContainer/VBoxContainer/ProgressBar/MarginContainer" unique_id=1678533864]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 25
-bbcode_enabled = true
-text = "😏"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=261074043]
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer" unique_id=261074043]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_5fjre")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_oeaww")
@@ -152,4 +119,52 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_do8ha")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_htena")
 toggle_mode = true
 
-[connection signal="toggled" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_toggled"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=2037831625]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/HBoxContainer/VBoxContainer" unique_id=1240800517]
+custom_minimum_size = Vector2(350, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_xqiim")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6pb3s")
+allow_greater = true
+show_percentage = false
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/HBoxContainer/VBoxContainer/ProgressBar" unique_id=2036003300]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 20
+
+[node name="EmojiLabel" type="RichTextLabel" parent="CenterContainer/HBoxContainer/VBoxContainer/ProgressBar/MarginContainer" unique_id=1678533864]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "😏"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillDesc" type="RichTextLabel" parent="CenterContainer/HBoxContainer/VBoxContainer" unique_id=2080955632]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[connection signal="toggled" from="CenterContainer/HBoxContainer/Button" to="." method="_on_button_toggled"]

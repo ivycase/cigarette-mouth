@@ -7,7 +7,7 @@ var active_subtask: Task
 
 func _ready() -> void:
 	supertask = Task.new(0, 10000)
-	supertask.complete.connect(win_game)
+	#supertask.complete.connect(win_game)
 	
 func add_supertask_progress(amount: int) -> void:
 	supertask.add_progress(amount)
@@ -33,8 +33,8 @@ func set_active_task(task: Task) -> void:
 	if task:
 		task.selected.emit()
 	
-func win_game() -> void:
-	print("holy spit you won")
+#func win_game() -> void:
+#	print("holy spit you won")
 
 class Task:
 	signal complete

@@ -52,5 +52,5 @@ func last_available_index() -> int:
 	return _held_cigarettes.rfind(null)
 
 func next_available_hold_marker() -> Marker2D:
-	print(len(_held_cigarettes) - _held_cigarettes.count(null))
+	#print(len(_held_cigarettes) - _held_cigarettes.count(null))
 	return hold_markers[next_available_index()]

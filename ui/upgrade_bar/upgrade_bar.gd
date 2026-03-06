@@ -11,6 +11,7 @@ signal upgraded
 
 @export var progress_bar: ProgressBar
 @export var button: Button
+@export var desc_label: RichTextLabel
 
 @export var fill_tween_duration: float = 1.0
 @export var fill_bounce_scale: Vector2 = Vector2(1.1, 1.1)
@@ -30,6 +31,7 @@ var _overflow_progress: float
 
 func _ready() -> void:
 	hide()
+	set_desc()
 	
 	upgrade._init()
 	_start_new_task(0, upgrade.cost)
@@ -80,6 +82,17 @@ func increment_upgrade() -> void:
 	_start_new_task(0, upgrade.cost)
 	
 	upgraded.emit()
+
+func set_desc() -> void:
+	# special case
+	if upgrade.sum_attribute_type == Attributes.Sum.WASTED_WORTH:
+		desc_label.text = desc_text % Attributes.get_sum_value(Attributes.Sum.WASTED_WORTH)
+	
+	elif do_percent_format:
+		desc_label.text = desc_text % roundi((2.0 - Attributes.get_product_value(upgrade.product_attribute_type)) * 100.0)
+		
+	else:
+		desc_label.text = desc_text % ceili(Attributes.get_sum_value(upgrade.sum_attribute_type))
 
 func _on_button_toggled(toggled_on: bool) -> void:
 	if !toggled_on:
